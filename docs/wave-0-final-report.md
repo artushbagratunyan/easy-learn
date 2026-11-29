@@ -3,12 +3,14 @@
 **Дата:** 29.11.2026 (Asia/Yerevan). **Ответственный:** COUnT.
 Репозиторий: [artushbagratunyan/easy-learn](https://github.com/artushbagratunyan/easy-learn).
 
-Это отчёт о подготовленном интеграционном milestone, не о публичном релизе.
-На момент записи содержимое проверено в PR #4; финальный main merge и его SHA
-будут проверены после прохождения CI на окончательных PR-ревизиях. Эта запись
-не выдаёт ещё не выполненный merge за завершённый. Окончательный результат
-фиксируется ссылками PR и финальным сообщением COUnT; Git history — источник
-точных SHA, включая коммиты этого отчёта и merge-коммиты после его записи.
+**Wave 0 завершена как интеграционный milestone.** PR
+[#13 dev → main](https://github.com/artushbagratunyan/easy-learn/pull/13)
+слит после успешного CI. Проверенный merge-коммит:
+`bf2ae3c897fbf28b767efb67567f87532b79caed`. Все три original commits
+участников достижимы из удалённой main; дерево main совпало с dev.
+Это не публичный релиз. Финальная редакция отчёта только фиксирует уже
+выполненную интеграцию и затем синхронизируется через документационные PR.
+Git history содержит точные SHA всех таких служебных merge-коммитов.
 
 ## 1. Исходное состояние
 
@@ -141,8 +143,15 @@ dependency discovery; повтор 8 PASS без сообщения. Ошибк�
 PR [#4](https://github.com/artushbagratunyan/easy-learn/pull/4):
 [CI run 46269698601](https://github.com/artushbagratunyan/easy-learn/actions/runs/46269698601),
 head `8f87e65`: **Frontend SUCCESS, Backend SUCCESS**, все шаги успешны.
-CI проверяет PR в dev/main и push в эти ветки; минимальные permissions contents:read.
-Перед merge проверяется CI на окончательной head-ревизии, затем на main.
+Окончательная ревизия #4 `658e1f7` также прошла
+[run 46270113097](https://github.com/artushbagratunyan/easy-learn/actions/runs/46270113097).
+Dev `4608305` прошла push CI
+[46270221669](https://github.com/artushbagratunyan/easy-learn/actions/runs/46270221669)
+и PR #13 CI
+[46270229342](https://github.com/artushbagratunyan/easy-learn/actions/runs/46270229342)
+до main merge. CI проверяет PR в dev/main и push в эти ветки;
+минимальные permissions contents:read. Main post-merge run — **SUCCESS**:
+[46270290185](https://github.com/artushbagratunyan/easy-learn/actions/runs/46270290185).
 Подробный [security review](security/wave-0-review.md): подтверждённых открытых
 блокирующих находок каркаса после исправлений не обнаружено; будущий продукт
 и runner этим не сертифицированы. Публичный release gate остаётся обязательным.
@@ -180,8 +189,11 @@ author `hbabayan939-cmd`; вероятно, исходный email не прив
 аккаунта не подтверждена. Email не менялся, искусственные commits не создавались.
 Даже после main merge Hayk может не появиться в Contributors; достижимость
 оригинальных commits и отображение статистики — разные проверки.
-До main Contributors показывал count-rzy; конечное состояние проверяется после
-main merge. Возможна задержка обновления; это не повод переписывать историю.
+После main merge GitHub Contributors API всё ещё возвращал только count-rzy
+с прежним числом 3; это снимок статистики, не полный список авторов Git.
+Возможна задержка обновления. Hayk author:null остаётся отдельным ограничением
+связи аккаунта, которое не исправляется ожиданием гарантированно.
+Искусственные commits ради статистики не создавались.
 
 Открыто: iPhone BLOCKED, Android PENDING, индивидуальные браузерные прогоны
 не подтверждены. Browser automation заблокирована политикой Windows URL
@@ -189,10 +201,14 @@ enforcement, визуальная QA не заявлена. HSTS domain policy �
 Branch Protection — optional. Детальная final-01, parser pin, guest progress,
 Python runner и SQLite production suitability — решения соответствующих волн.
 
-На момент записи: Artush и Hayk уже в dev; контракт подтверждён COUnT,
-технические проверки выполнены, Issues созданы. **Wave 0 закрывается только
-после успешного CI окончательных ревизий и проверенного dev → main merge.**
-Приложение не публикуется, release/tag v1.0 не создаётся.
+Artush и Hayk интегрированы в dev, контракт подтверждён COUnT, технические
+проверки и CI окончательных ревизий пройдены, Issues созданы; dev → main
+выполнен через PR #13. **Wave 0 закрыта.** На завершении основной интеграции
+dev указывала на `460830581f2ac47804cd2f4c6b3fd87d69418bf4`, main — на
+`bf2ae3c897fbf28b767efb67567f87532b79caed`, деревья совпали. Последующая
+синхронизация этого отчёта не меняет функциональный объём milestone.
+Default branch подтверждена как main; ветки участников сохранены.
+Приложение не опубликовано, release/tag v1.0 не создан.
 
 ## 10. Новые коммиты на момент отчёта
 
@@ -213,6 +229,9 @@ ab5055df609c45a18a806b36179192b46fc42d00 fix: harden foundation HTTP and product
 3a12402aa7e1b074cc8df7333e2a6acced87262c ci: add frontend and backend checks
 3dd86f6526239e1930f6d1865478539ce0bf2574 docs: unify learning and API contracts
 8f87e6567179e22d9eec992afc4a17be47910182 docs: synchronize Wave 0 architecture
+658e1f78f2d084e82412cbc888ef957bd1a5cf20 docs: finalize Wave 0 integration report
+460830581f2ac47804cd2f4c6b3fd87d69418bf4 Merge Wave 0 finalization, contracts and foundation checks
+bf2ae3c897fbf28b767efb67567f87532b79caed Merge Wave 0 integration milestone into main
 ```
 
 Полный окончательный список, включая этот отчёт и main merge:
@@ -222,9 +241,8 @@ commits обязательно проверяются после финальн�
 
 ## English status
 
-The Wave 0 scaffold, original contributions, corrected evidence, mission
-registry, COUnT-approved API contract, opt-in LAN mode and foundation CI are
-prepared for integration. This snapshot precedes the final main merge; PR
-checks and Git history establish its final result. No learning runtime or
-public release is claimed. Physical mobile and browser checks remain explicitly
-open; branch protection is an optional future improvement.
+Wave 0 is complete as an integration milestone: PR #13 merged dev into main
+after successful checks; all original contributor commits are reachable and
+the content trees matched. Follow-up documentation PRs record this observed
+result. No learning runtime or public release is claimed. Physical mobile and
+browser checks remain explicitly open; branch protection is optional.
