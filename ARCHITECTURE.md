@@ -8,6 +8,28 @@
 
 ## 1. Идея проекта / Product idea
 
+### Реализованная часть COUnT в Wave 1 / Current frontend foundation
+
+Landing сохранён. Frontend разделён на `app` (routes/layout/provider), `pages`,
+`components`, `features/learning` (визуальные сведения миров и минимальный fixture),
+`services` (API 0.1, публичные схемы, fixture transport, ownership запросов),
+`hooks` (состояние ресурса), `styles`; тесты — `frontend/tests`.
+Путь: `/worlds/:slug` → `/worlds/:slug/lessons/:lessonSlug` → `/missions/:missionId`.
+Страницы имеют loading/error/empty/not-found, breadcrumbs и безопасные текстовые
+примеры. Read-only API является источником по умолчанию. Fixtures включаются
+только явным dev mode, не используются как fallback и не содержат скрытых правил.
+AbortController и ownership запроса предотвращают устаревшие ответы при навигации.
+Optional initialResources поддерживает детерминированный SSR-рендер в тестах;
+сеть всегда проходит публичные schema allowlists. Это не пользовательский ввод.
+
+**EN.** COUnT's Wave 1 frontend foundation adds modular routes/pages and a
+replaceable read-only API 0.1 catalog source. Explicit development fixtures cover
+the approved first HTML path only. API errors never switch data sources. Examples
+are escaped text; editor/preview/check zones are disabled. No catalog backend,
+learner accounts, execution or progress is added. Artush's API integration,
+Hayk's current specifications and real browser/device acceptance remain separate;
+the whole Wave 1 is not declared complete. See [frontend report](docs/wave-1-frontend-report.md).
+
 **RU.** Easy Learn — full-stack образовательный сайт для новичков, которые хотят освоить HTML, CSS, JavaScript и Python. Пользователь выбирает направление, проходит мини-курс с видео или анимированными объяснениями и семь практических миссий. После четырёх миров предусмотрена одна итоговая миссия: 7/7/7/7 + 1 = 29. Игровая механика помогает поставить цель, увидеть результат и понять ошибку.
 
 **EN.** Easy Learn is a full-stack beginner platform for HTML, CSS, JavaScript and Python. Each track has a short video/animated mini-course and seven missions; one shared final mission follows the four worlds (29 total). Game mechanics support real coding practice, feedback and understanding errors.

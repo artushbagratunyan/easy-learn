@@ -9,22 +9,27 @@ import react from "@vitejs/plugin-react";
 
 let server;
 let App;
+let catalog;
+let initialResources;
 before(async () => {
   server = await createServer({
     configFile: false,
     plugins: [react()],
     optimizeDeps: { noDiscovery: true, include: [] },
-    server: { middlewareMode: true },
+    server: { middlewareMode: true, hmr: false, ws: false },
     appType: "custom",
   });
   App = (await server.ssrLoadModule("/src/App.jsx")).default;
+  const { createFixtureCatalog } = await server.ssrLoadModule("/src/services/catalogFixtures.js");
+  catalog = createFixtureCatalog({ development: true });
+  initialResources = { worlds: { status: "ready", data: await catalog.getTracks() } };
 });
 after(async () => { await server?.close(); });
 
 function render(path) {
   return renderToStaticMarkup(
     React.createElement(MemoryRouter, { initialEntries: [path] },
-      React.createElement(App)),
+      React.createElement(App, { catalog, initialResources })),
   );
 }
 
