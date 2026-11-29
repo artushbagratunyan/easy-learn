@@ -33,9 +33,7 @@ npm run dev
 
 Откройте адрес, который напечатает Vite (обычно `http://127.0.0.1:5173/`). Vite направляет запросы `/api` на Django. `npm run build` собирает фронтенд в `frontend/dist/`.
 
-## Документы
-
-### Проверка телефона и планшета в LAN
+## Проверка телефона и планшета в LAN
 
 По умолчанию `npm run dev` доступен только на этом ПК. Для временной проверки
 из **одной доверенной частной сети** оставьте Django на `127.0.0.1:8000`, а
@@ -61,7 +59,7 @@ isolation роутера, VPN и firewall, сохранив фактическу
 Техническая LAN-проверка не заменяет физическую: iPhone остаётся **BLOCKED**,
 Android tablet — **PENDING** по [матрице](docs/device-browser-matrix.md).
 
-### Проверки каркаса
+## Проверки каркаса
 
 Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
 Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manage.py check`,
@@ -70,6 +68,8 @@ Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manag
 
 Миссии пока запланированы: **7/7/7/7 + 1 итоговая = 29**, а не реализованы.
 Все публичные API кроме health описываются как будущий контракт.
+
+## Документы
 
 - [План задач](TASK.md)
 - [Архитектура](ARCHITECTURE.md)
