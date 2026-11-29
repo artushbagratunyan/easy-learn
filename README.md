@@ -4,7 +4,7 @@
 
 ## Состояние проекта
 
-Первый каркас: React + Vite на обычном JavaScript, Django + Django REST Framework, SQLite. Главная и страницы четырёх миров показывают визуальное направление. API пока содержит только `GET /api/health/`. Редактор, вход, задания, проверка кода и сохранение прогресса ещё не реализованы. Не вводите настоящий пользовательский код или секреты в этот прототип.
+Frontend Foundation COUnT (часть Wave 1): React + Vite на JavaScript, модульные страницы и путь Landing → World → Mini Course → Mission. Django + DRF/SQLite пока предоставляет только `GET /api/health/`; каталог Artush подключается через готовый read-only client контракта 0.1. Для независимой разработки есть явный fixture-режим с материалами Wave 0. Редактор, запуск/проверка кода, вход и прогресс не реализованы. Вся Wave 1 ещё не завершена.
 
 ## Локальный запуск
 
@@ -32,6 +32,34 @@ npm run dev
 ```
 
 Откройте адрес, который напечатает Vite (обычно `http://127.0.0.1:5173/`). Vite направляет запросы `/api` на Django. `npm run build` собирает фронтенд в `frontend/dist/`.
+
+### Frontend до готовности API каталога
+
+По умолчанию `npm run dev`, `npm run dev:lan`, build и preview используют
+реальный same-origin API. Пока каталог Artush не интегрирован, учебные страницы
+показывают честную ошибку/404 источника. Автоматического перехода на fixtures нет.
+
+Для frontend-разработки без backend запустите из `frontend/`:
+
+```powershell
+npm run dev:fixtures
+```
+
+Вверху появится постоянная подпись «Демонстрационные данные Wave 0».
+Сценарий: `/` → `/worlds/html` →
+`/worlds/html/lessons/html-foundations` → `/missions/html-01`.
+Fixtures содержат четыре существующих мира, один HTML-урок и только html-01
+из утверждённого материала Hayk. Остальные миры показывают пустые состояния;
+семь миссий каждого мира — план, а не семь готовых описаний. Детальная final-01
+пока не утверждена; её UI поддерживает API с четырьмя related_tracks без пятого мира.
+
+`npm run dev:fixtures:lan` включает тот же явный dev-режим для доверенной LAN;
+правила Firewall и приватной сети ниже сохраняются. Production build всегда
+использует API; `npm run build -- --mode fixtures` намеренно отклоняется.
+Fixtures не включаются незаметно при недоступности API и исключены из обычной сборки.
+
+HTML-примеры и стартовый код отображаются как текст. Две рабочие зоны —
+редактор и preview/check — явно недоступны; кнопки не отправляют решения.
 
 ## Проверка телефона и планшета в LAN
 
@@ -62,12 +90,21 @@ Android tablet — **PENDING** по [матрице](docs/device-browser-matrix.
 ## Проверки каркаса
 
 Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
+44 frontend tests включают исходные 8, API/fixtures, состояния страниц,
+безопасный вывод HTML, отмену запросов и историю роутера в памяти.
+Они не заменяют реальные браузерные и физические проверки.
 Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manage.py check`,
 `manage.py makemigrations --check --dry-run`, `manage.py migrate --noinput`,
 `manage.py test`. Полный CI описан в `.github/workflows/ci.yml`.
 
 Миссии пока запланированы: **7/7/7/7 + 1 итоговая = 29**, а не реализованы.
 Все публичные API кроме health описываются как будущий контракт.
+
+Минимальный fixture создаётся из одного утверждённого источника. Из корня:
+`node tools/sync-learning-fixture.mjs --check` проверяет актуальность;
+`node tools/sync-learning-fixture.mjs` явно обновляет копию после согласованного
+изменения `docs/learning/wave-0-content.md`. Не брать неинтегрированную ветку
+контента автоматически. Тесты также проверяют соответствие источнику.
 
 ## Документы
 
@@ -78,5 +115,6 @@ Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manag
 - [Единый API-контракт](docs/api-contract.md)
 - [Решения и согласование](docs/wave-0-decisions.md)
 - [Итоговый отчёт Wave 0](docs/wave-0-final-report.md)
+- [Frontend Foundation Wave 1: реализация и ограничения](docs/wave-1-frontend-report.md)
 
 Файл `Build Coding Adventure.make`, если он находится в рабочей папке, — пользовательский экспорт дизайна. Он не является частью запускаемого приложения и не должен автоматически добавляться в коммиты.
