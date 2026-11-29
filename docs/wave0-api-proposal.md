@@ -1,6 +1,6 @@
 # Easy Learn — Wave 0 Backend & API Proposal
 
-**Author:** Artush  
+**Author:** Artush
 **Status:** Proposed — pending team approval
 
 ## Technology Stack
