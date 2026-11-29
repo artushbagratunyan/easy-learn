@@ -35,7 +35,7 @@ const worlds = [
     icon: "✳",
     className: "python",
     description: "Решай задачи и исследуй данные.",
-    missions: 8,
+    missions: 7,
   },
 ];
 
@@ -50,7 +50,7 @@ function WorldCard({ world }) {
       </span>
       <span className="world-copy">
         <span className="eyebrow">
-          {world.language} · {world.missions} миссий в дизайн-макете
+          {world.language} · {world.missions} миссий запланировано
         </span>
         <strong>{world.title}</strong>
         <span>{world.description}</span>
@@ -94,7 +94,7 @@ function Home() {
             </div>
             <div>
               <strong>29</strong>
-              <span>миссий в макете</span>
+              <span>миссий: 28 + 1 итоговая</span>
             </div>
             <div>
               <strong>∞</strong>
@@ -187,7 +187,7 @@ function World() {
       <div className="coming-panel">
         <strong>Путь обучения готовится</strong>
         <p>
-          Дизайн предусматривает {world.missions} миссий. Содержимое, редактор и
+          В этом мире запланировано {world.missions} миссий. Содержимое, редактор и
           безопасная проверка кода появятся в следующих этапах.
         </p>
         <Link className="button button-primary" to="/worlds">
