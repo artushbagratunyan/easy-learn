@@ -10,7 +10,7 @@ export function createCatalogApi({ fetchImpl = globalThis.fetch } = {}) {
         headers: { Accept: "application/json" }, signal,
       });
     } catch (error) {
-      if (error.name === "AbortError") throw error;
+      if (error?.name === "AbortError") throw error;
       throw new CatalogError("network");
     }
     if (!response.ok) throw new CatalogError(response.status === 404 ? "not_found" : "http", response.status);
@@ -20,7 +20,7 @@ export function createCatalogApi({ fetchImpl = globalThis.fetch } = {}) {
     let data;
     try { data = await response.json(); }
     catch (error) {
-      if (error.name === "AbortError") throw error;
+      if (error?.name === "AbortError") throw error;
       throw new CatalogError("format");
     }
     signal?.throwIfAborted();

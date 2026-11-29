@@ -83,6 +83,7 @@ export function parseMission(value) {
     if (result.track !== null || result.lesson !== null || result.order !== 29) invalid();
     result.related_tracks = unique(list(v.related_tracks, 4, (s) => id(s, isTrackSlug)), (s) => s);
     if (result.related_tracks.length !== 4) invalid();
+    if (result.prerequisites.length !== 4 || trackSlugs.some((s) => !result.prerequisites.includes(`${s}-07`))) invalid();
   } else if (!result.id.startsWith(`${result.track}-`)) invalid();
   return result;
 }
