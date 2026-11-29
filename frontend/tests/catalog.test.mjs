@@ -61,6 +61,13 @@ test("invalid identifiers never reach fetch", async () => {
   }
   assert.equal(calls, 0);
 });
+test("lesson slugs and Unicode limits follow contract field types, not narrower UI assumptions", async () => {
+  const lesson = { ...await fixture.getLesson("html-foundations"), slug: "HTML_01", title: "🌍".repeat(160) };
+  const api = createCatalogApi({ fetchImpl: async (path) => {
+    assert.equal(path, "/api/lessons/HTML_01/"); return jsonResponse(lesson);
+  } });
+  assert.equal((await api.getLesson("HTML_01")).title, lesson.title);
+});
 test("malformed structures, duplicate IDs and mismatched resource identity are rejected", async () => {
   for (const data of [null, {}, { results: "wrong" }, { results: [{ slug: "unknown" }] }, { results: [await fixture.getTrack("html"), await fixture.getTrack("html")] }]) {
     await assert.rejects(createCatalogApi({ fetchImpl: async () => jsonResponse(data) }).getTracks(), { kind: "format" });

@@ -68,7 +68,7 @@ test("HTTP, network and format error UI offers retry without exposing diagnostic
   }
 });
 test("unknown route IDs and wrong lesson-world relationship show Not Found", () => {
-  for (const path of ["/worlds/no-world", "/missions/html-99", "/worlds/html/lessons/INVALID", "/unknown"]) {
+  for (const path of ["/worlds/no-world", "/missions/html-99", "/worlds/html/lessons/invalid.value", "/unknown"]) {
     assert.ok(render(path).includes("Страница не найдена"), path);
   }
   const mismatch = { "lesson:css:html-foundations": resources["lesson:html:html-foundations"] };

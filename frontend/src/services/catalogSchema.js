@@ -1,7 +1,7 @@
 // API 0.1 public allowlists. Unknown properties never reach page components.
 export const trackSlugs = ["html", "css", "javascript", "python"];
 export const isTrackSlug = (value) => trackSlugs.includes(value);
-export const isLessonSlug = (value) => typeof value === "string" && /^[a-z][a-z0-9-]{0,63}$/.test(value);
+export const isLessonSlug = (value) => typeof value === "string" && /^[A-Za-z0-9_-]{1,64}$/.test(value);
 export const isMissionId = (value) => typeof value === "string" && /^(?:(?:html|css|javascript|python)-0[1-7]|final-01)$/.test(value);
 
 export class CatalogError extends Error {
@@ -14,7 +14,7 @@ export class CatalogError extends Error {
 }
 const invalid = () => { throw new CatalogError("format"); };
 const object = (value) => value && typeof value === "object" && !Array.isArray(value) ? value : invalid();
-const text = (value, max) => typeof value === "string" && value.length <= max && value.trim() ? value : invalid();
+const text = (value, max) => typeof value === "string" && value.length <= max * 2 && [...value].length <= max && value.trim() ? value : invalid();
 const integer = (value, min, max) => Number.isInteger(value) && value >= min && value <= max ? value : invalid();
 const id = (value, check) => check(value) ? value : invalid();
 const list = (value, max, parse) => Array.isArray(value) && value.length <= max ? value.map(parse) : invalid();
@@ -77,7 +77,6 @@ export function parseMission(value) {
     check_type: text(v.check_type, 32), public_criteria: list(v.public_criteria, 20, (item) => text(item, 1000)),
   };
   if (!result.hints.length || !result.public_criteria.length || result.prerequisites.includes(result.id)) invalid();
-  if (!/^[a-z_]+$/.test(result.check_type)) invalid();
   if (result.id === "html-01" && result.check_type !== "html_structure") invalid();
   if (result.id === "final-01") {
     if (result.track !== null || result.lesson !== null || result.order !== 29) invalid();
