@@ -4,11 +4,35 @@
 
 > **Согласовано 28.11.2026:** дизайн Figma Make — визуальный и UX-референс, не техническая база. Технологии: React + Vite на обычном JavaScript (без TypeScript), Django + DRF, SQLite для первого этапа. Next.js и PostgreSQL не входят в начальный каркас. Решение о смене базы принимается по результатам проверки нагрузки перед публичным запуском.
 
+> **Wave 0, 29.11.2026:** реализованы только главная, список/страницы миров, 404 и read-only health. Учебный цикл ниже — целевая архитектура. Канонические [API 0.1](docs/api-contract.md), [реестр Hayk](docs/learning/wave-0-content.md) и [подтверждение COUnT](docs/wave-0-decisions.md) согласуют документы. Экспорт Figma локально прочитан; названия Hayk — учебная переработка, а не буквальная копия макета.
+
 ## 1. Идея проекта / Product idea
 
-**RU.** Easy Learn — full-stack образовательный сайт для новичков, которые хотят освоить HTML, CSS, JavaScript и Python. Пользователь выбирает язык/раздел, проходит короткий мини-курс с видео или анимированными объяснениями, а затем выполняет последовательность из 10–20 практических заданий. Игровая механика сопровождает работу с настоящим кодом: помогает поставить цель, увидеть результат и понять ошибку.
+### Реализованная часть COUnT в Wave 1 / Current frontend foundation
 
-**EN.** Easy Learn is a full-stack learning website for beginners studying HTML, CSS, JavaScript, and Python. A learner chooses a language/track, completes a short mini-course with video or animated explanations, then works through a sequence of 10–20 practical challenges. Game mechanics support real coding practice: they provide a goal, show the result, and help learners understand mistakes.
+Landing сохранён. Frontend разделён на `app` (routes/layout/provider), `pages`,
+`components`, `features/learning` (визуальные сведения миров и минимальный fixture),
+`services` (API 0.1, публичные схемы, fixture transport, ownership запросов),
+`hooks` (состояние ресурса), `styles`; тесты — `frontend/tests`.
+Путь: `/worlds/:slug` → `/worlds/:slug/lessons/:lessonSlug` → `/missions/:missionId`.
+Страницы имеют loading/error/empty/not-found, breadcrumbs и безопасные текстовые
+примеры. Read-only API является источником по умолчанию. Fixtures включаются
+только явным dev mode, не используются как fallback и не содержат скрытых правил.
+AbortController и ownership запроса предотвращают устаревшие ответы при навигации.
+Optional initialResources поддерживает детерминированный SSR-рендер в тестах;
+сеть всегда проходит публичные schema allowlists. Это не пользовательский ввод.
+
+**EN.** COUnT's Wave 1 frontend foundation adds modular routes/pages and a
+replaceable read-only API 0.1 catalog source. Explicit development fixtures cover
+the approved first HTML path only. API errors never switch data sources. Examples
+are escaped text; editor/preview/check zones are disabled. No catalog backend,
+learner accounts, execution or progress is added. Artush's API integration,
+Hayk's current specifications and real browser/device acceptance remain separate;
+the whole Wave 1 is not declared complete. See [frontend report](docs/wave-1-frontend-report.md).
+
+**RU.** Easy Learn — full-stack образовательный сайт для новичков, которые хотят освоить HTML, CSS, JavaScript и Python. Пользователь выбирает направление, проходит мини-курс с видео или анимированными объяснениями и семь практических миссий. После четырёх миров предусмотрена одна итоговая миссия: 7/7/7/7 + 1 = 29. Игровая механика помогает поставить цель, увидеть результат и понять ошибку.
+
+**EN.** Easy Learn is a full-stack beginner platform for HTML, CSS, JavaScript and Python. Each track has a short video/animated mini-course and seven missions; one shared final mission follows the four worlds (29 total). Game mechanics support real coding practice, feedback and understanding errors.
 
 ### Для кого / Audience
 
@@ -31,7 +55,7 @@
 1. Главная показывает четыре раздела: HTML, CSS, JavaScript, Python.
 2. Пользователь открывает раздел и видит описание, навыки и примерную длительность.
 3. Перед задачами он проходит мини-курс: короткие главы с видео **или** анимированными схемами, кодовыми примерами, паузами-вопросами и мини-проверками. Видео не обязательно для каждой темы; анимация должна объяснять изменение кода/состояния, а не быть декоративной.
-4. После курса открывается последовательность из 10–20 задач, от базовых к более сложным. Первая версия может запуститься с 10 хорошо подготовленными задачами в каждом разделе; цель — расширить до 10–20.
+4. После курса открываются семь миссий направления, от базовых к более сложным. После четырёх миров — одна общая итоговая миссия. Количество не означает готовность содержания или безопасного исполнения.
 5. После каждой задачи ученик получает результат, понятное объяснение, подсказки по ступеням и кнопку перехода дальше. Ошибка не блокирует обучение.
 6. В конце раздела — мини-проект, где навыки объединяются; после завершения виден прогресс и следующий рекомендуемый раздел.
 
@@ -48,9 +72,9 @@
 
 ### Формат задания / Challenge format
 
-Каждая задача содержит: цель; короткий контекст; стартовый код или пустой шаблон; критерии проверки; 1–3 пошаговые подсказки; ожидаемое поведение; разбор решения и дополнительное усложнение. Типы задач: дописать код, починить баг, предсказать вывод, получить целевой результат, изменить/расширить мини-проект. В каждом разделе 10–20 задач распределены по уровням сложности, а не случайно.
+Каждая задача содержит цель, контекст, инструкции, объяснение, стартовый код, критерии, 1–3 подсказки и ожидаемое поведение. Публичные поля определяет API 0.1; скрытые правила и ответы не выдаются. Разбор решения и дополнительные упражнения — будущие расширения. Типы: дописать код, починить баг, предсказать вывод, получить целевой результат, расширить мини-проект. Семь миссий каждого мира распределены по сложности; одна итоговая связывает четыре направления.
 
-**EN.** The learner selects one of four tracks, completes a short mini-course, and then solves 10–20 progressively harder coding challenges. Each course is split into short chapters with either video or purposeful animations, code examples, pause-and-think questions, and tiny checks. Animations explain how code changes the browser/program state; they are not decoration. A first release may launch with 10 polished challenges per track and grow toward 20. Most challenges require writing or fixing code; multiple choice is reserved for quick knowledge checks. Each track ends with an integrated mini-project.
+**EN.** The learner selects one of four tracks, completes a short mini-course and seven progressively harder coding missions. Chapters use video or purposeful animations, examples and tiny checks. One shared final mission follows all four tracks: 7/7/7/7 + 1 = 29. Readiness and safety remain separate gates. Most missions require writing or fixing code; multiple choice is reserved for quick knowledge checks.
 
 ## 3. Как обучать четырём темам / Learning loop for four subjects
 
@@ -78,7 +102,7 @@
 ### MVP (первый работающий учебный контур)
 
 1. Главная с выбором одного из четырёх разделов.
-2. Страница раздела с кратким планом мини-курса и 10–20 задачами, сгруппированными по сложности.
+2. Страница раздела с планом мини-курса и семью миссиями по сложности; общая итоговая миссия следует за четырьмя мирами.
 3. Мини-курс: главы с видео/анимацией, примерами кода и встроенными микро-проверками.
 4. После завершения курса — страница задач с редактором, предпросмотром/запуском, подсказками, проверкой и разбором.
 5. Мини-проект и прогресс по навыкам.
@@ -185,7 +209,7 @@ Security review — обязательный этап разработки и у
 ## 7. UX и визуальный стиль / UX and visual direction
 
 - Визуальный ориентир — Figma Make «Build Coding Adventure»: тёмный фиолетовый игровой интерфейс, главная с картой миров, четыре мира HTML Island, CSS Kingdom, JavaScript City и Python Universe, экран миссии с целью, подсказкой, редактором и результатом. Использовать игровые образы для объяснения реального кода.
-- Макет показывает 29 миссий (7/7/7/8), карту, playground, quests, leaderboard, achievements, inventory, profile, настройки и регистрацию. Это карта интерфейса, а не подтверждённый объём первого релиза: сначала сквозной учебный сценарий и безопасный редактор; остальные экраны — после проверки базового цикла.
+- Макет сверён как референс. Его прежняя разбивка заменена решением COUnT: 7/7/7/7 + 1 = 29. В нём также есть карта, playground, quests, leaderboard, achievements, inventory, profile, настройки и регистрация. Это карта возможного интерфейса, а не готовые функции или обязательный объём первого релиза.
 - На экране задания три понятные зоны: цель и подсказки; редактор; результат/проверка.
 - Цветовые метки отделяют языки, но сохраняют общую систему компонентов.
 - Прогресс показывается как завершённые навыки и проекты, а не только очки.
@@ -202,7 +226,7 @@ Security review — обязательный этап разработки и у
 4. Первый язык интерфейса и озвучки: русский, армянский или английский?
 5. Для первой версии курса выбрать видео, анимации или смешанный формат?
 6. Как организовать совместное прохождение/peer review после одиночного MVP?
-7. Подтвердить объём и содержание миссий: старый план предполагал 10–20 задач на раздел, а дизайн показывает 7/7/7/8. Решить по результатам подготовки контента, не выдавать число из макета за готовые задания.
+7. Количество уже зафиксировано: 7/7/7/7 + 1 = 29. Детальную спецификацию final-01 подготовить в будущей волне; текущая концепция не является утверждённым содержанием.
 
 ## 9. English summary
 
@@ -223,7 +247,7 @@ An integrated mini-portfolio can combine the tracks: HTML provides structure, CS
 
 ### MVP and later phases
 
-The MVP should include a home page with four tracks; a track page with a short video/animated mini-course followed by 10–20 progressive challenges; a challenge experience with an editor, sandboxed preview or safe check, progressive hints, and explanations; and an integrated mini-project. Save attempts and learner progress. Deliver at least 10 polished challenges per track in the first release, with a clear path to grow each track to 20.
+The future MVP includes four track pages, short video/animated courses and seven missions per track, a safe editor/check flow, hints and progress. One cross-track final mission brings the total to 29 (7/7/7/7 + 1). Only the shell and health endpoint exist in Wave 0; the learning flow and final mission are not implemented.
 
 Later phases can add more lessons, integrated projects, profile/achievements, peer review, and a safe Python runtime. Do not run learner-provided Python directly inside Django. Early Python challenges can use expected-output or reasoning tasks; execution can be added later in an isolated worker or runner.
 
