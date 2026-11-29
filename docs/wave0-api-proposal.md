@@ -1,41 +1,77 @@
-# Easy Learn — Wave 0 Manual Test Report
+# Easy Learn — Wave 0 Backend & API Proposal
 
-**Tester:** Artush  
-**Date:** 29.11.2026  
-**Project:** Easy Learn  
-**Wave:** 0
+**Author:** Artush  
+**Status:** Proposed — pending team approval
 
-## Test Environment
+## Technology Stack
 
-- OS: Windows 11
-- Desktop browsers available: Chrome, Firefox, Edge
-- Mobile device: iPhone 16 Pro
-- Tablet: Android
+- Django
+- Django REST Framework
+- SQLite
 
-## Test Results
+## Data Models
 
-| Test | Status |
-|---|---|
-| Django backend startup | PASS |
-| Django health endpoint | PASS |
-| React frontend startup | PASS |
-| Home page | PASS |
-| HTML Island | PASS |
-| CSS Kingdom | PASS |
-| JavaScript City | PASS |
-| Python Universe | PASS |
-| Desktop functionality | PASS |
-| iPhone testing | BLOCKED |
-| Android tablet testing | PENDING |
+### Track
 
-## Known Issues
+- id
+- name
+- slug
+- description
+- order
 
-- The website could not be loaded on the iPhone through the local network.
-- The cause of the connection issue has not been confirmed.
-- Android tablet testing has not been performed yet.
+### Lesson
 
-## Conclusion
+- id
+- track (ForeignKey)
+- title
+- content
+- order
 
-The frontend and backend successfully run in the local desktop environment. The Django health endpoint returns `status: ok`.
+### Challenge
 
-Mobile and tablet verification remains incomplete.
+- id
+- lesson (ForeignKey)
+- title
+- description
+- starter_code
+- hints
+- validation_type
+- validation_rules
+- order
+
+## Relationships
+
+- Track → Lessons: One-to-Many
+- Lesson → Challenges: One-to-Many
+
+## Proposed API Endpoints
+
+- GET /api/tracks/
+- GET /api/tracks/{id}/
+- GET /api/lessons/
+- GET /api/lessons/{id}/
+- GET /api/challenges/{id}/
+
+## Security Requirements
+
+- Do not execute untrusted user code inside Django.
+- Do not expose hidden validation rules.
+- Validate incoming data.
+- Apply appropriate input size limits.
+- Agree on a safe mission validation strategy before implementation.
+
+## Pending Decisions
+
+- Final model fields.
+- Mission data format.
+- First HTML mission validation strategy.
+- API response structure.
+- Team approval from COUnT and Hayk.
+
+Implementation begins after Wave 0 approval.
+
+## COUnT technical review ? 29.11.2026
+
+Original proposal by Artush preserved above. Moved from `wave0-manual-test-report.md`; original commit and author metadata remain unchanged. This proposal is not an implemented API or evidence of team approval.
+
+Required reconciliation: stable public slugs/mission IDs rather than database IDs in URLs; explicit field types and uniqueness; `check_type` as the single public name for `validation_type`; explicit serializer allowlists excluding `validation_rules` and hidden cases; display order constraints; cross-track prerequisites for the final mission; request limits, errors, permissions and structural HTML checking without execution. The consolidated decision document will be `docs/api-contract.md`; no catalog models or endpoints are implemented in Wave 0.
