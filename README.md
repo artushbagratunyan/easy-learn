@@ -10,11 +10,20 @@ Wave 1 integration: React + Vite на JavaScript показывает путь L
 
 Нужны Node.js с npm и Python версии, совместимой с `backend/requirements.txt`.
 
+На чистом компьютере сначала получите актуальную интеграционную ветку:
+
+```powershell
+git clone https://github.com/artushbagratunyan/easy-learn.git
+cd easy-learn
+git switch dev
+```
+
 В первом терминале PowerShell:
 
 ```powershell
 cd backend
 python -m venv .venv
+.\.venv\Scripts\python.exe -m pip install --upgrade pip
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
