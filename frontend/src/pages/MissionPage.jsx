@@ -31,7 +31,7 @@ export function MissionContent({ mission }) {
       </section>
       <section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
         <h2 id="code-title">Стартовый код</h2><p>Исходный текст для чтения. Редактирование пока недоступно.</p>
-        <pre className="starter-code"><code>{mission.starter_code}</code></pre>
+        <pre className="starter-code" tabIndex={0} aria-label="Стартовый код миссии"><code>{mission.starter_code}</code></pre>
         <button className="button button-quiet" type="button" disabled>Редактор — в следующей волне</button>
       </section>
       <section className="learning-panel result-zone" aria-labelledby="result-title"><span className="zone-label">03 · РЕЗУЛЬТАТ</span>
@@ -42,6 +42,9 @@ export function MissionContent({ mission }) {
         <button className="button button-quiet" type="button" disabled>Проверка пока недоступна</button>
       </section>
     </div>
+    {mission.lesson && mission.track && <Link className="button button-quiet mission-return" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>
+      ← К мини-курсу
+    </Link>}
   </>;
 }
 function MissionResource({ missionId }) {

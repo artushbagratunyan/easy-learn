@@ -22,6 +22,9 @@ export function LessonContent({ lesson, lessons }) {
     <section className="learning-section"><h2>Связанные миссии</h2>
       {lesson.missions.length ? <ol className="mission-list">{lesson.missions.map((mission) => <MissionCard key={mission.id} mission={mission} />)}</ol>
         : <EmptyState title="Миссии этого урока готовятся" />}
+      {lesson.missions.length > 0 && <Link className="button button-quiet lesson-start" to={`/missions/${lesson.missions[0].id}`}>
+        Начать первую доступную миссию →
+      </Link>}
     </section>
     <nav className="lesson-navigation" aria-label="Навигация по мини-курсу">
       {index > 0 && <Link className="button button-quiet" to={`/worlds/${lesson.track}/lessons/${lessons[index - 1].slug}`}>← {lessons[index - 1].title}</Link>}
