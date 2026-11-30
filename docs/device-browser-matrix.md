@@ -1,13 +1,18 @@
-# Wave 0 — device and browser evidence
+# Wave 0–1 — device and browser evidence
+
+Wave 1 decision, 30.11.2026 (COUnT): human browser acceptance is **DEFERRED**
+to later waves, as are physical mobile checks. They remain mandatory before a
+public stable release. Automated tests and Edge headless do not replace them.
+The statuses below are observed states, not PASS results.
 
 Source: [Artush's manual report](wave0-manual-test-report.md), **29.11.2026**.
 Compiled by COUnT on 29.11.2026. No new physical tests are claimed here.
 
 - **Windows 11 desktop — reported PASS:** Django and React startup, health,
   home and all four world pages. Browser/version per scenario was not recorded.
-- **Chrome — AVAILABLE, individual test NOT VERIFIED.** Version not supplied.
-- **Firefox — AVAILABLE, individual test NOT VERIFIED.** Version not supplied.
-- **Edge — AVAILABLE, individual test NOT VERIFIED.** Version not supplied.
+- **Chrome — NOT TESTED** individually. Available; version not supplied.
+- **Firefox — NOT TESTED** individually. Available; version not supplied.
+- **Edge — NOT TESTED** manually. Available; version not supplied. Edge headless evidence is recorded separately.
 - **iPhone 16 Pro — BLOCKED:** site did not load over LAN. OS/browser versions
   and sole cause are unknown. A configuration correction does not close this test.
 - **Android tablet — PENDING:** not tested; model, OS and browser unknown.

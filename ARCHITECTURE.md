@@ -4,9 +4,32 @@
 
 > **Согласовано 28.11.2026:** дизайн Figma Make — визуальный и UX-референс, не техническая база. Технологии: React + Vite на обычном JavaScript (без TypeScript), Django + DRF, SQLite для первого этапа. Next.js и PostgreSQL не входят в начальный каркас. Решение о смене базы принимается по результатам проверки нагрузки перед публичным запуском.
 
-> **Wave 0, 29.11.2026:** реализованы только главная, список/страницы миров, 404 и read-only health. Учебный цикл ниже — целевая архитектура. Канонические [API 0.1](docs/api-contract.md), [реестр Hayk](docs/learning/wave-0-content.md) и [подтверждение COUnT](docs/wave-0-decisions.md) согласуют документы. Экспорт Figma локально прочитан; названия Hayk — учебная переработка, а не буквальная копия макета.
+> **Wave 0, 29.11.2026:** тогда были реализованы только главная, список/страницы миров, 404 и read-only health. В Wave 1 добавлены read-only каталог, урок и одна опубликованная миссия; редактор и проверка кода остаются целевой архитектурой. Канонические [API 0.1](docs/api-contract.md), [реестр Hayk](docs/learning/wave-0-content.md) и [подтверждение COUnT](docs/wave-0-decisions.md) согласуют документы.
 
 ## 1. Идея проекта / Product idea
+
+### Реализованная интеграция Wave 1 / Current learning catalog
+
+Landing сохранён. Frontend разделён на `app` (routes/layout/provider), `pages`,
+`components`, `features/learning` (визуальные сведения миров и минимальный fixture),
+`services` (API 0.1, публичные схемы, fixture transport, ownership запросов),
+`hooks` (состояние ресурса), `styles`; тесты — `frontend/tests`.
+Путь: `/worlds/:slug` → `/worlds/:slug/lessons/:lessonSlug` → `/missions/:missionId`.
+Страницы имеют loading/error/empty/not-found, breadcrumbs и безопасные текстовые
+примеры. Read-only API является источником по умолчанию. Fixtures включаются
+только явным dev mode, не используются как fallback и не содержат скрытых правил.
+AbortController и ownership запроса предотвращают устаревшие ответы при навигации.
+Optional initialResources поддерживает детерминированный SSR-рендер в тестах;
+сеть всегда проходит публичные schema allowlists. Это не пользовательский ввод.
+
+**EN.** COUnT's Wave 1 frontend foundation adds modular routes/pages and a
+replaceable read-only API 0.1 catalog source. Explicit development fixtures cover
+the approved first HTML path only. API errors never switch data sources. Examples
+are escaped text; editor/preview/check zones are disabled. Artush's Django
+catalog publishes four worlds, one HTML lesson and html-01 through five GET
+endpoints. Hayk's UX specification informs the learning screens. No learner
+accounts, execution or progress is added. Manual device acceptance remains open;
+Wave 1 is not declared complete. See [integration report](docs/wave-1-final-report.md).
 
 **RU.** Easy Learn — full-stack образовательный сайт для новичков, которые хотят освоить HTML, CSS, JavaScript и Python. Пользователь выбирает направление, проходит мини-курс с видео или анимированными объяснениями и семь практических миссий. После четырёх миров предусмотрена одна итоговая миссия: 7/7/7/7 + 1 = 29. Игровая механика помогает поставить цель, увидеть результат и понять ошибку.
 
