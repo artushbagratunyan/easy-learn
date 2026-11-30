@@ -28,10 +28,10 @@ class FoundationTests(SimpleTestCase):
                 response = getattr(client, method)('/api/health/')
                 self.assertEqual(response.status_code, 405)
 
-    def test_unknown_api_has_no_catalog_or_debug_trace(self):
+    def test_unsupported_api_routes_have_no_debug_trace(self):
         with override_settings(DEBUG=False):
             client = Client(HTTP_HOST='127.0.0.1')
-            for path in ['/api/tracks/', '/api/challenges/html-01/', '/api/missing/']:
+            for path in ['/api/csrf/', '/api/challenges/html-01/check/', '/api/missing/']:
                 with self.subTest(path=path):
                     response = client.get(path)
                     self.assertEqual(response.status_code, 404)
