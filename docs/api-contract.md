@@ -2,9 +2,10 @@
 
 Версия проекта контракта: **0.1, 29.11.2026**. Подготовлен COUnT на основе
 [предложения Artush](wave0-api-proposal.md) и [контента Hayk](learning/wave-0-content.md).
-Статус согласования: [журнал решений](wave-0-decisions.md). Это спецификация
-будущих функций: сейчас существует только `GET /api/health/` → `200 {"status":"ok"}`.
-Ни модели каталога, ни перечисленные ниже endpoints в Wave 0 не реализуются.
+Статус согласования: [журнал решений](wave-0-decisions.md). В Wave 1 реализованы
+модели каталога и пять перечисленных ниже GET endpoints, а также существующий
+`GET /api/health/` → `200 {"status":"ok"}`. POST-проверка и CSRF bootstrap
+остаются спецификацией будущих функций. Описание Wave 0 ниже сохраняет исторический контекст.
 
 ## Модель данных
 
@@ -97,7 +98,7 @@ Example (short prose, but real first-mission values):
 Пример не заменяет её. Контент/API должны собираться из одного источника
 при реализации, а не расходящихся копий этих примеров.
 
-## API (будущее)
+## API (GET реализованы в Wave 1; POST — будущее)
 
 JSON only, same-origin, no wildcard CORS. Trailing slash required.
 GET endpoints are anonymous read-only and contain only published content.
@@ -174,6 +175,6 @@ This 0.1 contract unifies Artush's Track/Lesson/Challenge model with Hayk's
 stable mission IDs and learning fields. Four tracks have seven missions each;
 one final mission links all four without creating another world. Public data
 uses explicit allowlists; validation rules and hidden tests stay private.
-Only health is implemented. Catalog, CSRF bootstrap and checking endpoints
-are future specifications. Team approval is recorded separately and must not
+Health and the five read-only catalog endpoints are implemented in Wave 1.
+CSRF bootstrap and checking endpoints remain future specifications. Team approval is recorded separately and must not
 be inferred from this document or from successful builds.

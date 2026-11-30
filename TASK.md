@@ -70,15 +70,14 @@ Wave 0 выполняет COUnT; исходное распределение н�
 
 ### Волна 1 — достроить навигационный и визуальный каркас
 
-**Часть COUnT подготовлена, Wave 1 целиком открыта.**
-Ветка `feat/count-learning-foundation`, [PR #16](https://github.com/artushbagratunyan/easy-learn/pull/16):
-модульный frontend, маршруты World → Lesson → Mission, API 0.1 client,
-явный development fixture для html-01, loading/error/empty/404, 44 frontend tests.
-Backend и ветки участников не меняются. Это не закрывает
-[Issue #5](https://github.com/artushbagratunyan/easy-learn/issues/5).
-После интеграции backend Artush требуется реальная проверка API без fixtures;
-после спецификаций Hayk — сверка контента/UX; браузерный и ручной gate остаются.
-Собственный scope, проверки и ограничения: [frontend report](docs/wave-1-frontend-report.md).
+**Техническая интеграция Wave 1 выполнена; ручной gate открыт.**
+[PR #16](https://github.com/artushbagratunyan/easy-learn/pull/16) внёс модульный frontend,
+[PR #17](https://github.com/artushbagratunyan/easy-learn/pull/17) — read-only backend Artush,
+[PR #18](https://github.com/artushbagratunyan/easy-learn/pull/18) — адаптированную UX-спецификацию Hayk.
+Данные идут из Django API по умолчанию; fixture включается только явно. Проверены
+живые ответы API и Vite proxy, frontend/backend тесты и сборка. Ручной отчёт на
+реальных браузерах и устройствах не предоставлен; [Issue #5](https://github.com/artushbagratunyan/easy-learn/issues/5)
+остаётся открытой. Результаты и ограничения: [итоговый отчёт](docs/wave-1-final-report.md).
 
 1. **Айк:** передать спецификацию экранов World → мини-курс → Mission: состояния, тексты, размеры и поведение на узком экране; выбрать необходимые изображения/иконки из разрешённых материалов.
 2. **COUnT:** реализовать эти маршруты и общий UI на React/JavaScript; связать переходы, состояния загрузки/ошибки и базовую доступность; добавить клиент API без доверенного рендеринга ученического HTML.

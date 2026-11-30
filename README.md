@@ -4,7 +4,7 @@
 
 ## Состояние проекта
 
-Frontend Foundation COUnT (часть Wave 1): React + Vite на JavaScript, модульные страницы и путь Landing → World → Mini Course → Mission. Django + DRF/SQLite пока предоставляет только `GET /api/health/`; каталог Artush подключается через готовый read-only client контракта 0.1. Для независимой разработки есть явный fixture-режим с материалами Wave 0. Редактор, запуск/проверка кода, вход и прогресс не реализованы. Вся Wave 1 ещё не завершена.
+Wave 1 integration: React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. Для независимой frontend-разработки есть явный fixture-режим. Редактор, запуск/проверка кода, вход и прогресс не реализованы. Wave 1 остаётся открытой до обязательной ручной приёмки.
 
 ## Локальный запуск
 
@@ -18,10 +18,11 @@ python -m venv .venv
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
+.\.venv\Scripts\python.exe manage.py seed_learning_catalog
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
-Проверка API: `http://127.0.0.1:8000/api/health/` возвращает `{"status":"ok"}`. При `DJANGO_DEBUG=1` используется только локальный временный ключ. Для любого другого режима задайте `DJANGO_SECRET_KEY` и `DJANGO_ALLOWED_HOSTS`; пример переменных есть в `backend/.env.example`. Файл `.env` не читается автоматически.
+Проверка API: `/api/health/` возвращает `{"status":"ok"}`, `/api/tracks/` — четыре мира. Повторный seed безопасен и не перезаписывает несовпадающие записи. При `DJANGO_DEBUG=1` используется только локальный временный ключ. Для любого другого режима задайте `DJANGO_SECRET_KEY` и `DJANGO_ALLOWED_HOSTS`; пример переменных есть в `backend/.env.example`. Файл `.env` не читается автоматически.
 
 Во втором терминале:
 
@@ -33,11 +34,11 @@ npm run dev
 
 Откройте адрес, который напечатает Vite (обычно `http://127.0.0.1:5173/`). Vite направляет запросы `/api` на Django. `npm run build` собирает фронтенд в `frontend/dist/`.
 
-### Frontend до готовности API каталога
+### Источник учебных данных
 
 По умолчанию `npm run dev`, `npm run dev:lan`, build и preview используют
-реальный same-origin API. Пока каталог Artush не интегрирован, учебные страницы
-показывают честную ошибку/404 источника. Автоматического перехода на fixtures нет.
+реальный same-origin API. Если Django недоступен, учебные страницы показывают
+ошибку загрузки с повторной попыткой. Автоматического перехода на fixtures нет.
 
 Для frontend-разработки без backend запустите из `frontend/`:
 
@@ -87,7 +88,7 @@ isolation роутера, VPN и firewall, сохранив фактическу
 Техническая LAN-проверка не заменяет физическую: iPhone остаётся **BLOCKED**,
 Android tablet — **PENDING** по [матрице](docs/device-browser-matrix.md).
 
-## Проверки каркаса
+## Проверки интеграции
 
 Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
 44 frontend tests включают исходные 8, API/fixtures, состояния страниц,
@@ -95,10 +96,11 @@ Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
 Они не заменяют реальные браузерные и физические проверки.
 Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manage.py check`,
 `manage.py makemigrations --check --dry-run`, `manage.py migrate --noinput`,
-`manage.py test`. Полный CI описан в `.github/workflows/ci.yml`.
+`manage.py seed_learning_catalog` (дважды), `manage.py test` из `backend/`.
+Полный CI описан в `.github/workflows/ci.yml`.
 
-Миссии пока запланированы: **7/7/7/7 + 1 итоговая = 29**, а не реализованы.
-Все публичные API кроме health описываются как будущий контракт.
+Целевой реестр: **7/7/7/7 + 1 итоговая = 29**. Опубликована только `html-01`.
+`POST /check/`, CSRF bootstrap и сохранение результатов остаются будущим контрактом.
 
 Минимальный fixture создаётся из одного утверждённого источника. Из корня:
 `node tools/sync-learning-fixture.mjs --check` проверяет актуальность;
@@ -116,5 +118,8 @@ Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manag
 - [Решения и согласование](docs/wave-0-decisions.md)
 - [Итоговый отчёт Wave 0](docs/wave-0-final-report.md)
 - [Frontend Foundation Wave 1: реализация и ограничения](docs/wave-1-frontend-report.md)
+- [UX-спецификация Айка, адаптированная к API 0.1](docs/learning/wave-1-ui-spec.md)
+- [Итог интеграции Wave 1](docs/wave-1-final-report.md)
+- [Security review Wave 1](docs/security/wave-1-review.md)
 
 Файл `Build Coding Adventure.make`, если он находится в рабочей папке, — пользовательский экспорт дизайна. Он не является частью запускаемого приложения и не должен автоматически добавляться в коммиты.
