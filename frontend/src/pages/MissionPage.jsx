@@ -51,7 +51,7 @@ function MissionResource({ missionId }) {
   const resource = useCatalogResource(`mission:${missionId}`, loadMission);
   const theme = missionId.split("-")[0];
   return <section className={`section inner-page learning-page mission-page theme-${theme}`}>
-    <ResourceState resource={resource}>{(mission) => <MissionContent mission={mission} />}</ResourceState>
+    <ResourceState resource={resource} headingTag="h1">{(mission) => <MissionContent mission={mission} />}</ResourceState>
   </section>;
 }
 export default function Mission() {
