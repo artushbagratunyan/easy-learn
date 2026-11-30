@@ -1,6 +1,6 @@
 # Wave 1 — итог интеграции и открытый gate
 
-30.11.2026, COUnT. **Техническая интеграция выполнена; Wave 1 не закрыта.** Обязательный ручной браузерный отчёт Артуша и согласование результата в Issue #5 ещё не подтверждены. Этот документ описывает проверенное состояние ветки `feature/wave-1-finalization`; итоговый CI и merge SHA фиксируются после проверки GitHub.
+30.11.2026, COUnT. **Техническая интеграция выполнена; Wave 1 не закрыта.** Обязательный ручной браузерный отчёт Артуша и согласование результата в Issue #5 ещё не подтверждены. Интеграция COUnT прошла [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) и merge commit `8f75a96`; финальный `dev → main` оставлен draft PR #20.
 
 ## Окружение и исходные ветки
 
@@ -37,5 +37,5 @@
 ## Git, авторство и статус
 
 - [PR #16](https://github.com/artushbagratunyan/easy-learn/pull/16) — frontend foundation; [PR #17](https://github.com/artushbagratunyan/easy-learn/pull/17) — Artush + исправление `375ab58`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46429832478), merge `b969b50`; [PR #18](https://github.com/artushbagratunyan/easy-learn/pull/18) — Hayk + merge `2671ca5`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46430386637), merge `c874b7b`. Оригинальные коммиты участников остаются достижимыми, авторские email не менялись, squash/rebase/force push не применялись.
-- [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) — финализация COUnT в `dev`. PR `dev → main` создаётся после его CI. При отсутствии обязательного ручного подтверждения финальный PR в `main` остаётся открытым. GitHub Contributors может обновляться с задержкой или не сопоставлять email Айка с профилем; история коммитов является проверяемым источником авторства.
+- [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) — финализация COUnT, head `7817d4a`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46432269582), merge `8f75a96`. [Draft PR #20](https://github.com/artushbagratunyan/easy-learn/pull/20) — `dev → main`, открыт и не слит до ручного gate. На момент открытия PR #20 `dev=8f75a96`, `main=a86e271`; `main` является предком `dev`, содержимое веток различается на Wave 1 интеграцию. GitHub Contributors может обновляться с задержкой или не сопоставлять email Айка с профилем; история коммитов является проверяемым источником авторства.
 - **Оставшийся блокер Wave 1:** ручной браузерный отчёт/согласование по критерию выхода TASK.md и Issue #5. Физические мобильные проверки могут быть явно перенесены с сохранением BLOCKED/PENDING. Wave 2 не начиналась.
