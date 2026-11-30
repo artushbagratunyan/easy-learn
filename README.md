@@ -1,4 +1,4 @@
-# Easy Learn
+ # Easy Learn
 
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
