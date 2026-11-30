@@ -22,6 +22,9 @@ export function LessonContent({ lesson, lessons }) {
     <section className="learning-section"><h2>Связанные миссии</h2>
       {lesson.missions.length ? <ol className="mission-list">{lesson.missions.map((mission) => <MissionCard key={mission.id} mission={mission} />)}</ol>
         : <EmptyState title="Миссии этого урока готовятся" />}
+      {lesson.missions.length > 0 && <Link className="button button-quiet lesson-start" to={`/missions/${lesson.missions[0].id}`}>
+        Начать первую доступную миссию →
+      </Link>}
     </section>
     <nav className="lesson-navigation" aria-label="Навигация по мини-курсу">
       {index > 0 && <Link className="button button-quiet" to={`/worlds/${lesson.track}/lessons/${lessons[index - 1].slug}`}>← {lessons[index - 1].title}</Link>}
@@ -37,7 +40,7 @@ function LessonResource({ slug, lessonSlug }) {
     <Breadcrumbs items={[{ label: "Миры", to: "/worlds" }, { label: world.title, to: `/worlds/${slug}` },
       { label: resource.status === "ready" && resource.data.lesson.track === slug ? resource.data.lesson.title : "Мини-курс" }]} />
     <span className="eyebrow">МИНИ-КУРС · {world.language}</span>
-    <ResourceState resource={resource}>{({ lesson, lessons }) => lesson.track !== slug || !lessons.some((l) => l.slug === lessonSlug)
+    <ResourceState resource={resource} headingTag="h1">{({ lesson, lessons }) => lesson.track !== slug || !lessons.some((l) => l.slug === lessonSlug)
       ? <NotFound /> : <><h1>{lesson.title}</h1><LessonContent lesson={lesson} lessons={lessons} /></>}</ResourceState>
   </section>;
 }
