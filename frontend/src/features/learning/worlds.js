@@ -1,0 +1,38 @@
+export const worlds = [
+  {
+    slug: "html",
+    title: "HTML Island",
+    language: "HTML",
+    icon: "◇",
+    className: "html",
+    description: "Построй первые страницы и освой язык разметки.",
+    missions: 7,
+  },
+  {
+    slug: "css",
+    title: "CSS Kingdom",
+    language: "CSS",
+    icon: "✦",
+    className: "css",
+    description: "Придай миру цвет, форму и движение.",
+    missions: 7,
+  },
+  {
+    slug: "javascript",
+    title: "JavaScript City",
+    language: "JavaScript",
+    icon: "⌘",
+    className: "javascript",
+    description: "Оживи интерфейсы с помощью логики и событий.",
+    missions: 7,
+  },
+  {
+    slug: "python",
+    title: "Python Universe",
+    language: "Python",
+    icon: "✳",
+    className: "python",
+    description: "Решай задачи и исследуй данные.",
+    missions: 7,
+  },
+];

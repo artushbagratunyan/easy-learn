@@ -1,0 +1,90 @@
+@media (max-width: 1050px) {
+  .hero-art {
+    opacity: 0.3;
+    right: -120px;
+  }
+  .world-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+@media (max-width: 650px) {
+  .site-header {
+    height: auto;
+    padding: 20px;
+    flex-wrap: wrap;
+  }
+  .site-header nav {
+    order: 3;
+    width: 100%;
+    justify-content: space-between;
+    gap: 12px;
+    font-size: 12px;
+  }
+  .header-cta {
+    padding: 9px 12px;
+    font-size: 11px;
+  }
+  .hero {
+    padding: 85px 20px 70px;
+    min-height: 570px;
+  }
+  .hero h1 {
+    font-size: 49px;
+  }
+  .hero p {
+    font-size: 15px;
+  }
+  .hero-art {
+    width: 300px;
+    height: 300px;
+    right: -170px;
+    top: 150px;
+    opacity: 0.18;
+  }
+  .ring-outer {
+    width: 300px;
+    height: 300px;
+  }
+  .ring-inner {
+    width: 230px;
+    height: 230px;
+  }
+  .art-core {
+    width: 150px;
+    height: 150px;
+    font-size: 44px;
+  }
+  .hero-actions {
+    align-items: stretch;
+    flex-direction: column;
+    max-width: 240px;
+  }
+  .hero-stats {
+    gap: 12px;
+  }
+  .hero-stats div {
+    min-width: 75px;
+  }
+  .hero-stats div + div {
+    padding-left: 12px;
+  }
+  .hero-stats strong {
+    font-size: 22px;
+  }
+  .section {
+    padding: 70px 20px;
+  }
+  .world-grid,
+  .steps {
+    grid-template-columns: 1fr;
+  }
+  .world-card {
+    min-height: 220px;
+  }
+  .site-footer {
+    padding: 25px 20px;
+  }
+  .inner-page {
+    min-height: calc(100vh - 210px);
+  }
+}

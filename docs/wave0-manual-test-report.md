@@ -1,8 +1,8 @@
 # Easy Learn — Wave 0 Manual Test Report
 
-**Tester:** Artush  
-**Date:** 29.11.2026  
-**Project:** Easy Learn  
+**Tester:** Artush
+**Date:** 29.11.2026
+**Project:** Easy Learn
 **Wave:** 0
 
 ## Test Environment
