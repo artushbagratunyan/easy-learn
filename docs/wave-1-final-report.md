@@ -1,6 +1,6 @@
-# Wave 1 — итог интеграции и открытый gate
+# Wave 1 — закрытие внутреннего технического milestone
 
-30.11.2026, COUnT. **Техническая интеграция выполнена; Wave 1 не закрыта.** Обязательный ручной браузерный отчёт Артуша и согласование результата в Issue #5 ещё не подтверждены. Интеграция COUnT прошла [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) и merge commit `8f75a96`; финальный `dev → main` оставлен draft PR #20.
+30.11.2026, COUnT. **Wave 1 закрыта как внутренний технический milestone:** технические критерии выполнены. COUnT перенёс ручную браузерную приёмку (**DEFERRED**) и физические мобильные проверки в последующие волны; это больше не блокирует merge [PR #20](https://github.com/artushbagratunyan/easy-learn/pull/20) в `main`. Перед публичным стабильным релизом эти проверки обязательны. Автоматические тесты, HTTP и Edge headless не заменяют ручную приёмку и не переводят невыполненные проверки в PASS.
 
 ## Окружение и исходные ветки
 
@@ -26,7 +26,7 @@
 - Frontend: `npm ci`, **44/44 теста**, production build и `npm audit --audit-level=low` — 0 известных уязвимостей. Fixture sync и соответствие утверждённому html-01 покрыты существующими тестами.
 - Backend: `manage.py check` без замечаний, `makemigrations --check --dry-run` без изменений, `migrate`, повторный seed, **21/21 Django тест**. PyPI advisory check для шести установленных distributions — без активных известных находок.
 - Integration: живые HTTP-запросы ко всем пяти endpoint через Django и Vite; frontend client разобрал данные. Edge 158 headless реально загрузил `/`, `/worlds/html`, урок и миссию; проверены viewport 390 и 800 px, отсутствие общей горизонтальной прокрутки, видимые заголовки и отсутствие API-ошибки. Desktop screenshot миссии также просмотрен. Это браузерный рендер, не ручная приёмка человеком и не физический телефон.
-- Не выполнены физические проверки: iPhone **BLOCKED**, Android tablet **PENDING**. Ручные прогоны Chrome/Firefox/Edge по матрице и клавиатурная приёмка человеком — **NOT TESTED**. Точный сценарий для COUnT — `docs/wave-1-manual-acceptance.md`; checklist Artush — `docs/wave-1-backend-checklist.md`.
+- Ручная приёмка — **DEFERRED**. Физические проверки: iPhone **BLOCKED**, Android tablet **PENDING**. Ручные прогоны Chrome/Firefox/Edge по матрице и клавиатурная приёмка человеком — **NOT TESTED**. Точный сценарий для COUnT — `docs/wave-1-manual-acceptance.md`; checklist Artush — `docs/wave-1-backend-checklist.md`. Результаты нужны перед публичным стабильным релизом.
 
 ## Безопасность и ограничения
 
@@ -37,5 +37,5 @@
 ## Git, авторство и статус
 
 - [PR #16](https://github.com/artushbagratunyan/easy-learn/pull/16) — frontend foundation; [PR #17](https://github.com/artushbagratunyan/easy-learn/pull/17) — Artush + исправление `375ab58`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46429832478), merge `b969b50`; [PR #18](https://github.com/artushbagratunyan/easy-learn/pull/18) — Hayk + merge `2671ca5`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46430386637), merge `c874b7b`. Оригинальные коммиты участников остаются достижимыми, авторские email не менялись, squash/rebase/force push не применялись.
-- [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) — финализация COUnT, head `7817d4a`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46432269582), merge `8f75a96`. [Draft PR #20](https://github.com/artushbagratunyan/easy-learn/pull/20) — `dev → main`, открыт и не слит до ручного gate. На момент открытия PR #20 `dev=8f75a96`, `main=a86e271`; `main` является предком `dev`, содержимое веток различается на Wave 1 интеграцию. GitHub Contributors может обновляться с задержкой или не сопоставлять email Айка с профилем; история коммитов является проверяемым источником авторства.
-- **Оставшийся блокер Wave 1:** ручной браузерный отчёт/согласование по критерию выхода TASK.md и Issue #5. Физические мобильные проверки могут быть явно перенесены с сохранением BLOCKED/PENDING. Wave 2 не начиналась.
+- [PR #19](https://github.com/artushbagratunyan/easy-learn/pull/19) — финализация COUnT, head `7817d4a`, успешный [CI](https://github.com/artushbagratunyan/easy-learn/actions/runs/46432269582), merge `8f75a96`. После последней проверки `main` содержала отдельный коммит `7ae7ad1` (MIT LICENSE). Он включён в `dev` обычным merge-коммитом без изменения исходных коммитов. [PR #20](https://github.com/artushbagratunyan/easy-learn/pull/20) — перенос завершённого внутреннего milestone в `main` по решению COUnT. GitHub Contributors может обновляться с задержкой или не сопоставлять email Айка с профилем; история коммитов является проверяемым источником авторства.
+- **Отложенный gate публичного стабильного релиза:** документированный ручной браузерный результат, проверки физического iPhone и Android tablet. Открытые задачи сохраняют эти статусы. Wave 2 не начиналась.
