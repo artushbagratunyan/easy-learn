@@ -7,7 +7,7 @@ from rest_framework.response import Response
 from rest_framework.throttling import SimpleRateThrottle
 from rest_framework.views import APIView, exception_handler
 
-from .errors import ERRORS, error_payload
+from .errors import ERRORS, error_payload, logger
 from .models import Lesson, Track
 from .publication import public_missions
 from .registry import PREREQUISITES, TRACK_SLUGS
@@ -46,6 +46,7 @@ class CatalogView(APIView):
     def handle_exception(self, exc):
         response = exception_handler(exc, self.get_exception_handler_context())
         if response is None:
+            logger.error("Unhandled catalog API exception: %s", type(exc).__name__)
             response = Response(status=500)
         status = response.status_code
         if status not in ERRORS:

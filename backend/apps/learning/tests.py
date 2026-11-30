@@ -308,9 +308,12 @@ class CatalogAPITests(SeededCatalog):
 
     @override_settings(DEBUG=True, ALLOWED_HOSTS=["testserver"])
     def test_json_errors_in_debug_and_no_cross_origin_headers(self):
-        with patch("apps.learning.views.public_missions", side_effect=RuntimeError("private-sentinel")):
+        with patch("apps.learning.views.public_missions", side_effect=RuntimeError("private-sentinel")), patch(
+            "apps.learning.views.logger"
+        ) as logger:
             response = self.assert_error(HTML_MISSION, 500, "internal_error")
             self.assertNotContains(response, "private-sentinel", status_code=500)
+            logger.error.assert_called_once_with("Unhandled catalog API exception: %s", "RuntimeError")
         response = self.client.get(HTML_MISSION, HTTP_HOST="untrusted.example")
         self.assertEqual(response.status_code, 400)
         self.assertEqual(response.json()["error"]["code"], "invalid_input")

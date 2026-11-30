@@ -1,4 +1,8 @@
+import logging
+
 from django.http import JsonResponse
+
+logger = logging.getLogger("django.request")
 
 ERRORS = {
     400: ("invalid_input", "Некорректные данные."),
@@ -46,4 +50,6 @@ class CatalogErrorMiddleware:
 
     def process_exception(self, request, exception):
         if is_catalog_api(request):
+            # Do not include exception text: it may contain private catalog data.
+            logger.error("Unhandled catalog API exception: %s", type(exception).__name__)
             return JsonResponse(error_payload(500), status=500)
