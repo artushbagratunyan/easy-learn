@@ -42,8 +42,15 @@ class JsonSubmissionMiddleware:
 
 def read_body(request):
     declared_length = request.META.get("CONTENT_LENGTH")
-    if declared_length and int(declared_length) > MAX_BODY_BYTES:
-        raise RequestDataTooBig
+    if declared_length:
+        try:
+            length = int(declared_length)
+        except (TypeError, ValueError):
+            raise ValueError("Invalid Content-Length") from None
+        if length < 0:
+            raise ValueError("Invalid Content-Length")
+        if length > MAX_BODY_BYTES:
+            raise RequestDataTooBig
 
     stream = request
     if isinstance(request, WSGIRequest) and request.META.get("wsgi.input_terminated") is True:

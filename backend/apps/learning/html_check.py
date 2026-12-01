@@ -82,11 +82,16 @@ def check_html_01(code):
         return [{"criterion": "main", "message": "Добавь основную область main."}]
     if tuple(getattr(child, "tagName", None) for child in body_children) != ("header", "main"):
         return [document_feedback]
-    if not check_main(body_children[1]):
+    main_issue = check_main(body_children[1])
+    if main_issue == "main":
         return [{
             "criterion": "main",
-            "message": "После шапки создай main и помести в него h2 с текстом «Выбери тропу». "
-                       "Сразу после h2 добавь ul; для каждой тропы создай отдельный li.",
+            "message": "Основное содержание пока не выделено. Помести заголовок «Выбери тропу» и список внутрь main.",
+        }]
+    if main_issue == "list":
+        return [{
+            "criterion": "list",
+            "message": "В списке должны быть три отдельные тропы: лесная, береговая и горная — именно в таком порядке. Создай три li внутри ul.",
         }]
     return []
 
@@ -99,9 +104,11 @@ def check_header(header):
 def check_main(main):
     structure = elements(main, "h2", "ul")
     if structure is None or not has_text(structure[0], "Выбери тропу"):
-        return False
+        return "main"
     items = elements(structure[1], "li", "li", "li")
-    return items is not None and all(
+    if items is None or not all(
         has_text(item, name)
         for item, name in zip(items, ("Лесная тропа", "Береговая тропа", "Горная тропа"))
-    )
+    ):
+        return "list"
+    return None

@@ -1,6 +1,7 @@
 from ipaddress import IPv6Address, ip_address
 from math import ceil
 from time import time
+from django.db import IntegrityError
 
 from .models import CheckRateWindow
 
@@ -21,14 +22,17 @@ def peer_key(remote_addr):
 def check_retry_after(remote_addr):
     peer = peer_key(remote_addr)
     windows = CheckRateWindow.objects
-    while True:
+    for _ in range(8):
         window = windows.filter(pk=peer).first()
         now = time()
         if window is None:
             windows.filter(expires_at__lte=now).delete()
-            _, created = windows.get_or_create(
-                pk=peer, defaults={"timestamps": [now], "expires_at": now + WINDOW_SECONDS},
-            )
+            try:
+                _, created = windows.get_or_create(
+                    pk=peer, defaults={"timestamps": [now], "expires_at": now + WINDOW_SECONDS},
+                )
+            except IntegrityError:
+                created = False
             if created:
                 return None
             continue
@@ -41,3 +45,5 @@ def check_retry_after(remote_addr):
             timestamps=[*recent, now], expires_at=now + WINDOW_SECONDS,
         ):
             return None
+    # Fail closed if repeated contention prevents an atomic reservation.
+    return WINDOW_SECONDS

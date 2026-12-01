@@ -91,7 +91,7 @@ class MissionCheckTests(SeededCatalog):
         for source, criterion in (
             (self.mission.starter_code, "header"),
             (VALID_HTML[:VALID_HTML.index("<main>")] + "</body></html>", "main"),
-            (VALID_HTML.replace("Береговая тропа", "Лесная тропа"), "main"),
+            (VALID_HTML.replace("Береговая тропа", "Лесная тропа"), "list"),
             (VALID_HTML.replace("Выбери тропу", "выбери тропу"), "main"),
             (VALID_HTML.replace("<title>Маяк острова", "<title>Другой заголовок"), "document"),
             (VALID_HTML.replace("</h1>", ""), "document"),
@@ -175,6 +175,13 @@ class MissionCheckTests(SeededCatalog):
                     **{"wsgi.input": oversized, "wsgi.input_terminated": True},
                 )
                 self.assert_api_error(response, 413, "request_too_large")
+
+    def test_invalid_declared_content_length_is_sanitized(self):
+        for declared in ("nope", "-1", "999999999999999999999999"):
+            with self.subTest(declared=declared):
+                response = self.post(b'{"code":"ok"}', CONTENT_LENGTH=declared)
+                self.assert_api_error(response, 400 if declared != "999999999999999999999999" else 413,
+                                      "invalid_input" if declared != "999999999999999999999999" else "request_too_large")
 
     def test_unknown_and_unpublished_missions(self):
         self.draft_mission("html-02", lesson=self.lesson)
