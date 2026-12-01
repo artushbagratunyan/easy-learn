@@ -4,8 +4,8 @@
 [предложения Artush](wave0-api-proposal.md) и [контента Hayk](learning/wave-0-content.md).
 Статус согласования: [журнал решений](wave-0-decisions.md). В Wave 1 реализованы
 модели каталога и пять перечисленных ниже GET endpoints, а также существующий
-`GET /api/health/` → `200 {"status":"ok"}`. POST-проверка и CSRF bootstrap
-остаются спецификацией будущих функций. Описание Wave 0 ниже сохраняет исторический контекст.
+`GET /api/health/` → `200 {"status":"ok"}`. В ветке Wave 2 реализованы
+CSRF bootstrap и POST-проверка только для `html-01`. Описание Wave 0 ниже сохраняет исторический контекст.
 
 ## Модель данных
 
@@ -98,7 +98,7 @@ Example (short prose, but real first-mission values):
 Пример не заменяет её. Контент/API должны собираться из одного источника
 при реализации, а не расходящихся копий этих примеров.
 
-## API (GET реализованы в Wave 1; POST — будущее)
+## API (GET реализованы в Wave 1; POST html-01 — в ветке Wave 2)
 
 JSON only, same-origin, no wildcard CORS. Trailing slash required.
 GET endpoints are anonymous read-only and contain only published content.
@@ -140,30 +140,29 @@ not contain submitted code, SQL, private criteria, secrets or stack traces.
 ## Limits, permissions and trust
 
 - Code max **32768 UTF-8 bytes**; JSON request body max **65536 bytes** to
-  account for encoding overhead. Enforce the actual body size even without
-  Content-Length, at the HTTP edge and application reader. Requests exceeding
+  account for encoding overhead. The Wave 2 application reader enforces the
+  actual size; HTTP edge enforcement remains a deployment requirement. Requests exceeding
   either limit → 413 before parsing/validation work. JSON escape overhead can
   reach the body limit before the code limit; both limits apply independently.
-- Proposed guest check budget: 10 requests/minute/client IP, shared store,
+- Wave 2 guest check budget: 10 requests/minute/direct client IP, SQLite store,
   plus a deployment-wide capacity limit before exposure. Never trust arbitrary
   X-Forwarded-For; proxies and addresses require explicit deployment policy.
-  Limits are a design requirement, not active protection in Wave 0.
+  The application limit is active in the Wave 2 branch; edge capacity remains open.
 - Guest checks may return feedback only; no durable progress, ranking or
   rewards. Future authenticated writes enforce ownership per object. Catalog
   writes are staff-only, outside the public API contract.
-- All future check POSTs require explicit CSRF protection, including anonymous
+- All check POSTs require explicit CSRF protection, including anonymous
   checks (DRF SessionAuthentication alone does not enforce anonymous CSRF).
-  Proposed same-origin `GET /api/csrf/` → 200 `{"csrf_token":"masked token"}`,
+  Wave 2 same-origin `GET /api/csrf/` → 200 `{"csrf_token":"masked token"}`,
   Cache-Control no-store, sets Django CSRF cookie; frontend sends the token in
   X-CSRFToken. This supports HTTP-only CSRF cookies without disabling them.
-  CSRF bootstrap is future work, absent from Wave 0. No authenticated LAN
+  CSRF bootstrap is implemented for `html-01`. No authenticated LAN
   writes are claimed; exact trusted origins must be configured before such
   testing. The LAN proxy's changeOrigin does not bypass CSRF.
 - Treat source, content, URL params and feedback as untrusted text in React.
   No eval, subprocess execution, external fetches or rendering in the trusted
-  DOM. Future HTML validation parses structure only; proposed parser is
-  **html5lib** with error reporting and no network/execution. Pin and audit a
-  compatible version before Wave 2; it is not installed for Wave 0.
+  DOM. Wave 2 HTML validation parses structure only with **html5lib==1.1**
+  strict mode and no network/execution. The installed environment was audited.
 - html-01 normalization, tree/allowlist/error policy follow the learning spec.
   Parser cost must be bounded; structural checks are trusted server work,
   preview messages never establish success. Python execution requires a
