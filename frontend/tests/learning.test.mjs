@@ -44,13 +44,15 @@ test("mini-course shows source explanation and escaped code example", () => {
   assert.ok(!html.includes("<li>Маяк</li>")); assert.ok(html.includes('href="/missions/html-01"'));
   assert.ok(html.includes('aria-label="Хлебные крошки"'));
 });
-test("mission renders public fields, three future zones and native hints", () => {
+test("mission renders public fields, HTML workspace and native hints", () => {
   const html = render("/missions/html-01");
-  for (const expected of ["Семантический маяк", "Контекст", "Учебная цель", "Инструкция", "Объяснение", "Теория и подсказки", "Стартовый код", "Предпросмотр и результат", "Ожидаемое поведение", "Публичные критерии", "Горная тропа"]) assert.ok(html.includes(expected), expected);
+  for (const expected of ["Семантический маяк", "Контекст", "Учебная цель", "Инструкция", "Объяснение", "Теория и подсказки", "HTML-редактор", "Предпросмотр и результат", "Ожидаемое поведение", "Публичные критерии", "Горная тропа"]) assert.ok(html.includes(expected), expected);
   assert.equal((html.match(/<details>/g) || []).length, 3);
-  assert.equal((html.match(/disabled=""/g) || []).length, 2);
+  assert.ok(html.includes("Восстановить заготовку"));
+  assert.ok(html.includes("Проверить решение"));
   assert.ok(html.includes("&lt;!doctype html&gt;"));
-  assert.ok(!/<(?:iframe|textarea|script)\b/i.test(html));
+  assert.ok(html.includes('<iframe title="Изолированный предпросмотр HTML" sandbox=""'));
+  assert.ok(html.includes('<textarea aria-label="HTML-код решения"'));
   assert.ok(!html.includes("Успешно пройдено"));
 });
 test("all learning routes render loading state before receiving data", () => {
