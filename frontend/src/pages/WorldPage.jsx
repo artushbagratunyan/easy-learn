@@ -32,9 +32,10 @@ function WorldResource({ slug }) {
   const resource = useCatalogResource(`world:${slug}`, loadWorld);
   return <section className={`section inner-page learning-page theme-${slug}`}>
     <Breadcrumbs items={[{ label: "Миры", to: "/worlds" }, { label: world.title }]} />
-    <span className="eyebrow">МИР {world.language.toUpperCase()}</span>
-    <h1>{resource.status === "ready" ? resource.data.name : world.title}</h1>
-    <p>{resource.status === "ready" ? resource.data.description : world.description}</p>
+    <div className="world-banner"><img src={`/adventure/${slug === "javascript" ? "js" : slug}.webp`} alt="" />
+      <div className="world-banner-copy"><span className="eyebrow">МИР {world.language.toUpperCase()}</span>
+        <h1>{resource.status === "ready" ? resource.data.name : world.title}</h1>
+        <p>{resource.status === "ready" ? resource.data.description : world.description}</p></div></div>
     <p className="stage-note">Путь обучения готовится: сейчас доступны описания опубликованных материалов.</p>
     <ResourceState resource={resource}>{(track) => <WorldContent track={track} />}</ResourceState>
   </section>;
