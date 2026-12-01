@@ -18,7 +18,7 @@ export default function CodeEditor({ value, onChange }) {
     if (lines.current) lines.current.scrollTop = event.currentTarget.scrollTop;
   };
   return <>
-    <div className="editor-meta"><span>HTML · UTF-8</span><span className={bytes > MAX_CODE_BYTES ? "editor-limit" : ""}>
+    <div className="editor-meta"><span><span className="file-dot" aria-hidden="true" /> index.html <small>HTML · UTF-8</small></span><span className={bytes > MAX_CODE_BYTES ? "editor-limit" : ""}>
       {bytes.toLocaleString("ru-RU")} / {MAX_CODE_BYTES.toLocaleString("ru-RU")} байт</span></div>
     <div className="code-editor">
       <pre className="editor-lines" aria-hidden="true" ref={lines}>{Array.from({ length: count }, (_, i) => `${i + 1}\n`)}</pre>

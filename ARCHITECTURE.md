@@ -22,6 +22,16 @@ AbortController и ownership запроса предотвращают уста�
 Optional initialResources поддерживает детерминированный SSR-рендер в тестах;
 сеть всегда проходит публичные schema allowlists. Это не пользовательский ввод.
 
+**Wave 2.1, 02.12.2026:** визуальная оболочка в `app/AppLayout.jsx` и
+`components/Header.jsx` использует React Router и хранит только выбор темы.
+`components/Atlas.jsx` и `WorldCard.jsx` получают опубликованные треки через
+существующий каталог API и локальные изображения `frontend/public/adventure/`.
+Переменные тем и Figma-стили находятся в `styles/restoration.css`;
+`i18n/ui.js` содержит начальные русские строки статической оболочки, но не
+переводит серверные учебные материалы. В миссии сцена отделена от sandboxed
+`HtmlPreview`; успех сцены зависит от результата Django. `previewHtml.js`,
+`checkApi.js` и backend-контракт не изменились. [Отчёт](docs/wave-2.1-design-report.md).
+
 **EN.** COUnT's Wave 1 frontend foundation adds modular routes/pages and a
 replaceable read-only API 0.1 catalog source. Explicit development fixtures cover
 the approved first HTML path only. API errors never switch data sources. Examples
