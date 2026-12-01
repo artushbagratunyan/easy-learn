@@ -59,6 +59,12 @@ def text_field(max_length, *, short=False):
     return models.TextField(max_length=max_length, validators=[validate_text, MaxLengthValidator(max_length)])
 
 
+class CheckRateWindow(models.Model):
+    peer = models.CharField(max_length=45, primary_key=True)
+    timestamps = models.JSONField()
+    expires_at = models.FloatField(db_index=True)
+
+
 class Track(models.Model):
     slug = models.SlugField(max_length=32, unique=True, choices=[(slug, slug) for slug in TRACK_SLUGS])
     name = text_field(100, short=True)
