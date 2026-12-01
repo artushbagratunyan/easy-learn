@@ -9,6 +9,10 @@ db.sqlite3-*
 *.sqlite3
 *.sqlite3-*
 node_modules/
+.wave21-reference/
+.wave21-qa/
+wave-2.1-screenshots/
+easy-learn-figma-design-reference.zip
 dist/
 .DS_Store
 .coverage

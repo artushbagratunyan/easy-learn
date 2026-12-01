@@ -4,6 +4,8 @@
 
 ## Состояние проекта
 
+Ветка Wave 2.1 восстанавливает визуальный дизайн Figma Make: боковую навигацию, карту миров, исходные иллюстрации, Dark/Light темы и трёхзонную миссию. Функции Wave 2 и серверная проверка сохранены. Это версия **для визуальной приёмки COUnT**, без merge и публичной публикации. Подробности — в [отчёте Wave 2.1](docs/wave-2.1-design-report.md).
+
 Wave 1 закрыта решением COUnT как внутренний технический milestone. React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. В Wave 2 для `html-01` реализованы HTML-редактор, изолированный preview и серверная проверка. Для независимой frontend-разработки есть явный fixture-режим без проверки. Аккаунты и прогресс не реализованы. Browser security gate пройден в headless Chromium; физические устройства и оставшиеся браузеры по решению COUnT проверяются до публичного стабильного релиза. Итог — в [отчёте Wave 2](docs/wave-2-final-report.md).
 
 ## Локальный запуск
@@ -82,6 +84,11 @@ HTML-примеры и стартовый код отображаются как
 реального iframe, CSP, сети, CSRF и интерфейса; Edge и Firefox проверяются при
 возможности запуска. Физические устройства этим не проверяются.
 
+Для проверки маршрутов, иллюстраций, темы, мобильного меню и шести размеров
+экрана при работающих Django и API Vite на порту 5174 выполните из корня
+`node tools/wave21_browser_check.mjs`. При установленном Chrome задайте
+`WAVE21_CHROMIUM_PATH` на путь к `chrome.exe`.
+
 ## Проверка телефона и планшета в LAN
 
 По умолчанию `npm run dev` доступен только на этом ПК. Для временной проверки
@@ -111,7 +118,7 @@ Android tablet — **PENDING** по [матрице](docs/device-browser-matrix.
 ## Проверки интеграции
 
 Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
-44 frontend tests включают исходные 8, API/fixtures, состояния страниц,
+49 frontend tests включают исходные 8, API/fixtures, состояния страниц,
 безопасный вывод HTML, отмену запросов и историю роутера в памяти.
 Они не заменяют реальные браузерные и физические проверки.
 Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manage.py check`,
@@ -144,5 +151,7 @@ Vite proxy при запущенных серверах выполните из 
 - [UX-спецификация Айка, адаптированная к API 0.1](docs/learning/wave-1-ui-spec.md)
 - [Итог интеграции Wave 1](docs/wave-1-final-report.md)
 - [Security review Wave 1](docs/security/wave-1-review.md)
+- [Визуальное восстановление Wave 2.1](docs/wave-2.1-design-report.md)
+- [Security regression Wave 2.1](docs/security/wave-2.1-regression-review.md)
 
 Файл `Build Coding Adventure.make`, если он находится в рабочей папке, — пользовательский экспорт дизайна. Он не является частью запускаемого приложения и не должен автоматически добавляться в коммиты.
