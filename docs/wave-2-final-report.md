@@ -1,6 +1,6 @@
 # Wave 2 — итоговое состояние
 
-Дата: 01.12.2026. Исходная база `main=dev=66da361`; после merge PR #26/#27 `dev=e76b07e`, `main=66da361`. Интеграционная работа находится в `feat/count-code-editor` ([draft PR #25](https://github.com/artushbagratunyan/easy-learn/pull/25)). **Wave 2 не закрыта.**
+Дата исходного отчёта: 01.12.2026; итоговая проверка: 02.12.2026. Исходная база `main=dev=66da361`; после merge PR #26/#27 `dev=e76b07e`, `main=66da361`. Интеграционная работа находится в `feat/count-code-editor` ([PR #25](https://github.com/artushbagratunyan/easy-learn/pull/25)).
 
 1. **Artush:** сохранён исходный коммит `aa7972e`; отдельный fix commit `796e705` вошёл через [PR #27](https://github.com/artushbagratunyan/easy-learn/pull/27), merge `e76b07e`. HTML5 validator и API прошли тесты. Исправлены некорректный Content-Length, неограниченный retry rate limit и адресная обратная связь по списку. 20 конкурентных HTTP-проверок прошли; публичная SQLite нагрузка требует отдельной проверки.
 2. **Hayk:** сохранены коммиты `f74d2ad`, `1a2eaf1` через [PR #26](https://github.com/artushbagratunyan/easy-learn/pull/26), merge `1cf9621`. Учебный результат и два сценария обратной связи добавлены в каноническую спецификацию; миссия, starter code, три подсказки и реестр 29 миссий сохранены.
@@ -10,4 +10,10 @@
 6. **Ручная приёмка:** PENDING. Шаги — в [manual acceptance](wave-2-manual-acceptance.md). Данных Chrome/Firefox/Edge/устройств нет.
 7. **GitHub:** connector вернул 403 `Resource not accessible by integration` на запись; PR #25/#26/#27 созданы через существующий Git credential helper без раскрытия токена. PR #26/#27 merged в `dev`; оригинальная история и ветки участников сохранены. PR #25 остаётся draft; `main` не обновлён. Не выполнять merge в main до закрытия обязательных gates или явного решения COUnT о допустимом переносе.
 
-Блокеры: фактическая браузерная проверка preview и сетевой изоляции; ручная приёмка. Wave 3 не начиналась.
+## Обновление 02.12.2026
+
+- **Browser security gate PASS:** реальная headless Chromium проверка iframe sandbox, CSP, непрозрачного origin, parent DOM/cookie/storage, script, внешней сети, форм, popup и top navigation; опасный HTML и feedback остались текстом. Edge прошёл smoke; Firefox не удалось запустить через Playwright. Подробности в [security review](security/wave-2-review.md) и воспроизводимый сценарий в `tools/wave2_playwright_gate.mjs`.
+- **Подтверждённый дефект и исправление:** browser POST через Vite proxy возвращал 403 из-за несовпадения Origin/Host. `frontend/vite.config.js` переводит Origin только для запроса с точно совпадающим Vite Host; чужой Origin сохраняется и отклоняется Django. Повторная браузерная проверка корректного CSRF POST и враждебного Origin прошла.
+- **Функция:** браузерно проверены ввод, сброс, подсветка, номера строк, Unicode, успех `html-01`, адресная подсказка, устаревший результат, ошибка сети, UI 429 с `Retry-After`, недоверенный feedback, fixture-режим и ширины 1440/768/375 без горизонтального переполнения. Реальный rate limit через Vite proxy: 8 × 200 и 12 × 429 из 20 конкурентных запросов после двух проверок.
+- **Повторная локальная валидация:** 49 frontend и 36 Django-тестов, Vite build, Django system/migration checks — PASS. Локальные `npm audit`/`pip-audit` в этом сеансе не завершились из-за запрета доступа к npm/PyPI. Ранее указанный успешный CI относится к предыдущему SHA; итоговый CI после этого исправления должен быть проверен отдельно.
+- **Ручная приёмка:** по решению COUnT физические телефоны, планшеты и оставшиеся браузеры перенесены до публичного стабильного релиза. Им не присвоен PASS. Это закрывает лишь внутренний технический milestone после merge и CI, без публичной публикации. Wave 3 не начиналась.
