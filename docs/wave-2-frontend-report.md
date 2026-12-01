@@ -1,6 +1,7 @@
 # Wave 2 — frontend COUnT
 
 Дата: 01.12.2026. Ветка: `feat/count-code-editor` от `dev` (`66da361`).
+Публикация: [draft PR #25](https://github.com/artushbagratunyan/easy-learn/pull/25); первый CI run #39 прошёл.
 
 ## Реализация
 
