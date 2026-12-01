@@ -78,13 +78,15 @@ def publish_catalog(*, tracks=(), lessons=(), missions=()):
         model.objects.filter(pk__in=published[model], is_published=False).update(is_published=True)
 
 
-def public_missions():
+def public_missions(*, include_unsupported=False):
     queryset = Challenge.objects.filter(is_published=True).filter(
         Q(mission_id=FINAL_MISSION) | Q(lesson__is_published=True, lesson__track__is_published=True)
     ).defer("validation_rules")
     candidates = {}
     for mission in with_mission_relationships(queryset):
-        if APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type:
+        if mission.mission_id not in PREREQUISITES:
+            continue
+        if not include_unsupported and APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type:
             continue
         try:
             validate_relationships(mission, complete=True)

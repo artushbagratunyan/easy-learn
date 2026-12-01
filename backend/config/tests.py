@@ -31,7 +31,7 @@ class FoundationTests(SimpleTestCase):
     def test_unsupported_api_routes_have_no_debug_trace(self):
         with override_settings(DEBUG=False):
             client = Client(HTTP_HOST='127.0.0.1')
-            for path in ['/api/csrf/', '/api/challenges/html-01/check/', '/api/missing/']:
+            for path in ['/api/challenges/html-01/run/', '/api/missing/']:
                 with self.subTest(path=path):
                     response = client.get(path)
                     self.assertEqual(response.status_code, 404)

@@ -1,5 +1,5 @@
 import json
-from io import StringIO
+from io import BytesIO, StringIO
 from pathlib import Path
 from unittest.mock import patch
 
@@ -21,6 +21,12 @@ HTML_MISSION = "/api/challenges/html-01/"
 TRACK_FIELDS = {"slug", "name", "description", "order", "mission_count"}
 LESSON_SUMMARY = {"slug", "title", "objective", "order"}
 MISSION_SUMMARY = {"id", "title", "order", "difficulty", "prerequisites"}
+CHECK_MISSION = HTML_MISSION + "check/"
+VALID_HTML = (
+    '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Маяк острова</title></head>'
+    '<body><header><h1>Маяк острова</h1></header><main><h2>Выбери тропу</h2>'
+    '<ul><li>Лесная тропа</li><li>Береговая тропа</li><li>Горная тропа</li></ul></main></body></html>'
+)
 
 
 class SeededCatalog(TestCase):
@@ -40,6 +46,199 @@ class SeededCatalog(TestCase):
         mission.is_published = False
         mission.save(force_insert=True)
         return mission
+
+
+class MissionCheckTests(SeededCatalog):
+    def setUp(self):
+        self.client = Client(enforce_csrf_checks=True)
+        self.token = self.client.get("/api/csrf/").json()["csrf_token"]
+
+    def post(self, body, url=CHECK_MISSION, **kwargs):
+        return self.client.post(
+            url, body, content_type="application/json", CONTENT_TYPE="application/json",
+            HTTP_X_CSRFTOKEN=self.token, **kwargs,
+        )
+
+    def check(self, code, **kwargs):
+        return self.post(json.dumps({"code": code}, ensure_ascii=False).encode("utf-8"), **kwargs)
+
+    def assert_api_error(self, response, status, code):
+        self.assertEqual(response.status_code, status)
+        self.assertEqual(response.json()["error"]["code"], code)
+
+    def assert_failed_check(self, code, criterion):
+        response = self.check(code)
+        self.assertEqual(response.status_code, 200)
+        result = response.json()
+        self.assertEqual(set(result), {"mission_id", "passed", "feedback"})
+        self.assertEqual(result["mission_id"], "html-01")
+        self.assertIs(result["passed"], False)
+        self.assertEqual([item["criterion"] for item in result["feedback"]], [criterion])
+        self.assertEqual(set(result["feedback"][0]), {"criterion", "message"})
+
+    def test_passes_normalized_unicode_html(self):
+        variant = (
+            VALID_HTML.replace("<h1>Маяк острова</h1>", "<H1>Маяк&nbsp; <!-- примечание -->острова</H1>")
+            .replace("</li>", "")
+        )
+        for solution in (VALID_HTML, variant):
+            with self.subTest(solution=solution):
+                response = self.check(solution)
+                self.assertEqual(response.status_code, 200)
+                self.assertEqual(response.json(), {"mission_id": "html-01", "passed": True, "feedback": []})
+
+    def test_incomplete_incorrect_and_malformed_html(self):
+        for source, criterion in (
+            (self.mission.starter_code, "header"),
+            (VALID_HTML[:VALID_HTML.index("<main>")] + "</body></html>", "main"),
+            (VALID_HTML.replace("Береговая тропа", "Лесная тропа"), "list"),
+            (VALID_HTML.replace("Выбери тропу", "выбери тропу"), "main"),
+            (VALID_HTML.replace("<title>Маяк острова", "<title>Другой заголовок"), "document"),
+            (VALID_HTML.replace("</h1>", ""), "document"),
+            (VALID_HTML.replace("<!doctype html>", ""), "document"),
+            (VALID_HTML.replace("</body>", "лишний текст</body>"), "document"),
+        ):
+            with self.subTest(criterion=criterion, source=source):
+                self.assert_failed_check(source, criterion)
+
+    def test_disallowed_elements_and_attributes(self):
+        for original, replacement in (
+            ("</head>", "<script></script></head>"),
+            ("</head>", "<style></style></head>"),
+            ("<main>", '<main onclick="">'),
+            ("<main>", '<main style="">'),
+            ("<ul>", '<ul href="https://example.invalid/">'),
+            ('<html lang="ru">', '<html lang="en">'),
+            ("<h1>", "<h1><h2></h2>"),
+            ("<main>", "<main>" + "<header>" * 1500),
+        ):
+            with self.subTest(replacement=replacement[:50]):
+                self.assert_failed_check(VALID_HTML.replace(original, replacement), "document")
+
+    def test_rejects_invalid_request_shape_and_types(self):
+        for body in ({}, {"code": ""}, {"code": " \t\n"}, {"code": None}, {"code": 123},
+                     {"code": False}, {"code": []}, {"code": {}}, [VALID_HTML], VALID_HTML):
+            with self.subTest(body=body):
+                self.assert_api_error(self.post(json.dumps(body)), 400, "invalid_input")
+
+    def test_rejects_malformed_json_and_invalid_unicode(self):
+        for body in (
+            b"", b'{"code":', b'{"code":"\xff"}', b'{"code":"\\ud800"}', b'{"code":"one","code":"two"}',
+            b"[" * 1000 + b"]" * 1000,
+        ):
+            with self.subTest(body=body[:50]):
+                self.assert_api_error(self.post(body), 400, "invalid_input")
+
+    def test_rejects_forged_results_and_does_not_expose_private_fields(self):
+        Challenge.objects.filter(pk=self.mission.pk).update(validation_rules={"private-sentinel": "hidden"})
+        mission = self.client.get(HTML_MISSION)
+        self.assertEqual(mission.status_code, 200)
+        self.assertNotContains(mission, "private-sentinel")
+        self.assertNotIn("validation_rules", mission.json())
+        for key in ("passed", "score", "completed", "reward", "user_id"):
+            with self.subTest(key=key):
+                response = self.post(json.dumps({"code": self.mission.starter_code, key: True}))
+                self.assert_api_error(response, 400, "invalid_input")
+        result = self.check(VALID_HTML.replace("Выбери тропу", "private-sentinel"))
+        self.assertIs(result.json()["passed"], False)
+        self.assertNotContains(result, "private-sentinel")
+
+    def test_code_size_measured_in_utf8_bytes(self):
+        count, spaces = divmod(32768 - len(VALID_HTML.encode("utf-8")) - len("<!---->"), 2)
+        exact = VALID_HTML + "<!--" + "я" * count + "-->" + " " * spaces
+        self.assertEqual(len(exact.encode("utf-8")), 32768)
+        self.assertIs(self.check(exact).json()["passed"], True)
+        self.assert_api_error(self.check(exact + " "), 413, "request_too_large")
+
+    def test_body_limit_is_independent_of_code_limit(self):
+        solution = json.dumps({"code": VALID_HTML}).encode("utf-8")
+        exact = solution.ljust(65536)
+        self.assertIs(self.post(exact).json()["passed"], True)
+        self.assert_api_error(self.post(exact + b" "), 413, "request_too_large")
+
+    def test_actual_wsgi_body_limit_with_missing_or_misleading_length(self):
+        class ShortReads(BytesIO):
+            def read(self, size=-1):
+                return super().read(min(size, 4096))
+
+        solution = json.dumps({"code": VALID_HTML}).encode("utf-8")
+        for declared in ("", str(len(solution))):
+            with self.subTest(declared=declared):
+                response = self.post(
+                    solution, CONTENT_LENGTH=declared,
+                    **{"wsgi.input": ShortReads(solution), "wsgi.input_terminated": True},
+                )
+                self.assertIs(response.json()["passed"], True)
+                oversized = ShortReads(solution.ljust(65537))
+                response = self.post(
+                    solution, CONTENT_LENGTH=declared,
+                    **{"wsgi.input": oversized, "wsgi.input_terminated": True},
+                )
+                self.assert_api_error(response, 413, "request_too_large")
+
+    def test_invalid_declared_content_length_is_sanitized(self):
+        for declared in ("nope", "-1", "999999999999999999999999"):
+            with self.subTest(declared=declared):
+                response = self.post(b'{"code":"ok"}', CONTENT_LENGTH=declared)
+                self.assert_api_error(response, 400 if declared != "999999999999999999999999" else 413,
+                                      "invalid_input" if declared != "999999999999999999999999" else "request_too_large")
+
+    def test_unknown_and_unpublished_missions(self):
+        self.draft_mission("html-02", lesson=self.lesson)
+        for mission_id in ("unknown", "html-02"):
+            with self.subTest(mission_id=mission_id):
+                self.assert_api_error(
+                    self.post('{"code":"text"}', url=f"/api/challenges/{mission_id}/check/"), 404, "not_found",
+                )
+
+    def test_unsupported_check_types(self):
+        Challenge.objects.filter(pk=self.mission.pk).update(check_type="python")
+        self.assert_api_error(self.check(VALID_HTML), 400, "invalid_input")
+
+    def test_csrf_bootstrap_and_anonymous_origin_checks(self):
+        client = Client(enforce_csrf_checks=True)
+        body = json.dumps({"code": VALID_HTML})
+        self.assert_api_error(client.post(CHECK_MISSION, body, content_type="application/json"), 403, "forbidden")
+        bootstrap = client.get("/api/csrf/")
+        self.assertEqual(set(bootstrap.json()), {"csrf_token"})
+        self.assertIn("no-store", bootstrap.headers["Cache-Control"])
+        self.assertTrue(bootstrap.cookies[settings.CSRF_COOKIE_NAME]["httponly"])
+        self.assert_api_error(client.post(CHECK_MISSION, body, content_type="application/json"), 403, "forbidden")
+        self.assert_api_error(self.check(VALID_HTML, HTTP_ORIGIN="https://example.invalid"), 403, "forbidden")
+        self.assertIs(self.check(VALID_HTML, HTTP_ORIGIN="http://testserver").json()["passed"], True)
+
+    def test_methods_and_media_type(self):
+        for method in (self.client.get, self.client.put):
+            response = method(CHECK_MISSION)
+            self.assert_api_error(response, 405, "method_not_allowed")
+            self.assertEqual(response.headers["Allow"], "POST")
+        response = self.client.post("/api/csrf/")
+        self.assert_api_error(response, 405, "method_not_allowed")
+        self.assertEqual(response.headers["Allow"], "GET, HEAD")
+        self.assert_api_error(self.client.post(
+            CHECK_MISSION, {"code": VALID_HTML}, HTTP_X_CSRFTOKEN=self.token,
+        ), 415, "unsupported_media_type")
+
+    def test_shared_rolling_rate_limit_and_retry_after(self):
+        peer = "192.0.2.12"
+        with patch("apps.learning.check_rate.time", return_value=100.0) as clock:
+            self.assert_api_error(self.post(b"malformed", REMOTE_ADDR=peer), 400, "invalid_input")
+            clock.return_value = 110
+            for _ in range(9):
+                self.assertEqual(self.check(VALID_HTML, REMOTE_ADDR=peer).status_code, 200)
+            clock.return_value = 159
+            response = Client().post(
+                CHECK_MISSION, {"code": VALID_HTML}, content_type="application/json",
+                REMOTE_ADDR="::ffff:192.0.2.12", HTTP_X_FORWARDED_FOR="192.0.2.99",
+            )
+            self.assert_api_error(response, 429, "rate_limited")
+            self.assertEqual(response.headers["Retry-After"], "1")
+            self.assertEqual(self.check(VALID_HTML, REMOTE_ADDR="192.0.2.99").status_code, 200)
+            clock.return_value = 160
+            self.assertEqual(self.check(VALID_HTML, REMOTE_ADDR=peer).status_code, 200)
+            response = self.check(VALID_HTML, REMOTE_ADDR=peer)
+            self.assert_api_error(response, 429, "rate_limited")
+            self.assertEqual(response.headers["Retry-After"], "10")
 
 
 class CatalogModelTests(SeededCatalog):
@@ -274,7 +473,7 @@ class CatalogAPITests(SeededCatalog):
             "/api/lessons/missing/", "/api/lessons/" + "a" * 65 + "/",
             "/api/lessons/%3Cbad%3E/", "/api/challenges/not-a-mission/",
             "/api/challenges/html-02/", "/api/challenges/final-01/",
-            "/api/tracks/html/challenges/html-01/", "/api/challenges/html-01/check/", "/api/csrf/", "/api/",
+            "/api/tracks/html/challenges/html-01/", "/api/",
         ):
             with self.subTest(path=path):
                 response = self.assert_error(path, 404, "not_found")
