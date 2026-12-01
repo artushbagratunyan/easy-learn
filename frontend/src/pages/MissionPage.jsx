@@ -79,7 +79,11 @@ function HtmlMissionWorkspace({ mission }) {
       {fixture && <p className="fixture-check-notice">В режиме демонстрационных данных серверная проверка недоступна.</p>}
     </section>
     <section className="learning-panel result-zone" aria-labelledby="result-title"><span className="zone-label">03 · РЕЗУЛЬТАТ</span>
-      <h2 id="result-title">Предпросмотр и результат</h2><HtmlPreview code={code} />
+      <h2 id="result-title">Сцена и предпросмотр</h2>
+      <div className={`mission-scene${result?.passed && checkedCode === code ? " mission-scene-success" : ""}`} aria-hidden="true">
+        <img src="/adventure/gate.webp" alt="" /><span>{result?.passed && checkedCode === code ? "Путь открыт" : "Создай структуру страницы"}</span>
+      </div>
+      <h3>HTML-предпросмотр</h3><HtmlPreview code={code} />
       <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} />
       <h3>Ожидаемое поведение</h3><ContentText text={mission.expected_behavior} />
       <h3>Публичные критерии</h3><ul className="criteria-list">{mission.public_criteria.map((criterion, i) => <li key={i}><ContentText text={criterion} /></li>)}</ul>
@@ -101,11 +105,13 @@ export function MissionContent({ mission }) {
       : "Для этого типа задания редактор и проверка пока недоступны."}</p>
     {mission.related_tracks && <nav className="related-worlds" aria-label="Связанные миры">{mission.related_tracks.map((slug) =>
       <Link key={slug} to={`/worlds/${slug}`}>{worlds.find((w) => w.slug === slug).title}</Link>)}</nav>}
+    <nav className="workspace-jump" aria-label="Разделы миссии"><a href="#theory-title">Задание</a><a href="#code-title">Код</a><a href="#result-title">Результат</a></nav>
     <div className="mission-workspace">
       <section className="learning-panel theory-zone" aria-labelledby="theory-title"><span className="zone-label">01 · ТЕОРИЯ</span>
-        <h2 id="theory-title">Теория и подсказки</h2><h3>Контекст</h3><ContentText text={mission.description} />
-        <h3>Учебная цель</h3><ContentText text={mission.objective} /><h3>Инструкция</h3><ContentText text={mission.instructions} />
-        <h3>Объяснение</h3><ContentText text={mission.explanation} />
+        <h2 id="theory-title">Задание и подсказки</h2><h3>Учебная цель</h3><ContentText text={mission.objective} />
+        <details open><summary>Инструкция</summary><ContentText text={mission.instructions} /></details>
+        <details><summary>Контекст</summary><ContentText text={mission.description} /></details>
+        <details><summary>Объяснение</summary><ContentText text={mission.explanation} /></details>
         <div className="mission-hints"><h3>Подсказки</h3>{mission.hints.map((hint, i) => <details key={i}>
           <summary>Подсказка {i + 1}</summary><ContentText text={hint} /></details>)}</div>
         <p className="prerequisites">Зависимости: {mission.prerequisites.length ? mission.prerequisites.join(", ") : "нет"}.</p>
