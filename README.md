@@ -10,7 +10,8 @@ Wave 1 закрыта решением COUnT как внутренний тех�
 
 ## Локальный запуск
 
-Нужны Node.js с npm и Python версии, совместимой с `backend/requirements.txt`.
+Нужны Node.js 24 с npm и Python 3.14. `backend/requirements.txt` устанавливает
+точный runtime lock с SHA-256; политика прямых зависимостей — в `requirements.in`.
 
 На чистом компьютере сначала получите актуальную интеграционную ветку:
 
@@ -25,7 +26,7 @@ git switch dev
 ```powershell
 cd backend
 python -m venv .venv
-.\.venv\Scripts\python.exe -m pip install --upgrade pip
+.\.venv\Scripts\python.exe -m pip install --require-hashes -r requirements-ci.lock
 .\.venv\Scripts\python.exe -m pip install -r requirements.txt
 $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
@@ -118,13 +119,30 @@ Android tablet — **PENDING** по [матрице](docs/device-browser-matrix.
 ## Проверки интеграции
 
 Frontend: `npm ci`, `npm test`, `npm run build`, `npm audit`.
-49 frontend tests включают исходные 8, API/fixtures, состояния страниц,
+Frontend tests включают исходные 8, API/fixtures, состояния страниц,
 безопасный вывод HTML, отмену запросов и историю роутера в памяти.
 Они не заменяют реальные браузерные и физические проверки.
 Backend (при `DJANGO_DEBUG=1`): установка `requirements.txt`, `manage.py check`,
 `manage.py makemigrations --check --dry-run`, `manage.py migrate --noinput`,
 `manage.py seed_learning_catalog` (дважды), `manage.py test` из `backend/`.
 Полный CI описан в `.github/workflows/ci.yml`.
+
+PQS-02 добавляет production checks с одноразовыми синтетическими ключами:
+`backend\.venv\Scripts\python.exe tools/check_production.py` из корня.
+`security.W005/W021` показываются как отложенные решения по реальным доменам;
+остальные deployment findings блокируют проверку. Это не проверка live TLS.
+
+Изолированный browser gate: `backend\.venv\Scripts\python.exe tools/run_security_gate.py --wave21`.
+Он создаёт временную БД, seed и собственные серверы; занятые порты 8000/5174/5175
+вызывают отказ, чужие процессы не завершаются. Нужен установленный Playwright
+Chromium; пути можно передать через `WAVE2_CHROMIUM_PATH` и `WAVE21_CHROMIUM_PATH`.
+
+Перед production обязателен отдельный supervised процесс очистки IP:
+из `backend/` — `.\.venv\Scripts\python.exe manage.py purge_check_rates --watch --interval 30`.
+Период хранения, контроль работоспособности, генерация/ротация секретов и rollback:
+[PQS-02 operations](docs/security/pqs-02-operations.md).
+Текущая криптоинвентаризация: [CBOM](docs/security/crypto-inventory.md);
+план PQC: [roadmap](docs/security/pqc-roadmap.md).
 
 Целевой реестр: **7/7/7/7 + 1 итоговая = 29**. Опубликована только `html-01`.
 `GET /api/csrf/` и `POST /api/challenges/html-01/check/` реализованы для

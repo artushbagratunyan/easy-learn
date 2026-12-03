@@ -46,6 +46,14 @@
 
 ## Проверка перед каждым публичным релизом
 
+### PQS-02 (03.12.2026)
+
+Hash-locked зависимости, CI/browser gates, очистка rate-limit IP и плановая
+ротация ключей описаны в [hardening review](docs/security/pqs-02-hardening-review.md).
+Порядок запуска retention worker, ограниченный срок fallback keys и rollback —
+в [operations](docs/security/pqs-02-operations.md). Поддержка PQ-TLS не включена;
+реальное production deployment и физическая приёмка остаются отдельными gates.
+
 ### Уточнение Wave 0 (29.11.2026)
 
 - Базовый статический review каркаса и анализ известных уязвимостей зависимостей

@@ -1,4 +1,5 @@
 import os
+import secrets
 import subprocess
 import sys
 
@@ -55,7 +56,8 @@ class FoundationTests(SimpleTestCase):
         self.assertIn('Set DJANGO_SECRET_KEY', result.stderr)
 
     def test_production_https_defaults(self):
-        env = dict(os.environ, DJANGO_DEBUG='0', DJANGO_SECRET_KEY='test-only-key')
+        env = dict(os.environ, DJANGO_DEBUG='0', DJANGO_SECRET_KEY=secrets.token_urlsafe(64),
+                   DJANGO_SECRET_KEY_FALLBACKS='[]')
         result = subprocess.run(
             [sys.executable, '-c',
              'import config.settings as s; '
