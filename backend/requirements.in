@@ -1,0 +1,4 @@
+# Direct dependency policy. Install requirements.txt/requirements.lock, not this file.
+Django>=5.2,<6.0
+djangorestframework>=3.16,<4.0
+html5lib==1.1

@@ -9,12 +9,15 @@ const installed = chromium.executablePath();
 const cached = `${root}\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe`;
 const chromiumPath = process.env.WAVE2_CHROMIUM_PATH || (existsSync(installed) ? installed : cached);
 const browser = await chromium.launch({ headless: true, executablePath: chromiumPath });
+console.log('Chromium version:', browser.version());
 const page = await browser.newPage({ viewport: { width: 1440, height: 900 } });
 const external = [];
 const externalFailed = [];
 const externalFinished = [];
+const thirdParty = [];
 const csrfPosts = [];
 page.on('request', request => {
+  if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:')) thirdParty.push(request.url());
   if (request.url().includes(':8765/')) external.push(request.url());
   if (request.url().endsWith('/api/challenges/html-01/check/')) csrfPosts.push(request.headers());
 });
@@ -24,6 +27,11 @@ await page.goto(`${base}/missions/html-01`);
 const input = page.getByRole('textbox', { name: 'HTML-код решения' });
 await input.waitFor();
 const starter = await input.inputValue();
+await page.evaluate(() => document.fonts.ready);
+assert.equal(await page.evaluate(() => document.fonts.check('600 14px Manrope')), true);
+assert.ok((await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))).some(url => url.includes('/fonts/') && /\.ttf$/.test(url)));
+assert.deepEqual(thirdParty, []);
+console.log('PASS local fonts loaded without third-party requests');
 const iframe = page.locator('.html-preview iframe');
 assert.equal(await iframe.getAttribute('sandbox'), '');
 assert.equal(await iframe.getAttribute('referrerpolicy'), 'no-referrer');
@@ -144,6 +152,7 @@ assert.equal(await fixturePage.locator('.html-preview iframe').getAttribute('san
 await fixtureBrowser.close();
 console.log('PASS fixture preview available and server check disabled');
 
+if (process.env.WAVE2_EXTRA_BROWSERS !== '0') {
 try {
   const edge = await chromium.launch({ headless: true, executablePath: 'C:\\Program Files (x86)\\Microsoft\\Edge\\Application\\msedge.exe', timeout: 10000 });
   const ep = await edge.newPage(); await ep.goto(`${base}/missions/html-01`); await ep.getByRole('textbox', { name: 'HTML-код решения' }).waitFor();
@@ -157,3 +166,6 @@ try {
   assert.equal(await fp.locator('.html-preview iframe').getAttribute('sandbox'), '');
   console.log('PASS Firefox page smoke'); await fb.close();
 } catch (error) { console.log('Firefox unavailable for Playwright:', error.message.split('\n')[0]); }
+} else {
+  console.log('NOT RUN Edge/Firefox optional smoke; Chromium security gate completed');
+}
