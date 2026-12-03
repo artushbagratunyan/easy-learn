@@ -16,7 +16,7 @@
   отсутствуют; workflow не получает production secrets и не использует pull_request_target.
 - F-03 PASS локально: Chromium gate встроен отдельным CI job; production checker
   использует одноразовый synthetic key и реальные production settings. W005/W021
-  явно DEFERRED, а не SILENCED. Hosted CI до создания PR — NOT RUN.
+  явно DEFERRED, а не SILENCED. Hosted Linux CI также PASS.
 - F-04 PASS код/тесты: cleanup на каждом check и отдельный watch без трафика,
   условное удаление, CAS и fail-closed 429; retention/SLA и supervisor описаны.
   Production scheduler activation/monitoring — BLOCKED до выбора инфраструктуры.
@@ -44,11 +44,17 @@
 | Python advisories PyPI + OSV | PASS | 8 Windows runtime packages + pip, активных findings нет |
 | Rate limiter/retention | PASS | Boundary/idle/watch/IPv4-mapped/renewal/DB failure tests |
 | Конкурентные requests | PASS | 16 threads, не больше 10 grants; stored count совпадает |
-| Chromium security gate | PASS | Chromium 151.0.7922.34, реальный browser engine |
+| Chromium security gate | PASS | Локально 151.0.7922.34; Linux CI 159.0.8154.6 |
 | Wave 2.1 regression | PASS | Routes, art, theme persistence, menu, 6 viewports |
 | Edge/Firefox, physical devices | NOT RUN | Не являются частью этого локального Chromium запуска |
 | Production TLS, KMS, backups, retention supervisor | BLOCKED | Deployment не выбран/не предоставлен |
-| Hosted GitHub Actions | NOT RUN | До публикации PR; результат указывается отдельно |
+| Hosted GitHub Actions | PASS | Frontend, Backend, Chromium security/Wave 2.1 jobs |
+
+PR: https://github.com/artushbagratunyan/easy-learn/pull/31 (base dev).
+Hosted evidence для code commit e855ba1ca3db705bd68459f69b3b0363ef17d9b5:
+https://github.com/artushbagratunyan/easy-learn/actions/runs/47147611768
+Все три jobs завершились success. На Linux также выполнены 50 frontend tests,
+54 Django tests, чистые установки, build, audits и оба browser gate.
 
 Gate использовал временную БД с seed, loopback Django и API/fixture Vite,
 остановил только собственные серверы. Пользовательская БД не заменялась.
@@ -59,7 +65,9 @@ unsafe markup/network, popup/form/top navigation, CSRF POST/foreign Origin,
 В ходе разработки: первый rotation test вызвал get_user после завершения response
 и не обработал обновлённый cookie; исправлен тест на настоящий admin request.
 Первый Wave 2.1 запуск не нашёл ожидаемый browser binary; повторён с явным путём
-к установленному Chromium. Эти первые запуски были FAIL, финальные прогоны PASS.
+к установленному Chromium. Первый hosted workflow был FAIL на YAML parsing:
+команды с --only-binary=:all: требовали кавычек; исправлено отдельным commit.
+Эти первые запуски были FAIL, финальные прогоны PASS.
 
 ## Security regression относительно Wave 2.1
 
@@ -100,6 +108,8 @@ Hash lock и advisory checks не доказывают отсутствие не
 OSV/PyPI unavailable/error/pagination дают failure, не ложный PASS.
 GitHub-hosted runner image, Node/Python patch delivery и внешние registries
 остаются supply-chain boundaries. Actions pins требуют планового пересмотра.
+Runner сообщил о deprecation Node 20 внутри сохранённых majors Actions и запуске
+их на Node 24. Все jobs прошли; переход на новые majors требует отдельной проверки.
 
 План эксплуатации/rollback: pqs-02-operations.md. Миграций/смены auth architecture
 нет. Работа предназначена для PR в dev; merge в dev/main не выполняется.
