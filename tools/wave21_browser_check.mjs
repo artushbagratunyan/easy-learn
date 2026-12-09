@@ -36,7 +36,7 @@ try {
   await page.getByRole('link', { name: /Начать первую доступную миссию/ }).click();
   await page.getByRole('textbox', { name: 'HTML-код решения' }).waitFor();
   console.log('mission ready');
-  assert.equal(await page.locator('.mission-workspace > section').count(), 3);
+  assert.equal(await page.locator('.starter-workspace > section').count(), 2);
   assert.equal(await page.locator('.html-preview iframe').getAttribute('sandbox'), '');
   assert.deepEqual(errors, []);
   await page.close();

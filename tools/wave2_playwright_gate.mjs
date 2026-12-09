@@ -3,7 +3,7 @@ import { existsSync } from 'node:fs';
 import { chromium, firefox } from '../frontend/node_modules/playwright/index.mjs';
 
 const base = 'http://127.0.0.1:5174';
-const valid = '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Маяк острова</title></head><body><header><h1>Маяк острова</h1></header><main><h2>Выбери тропу</h2><ul><li>Лесная тропа</li><li>Береговая тропа</li><li>Горная тропа</li></ul></main></body></html>';
+const valid = '<p>Добро пожаловать на остров!</p>';
 const root = process.env.LOCALAPPDATA;
 const installed = chromium.executablePath();
 const cached = `${root}\\ms-playwright\\chromium-1234\\chrome-win64\\chrome.exe`;
@@ -27,6 +27,14 @@ await page.goto(`${base}/missions/html-01`);
 const input = page.getByRole('textbox', { name: 'HTML-код решения' });
 await input.waitFor();
 const starter = await input.inputValue();
+assert.equal(starter, '<div>Добро пожаловать на остров!</div>');
+assert.equal(await page.locator('.mission-hints li').count(), 0);
+await page.getByRole('button', { name: 'Показать подсказку' }).click();
+assert.equal(await page.locator('.mission-hints li').count(), 1);
+await page.getByRole('button', { name: 'Следующая подсказка' }).click();
+assert.equal(await page.locator('.mission-hints li').count(), 2);
+await page.getByRole('button', { name: 'Следующая подсказка' }).click();
+assert.equal(await page.locator('.mission-hints li').count(), 3);
 await page.evaluate(() => document.fonts.ready);
 assert.equal(await page.evaluate(() => document.fonts.check('600 14px Manrope')), true);
 assert.ok((await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))).some(url => url.includes('/fonts/') && /\.ttf$/.test(url)));
@@ -90,13 +98,44 @@ console.log('PASS CSP blocks active loads; sandbox blocks popup, form submission
 
 await input.fill(valid);
 await page.getByRole('button', { name: 'Проверить решение' }).click();
-await page.getByText('Миссия пройдена! Структура HTML верна.').waitFor();
+await page.getByText('Миссия пройдена! Твоё приветствие оживило остров.').waitFor();
 assert.ok(csrfPosts.at(-1)['x-csrftoken']);
-await input.fill(valid.replace('Береговая тропа', 'Лесная тропа'));
+await input.fill(valid.replace('остров', 'маяк'));
 await page.getByText('Код изменён после проверки. Проверьте новую версию.').waitFor();
 await page.getByRole('button', { name: 'Проверить решение' }).click();
-await page.getByText(/В списке должны быть три отдельные тропы/).waitFor();
+await page.getByText(/Сохрани текст/).waitFor();
 console.log('PASS real Django check, targeted feedback, stale result, CSRF through Vite proxy');
+
+// A delayed response after an edit cannot restore success, even after undo.
+let releaseResponse;
+let observedRequest;
+const requestSeen = new Promise(resolve => { observedRequest = resolve; });
+const responseReady = new Promise(resolve => { releaseResponse = resolve; });
+await page.route('**/api/challenges/html-01/check/', async route => {
+  observedRequest();
+  await responseReady;
+  await route.fulfill({ contentType: 'application/json', body: JSON.stringify({
+    mission_id: 'html-01', content_version: 2, passed: true, feedback: [],
+  }) }).catch(() => {}); // canceled fetch may close before fulfillment
+});
+await input.fill(valid);
+await page.getByRole('button', { name: 'Проверить решение' }).click();
+await requestSeen;
+await input.fill(valid + ' ');
+await input.fill(valid);
+releaseResponse();
+await page.waitForTimeout(200);
+assert.equal(await page.locator('.check-success, .mission-scene-success').count(), 0);
+await page.unroute('**/api/challenges/html-01/check/');
+
+for (const [status, message] of [[403, /Не удалось подтвердить запрос/], [413, /Код или запрос слишком большой/],
+  [409, /Задание обновилось/]]) {
+  await page.route('**/api/challenges/html-01/check/', route => route.fulfill({ status, contentType: 'application/json', body: '{}' }));
+  await page.getByRole('button', { name: 'Проверить решение' }).click();
+  await page.getByRole('alert').filter({ hasText: message }).waitFor();
+  await page.unroute('**/api/challenges/html-01/check/');
+}
+console.log('PASS progressive hints, canceled stale response, 403/409/413 states');
 
 await page.route('**/api/csrf/', route => route.abort());
 await page.getByRole('button', { name: 'Проверить решение' }).click();
@@ -110,8 +149,8 @@ console.log('PASS network and rate-limit states');
 
 await page.route('**/api/challenges/html-01/check/', route => route.fulfill({
   status: 200, contentType: 'application/json', body: JSON.stringify({
-    mission_id: 'html-01', passed: false,
-    feedback: [{ criterion: 'list', message: '<img src="http://127.0.0.1:8765/feedback" onerror="alert(1)">' }],
+    mission_id: 'html-01', content_version: 2, passed: false,
+    feedback: [{ criterion: 'text', message: '<img src="http://127.0.0.1:8765/feedback" onerror="alert(1)">' }],
   }),
 }));
 await page.getByRole('button', { name: 'Проверить решение' }).click();
@@ -128,6 +167,13 @@ for (const width of [1440, 768, 375]) {
   await page.setViewportSize({ width, height: 900 });
   assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true, `no page overflow at ${width}`);
 }
+await page.setViewportSize({ width: 375, height: 420 });
+await input.focus();
+await input.fill('<p>Текст с клавиатуры</p>');
+assert.equal(await input.inputValue(), '<p>Текст с клавиатуры</p>');
+assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
+assert.ok((await page.locator('.code-editor').boundingBox()).height >= 72);
+console.log('PASS narrow viewport with reduced height and focused editor (keyboard simulation only)');
 console.log('PASS reset and desktop/tablet/mobile viewport widths without page overflow');
 await browser.close();
 

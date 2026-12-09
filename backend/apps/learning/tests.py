@@ -22,11 +22,8 @@ TRACK_FIELDS = {"slug", "name", "description", "order", "mission_count"}
 LESSON_SUMMARY = {"slug", "title", "objective", "order"}
 MISSION_SUMMARY = {"id", "title", "order", "difficulty", "prerequisites"}
 CHECK_MISSION = HTML_MISSION + "check/"
-VALID_HTML = (
-    '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Маяк острова</title></head>'
-    '<body><header><h1>Маяк острова</h1></header><main><h2>Выбери тропу</h2>'
-    '<ul><li>Лесная тропа</li><li>Береговая тропа</li><li>Горная тропа</li></ul></main></body></html>'
-)
+VALID_HTML = '<p>Добро пожаловать на остров!</p>'
+
 
 
 class SeededCatalog(TestCase):
@@ -67,53 +64,45 @@ class MissionCheckTests(SeededCatalog):
         self.assertEqual(response.json()["error"]["code"], code)
 
     def assert_failed_check(self, code, criterion):
-        response = self.check(code)
+        response = self.check(code, REMOTE_ADDR=f"192.0.2.{getattr(self, 'failure_count', 0) + 1}")
+        self.failure_count = getattr(self, "failure_count", 0) + 1
         self.assertEqual(response.status_code, 200)
         result = response.json()
-        self.assertEqual(set(result), {"mission_id", "passed", "feedback"})
+        self.assertEqual(set(result), {"mission_id", "content_version", "passed", "feedback"})
         self.assertEqual(result["mission_id"], "html-01")
         self.assertIs(result["passed"], False)
         self.assertEqual([item["criterion"] for item in result["feedback"]], [criterion])
         self.assertEqual(set(result["feedback"][0]), {"criterion", "message"})
 
     def test_passes_normalized_unicode_html(self):
-        variant = (
-            VALID_HTML.replace("<h1>Маяк острова</h1>", "<H1>Маяк&nbsp; <!-- примечание -->острова</H1>")
-            .replace("</li>", "")
-        )
+        variant = '<P > Добро&nbsp; <!-- примечание -->пожаловать  на остров! </P >'
         for solution in (VALID_HTML, variant):
             with self.subTest(solution=solution):
                 response = self.check(solution)
                 self.assertEqual(response.status_code, 200)
-                self.assertEqual(response.json(), {"mission_id": "html-01", "passed": True, "feedback": []})
+                self.assertEqual(response.json(), {"mission_id": "html-01", "content_version": 2, "passed": True, "feedback": []})
 
     def test_incomplete_incorrect_and_malformed_html(self):
         for source, criterion in (
-            (self.mission.starter_code, "header"),
-            (VALID_HTML[:VALID_HTML.index("<main>")] + "</body></html>", "main"),
-            (VALID_HTML.replace("Береговая тропа", "Лесная тропа"), "list"),
-            (VALID_HTML.replace("Выбери тропу", "выбери тропу"), "main"),
-            (VALID_HTML.replace("<title>Маяк острова", "<title>Другой заголовок"), "document"),
-            (VALID_HTML.replace("</h1>", ""), "document"),
-            (VALID_HTML.replace("<!doctype html>", ""), "document"),
-            (VALID_HTML.replace("</body>", "лишний текст</body>"), "document"),
+            (self.mission.starter_code, "paragraph"),
+            (VALID_HTML.replace("остров", "маяк"), "text"),
+            (VALID_HTML.replace("</p>", ""), "syntax"),
+            (VALID_HTML.replace("</p>", "</div>"), "syntax"),
+            (VALID_HTML + "лишний текст", "paragraph"),
+            ('<p><div>Добро пожаловать на остров!</div></p>', "syntax"),
         ):
             with self.subTest(criterion=criterion, source=source):
                 self.assert_failed_check(source, criterion)
 
     def test_disallowed_elements_and_attributes(self):
-        for original, replacement in (
-            ("</head>", "<script></script></head>"),
-            ("</head>", "<style></style></head>"),
-            ("<main>", '<main onclick="">'),
-            ("<main>", '<main style="">'),
-            ("<ul>", '<ul href="https://example.invalid/">'),
-            ('<html lang="ru">', '<html lang="en">'),
-            ("<h1>", "<h1><h2></h2>"),
-            ("<main>", "<main>" + "<header>" * 1500),
+        for source in (
+            '<script></script>', '<style></style>', '<iframe></iframe>', '<svg></svg>', '<math></math>',
+            '<img src="https://example.invalid/">', '<p onclick="">Привет</p>', '<p style="">Привет</p>',
+            '<p href="https://example.invalid/">Привет</p>', '<div>' * 1500,
+            '<p><p>Добро пожаловать на остров!</p></p>', '<p>Добро пожаловать на остров!</p>' * 150,
         ):
-            with self.subTest(replacement=replacement[:50]):
-                self.assert_failed_check(VALID_HTML.replace(original, replacement), "document")
+            with self.subTest(source=source[:50]):
+                self.assert_failed_check(source, "syntax")
 
     def test_rejects_invalid_request_shape_and_types(self):
         for body in ({}, {"code": ""}, {"code": " \t\n"}, {"code": None}, {"code": 123},
@@ -139,7 +128,7 @@ class MissionCheckTests(SeededCatalog):
             with self.subTest(key=key):
                 response = self.post(json.dumps({"code": self.mission.starter_code, key: True}))
                 self.assert_api_error(response, 400, "invalid_input")
-        result = self.check(VALID_HTML.replace("Выбери тропу", "private-sentinel"))
+        result = self.check(VALID_HTML.replace("остров", "private-sentinel"))
         self.assertIs(result.json()["passed"], False)
         self.assertNotContains(result, "private-sentinel")
 
@@ -315,7 +304,7 @@ class CatalogModelTests(SeededCatalog):
         third.prerequisites.set([second])
         with self.assertRaisesMessage(ValidationError, "approved mission registry"):
             publish_catalog()
-        third.prerequisites.set([self.mission])
+        third.prerequisites.set([second])
         second.prerequisites.set([self.mission, self.mission])
         self.assertEqual(second.prerequisites.count(), 1)
         second.related_tracks.add(self.html)
@@ -334,7 +323,7 @@ class CatalogModelTests(SeededCatalog):
             publish_catalog(lessons=[other_lesson.slug], missions=["html-02"])
         other_lesson.refresh_from_db()
         self.assertFalse(other_lesson.is_published)
-        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure"}):
+        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure"}), patch("apps.learning.publication.get_validator", return_value=True):
             with self.assertRaisesMessage(ValidationError, "requires a published lesson"):
                 publish_catalog(missions=["html-02"])
             with self.assertRaisesMessage(ValidationError, "unique within each track"):
@@ -407,8 +396,9 @@ class CatalogAPITests(SeededCatalog):
                 content="Text", order=order, is_published=True,
             )
             mission = self.draft_mission(f"html-0{order}", lesson=self.lesson, order=order)
-            mission.prerequisites.add(self.mission)
-        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure", "html-03": "html_structure"}):
+            mission.prerequisites.set(Challenge.objects.filter(mission_id__in=PREREQUISITES[mission.mission_id]))
+        Challenge.objects.get(mission_id="html-03").prerequisites.set([Challenge.objects.get(mission_id="html-02")])
+        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure", "html-03": "html_structure"}), patch("apps.learning.publication.get_validator", return_value=True):
             publish_catalog(missions=["html-03", "html-02"])
             result = self.client.get("/api/tracks/html/").json()
             self.assertEqual([lesson["order"] for lesson in result["lessons"]], [1, 2, 3])
@@ -419,7 +409,7 @@ class CatalogAPITests(SeededCatalog):
         second.prerequisites.add(self.mission)
         self.assert_error("/api/challenges/html-02/", 404, "not_found")
         self.assertEqual(len(self.client.get(HTML_LESSON).json()["missions"]), 1)
-        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure"}):
+        with patch.dict(APPROVED_CHECK_TYPES, {"html-02": "html_structure"}), patch("apps.learning.publication.get_validator", return_value=True):
             publish_catalog(missions=["html-02"])
             Challenge.objects.filter(pk=self.mission.pk).update(is_published=False)
             self.assert_error("/api/challenges/html-02/", 404, "not_found")
@@ -452,7 +442,7 @@ class CatalogAPITests(SeededCatalog):
             publish_catalog(missions=[FINAL_MISSION])
         final.related_tracks.set(Track.objects.all())
         self.assert_error("/api/challenges/final-01/", 404, "not_found")
-        with patch.dict(APPROVED_CHECK_TYPES, dict.fromkeys(missions, "html_structure")):
+        with patch.dict(APPROVED_CHECK_TYPES, dict.fromkeys(missions, "html_structure")), patch("apps.learning.publication.get_validator", return_value=True):
             publish_catalog(missions=missions)
             result = self.client.get("/api/challenges/final-01/").json()
             self.assertEqual(set(result), set(self.client.get(HTML_MISSION).json()) | {"related_tracks"})

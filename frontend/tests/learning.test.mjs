@@ -40,20 +40,36 @@ for (const slug of ["css", "javascript", "python"]) {
 test("mini-course shows source explanation and escaped code example", () => {
   const html = render("/worlds/html/lessons/html-foundations");
   assert.ok(html.includes("Основы HTML")); assert.ok(html.includes("Короткое объяснение"));
-  assert.ok(html.includes("&lt;ul&gt;")); assert.ok(html.includes("&lt;li&gt;Маяк&lt;/li&gt;"));
+  assert.ok(html.includes("&lt;p&gt;")); assert.ok(html.includes("&lt;p&gt;Мой первый день.&lt;/p&gt;"));
   assert.ok(!html.includes("<li>Маяк</li>")); assert.ok(html.includes('href="/missions/html-01"'));
   assert.ok(html.includes('aria-label="Хлебные крошки"'));
 });
-test("mission renders public fields, HTML workspace and native hints", () => {
+test("mission renders public fields, HTML workspace and progressive hints", () => {
   const html = render("/missions/html-01");
-  for (const expected of ["Семантический маяк", "Контекст", "Учебная цель", "Инструкция", "Объяснение", "Задание и подсказки", "HTML-редактор", "Сцена и предпросмотр", "Ожидаемое поведение", "Публичные критерии", "Горная тропа"]) assert.ok(html.includes(expected), expected);
-  assert.ok((html.match(/<details/g) || []).length >= 3);
+  for (const expected of ["Первые слова", "Контекст", "Учебная цель", "Объяснение", "HTML даёт тексту смысл", "Преврати приветствие в абзац", "Твой остров", "Ожидаемое поведение", "Публичные критерии", "Добро пожаловать на остров!"]) assert.ok(html.includes(expected), expected);
+  assert.ok(html.includes('<summary>Подробнее о задании</summary>'));
   assert.ok(html.includes("Восстановить заготовку"));
   assert.ok(html.includes("Проверить решение"));
-  assert.ok(html.includes("&lt;!doctype html&gt;"));
+  assert.ok(html.includes("&lt;div&gt;Добро пожаловать на остров!&lt;/div&gt;"));
   assert.ok(html.includes('<iframe title="Изолированный предпросмотр HTML" sandbox=""'));
   assert.ok(html.includes('<textarea aria-label="HTML-код решения"'));
   assert.ok(!html.includes("Успешно пройдено"));
+  assert.ok(html.includes("Показать подсказку"));
+  assert.ok(!html.includes("Для абзаца существует специальный HTML-тег."));
+  assert.ok(html.indexOf('class="tag-anatomy"') < html.indexOf('id="code-title"'));
+  for (const label of ["Открывающий тег", "Содержимое", "Закрывающий тег"]) assert.ok(html.includes(label));
+  assert.ok(!html.includes('href="/missions/html-02"'));
+  assert.ok(!html.includes("Продолжить обучение"));
+});
+
+test("future missions and unsupported revisions have no working editor", () => {
+  for (const change of [{ id: "html-02", prerequisites: ["html-01"] }, { content_version: 1 }, { check_type: "unknown" }]) {
+    const data = { ...mission, ...change };
+    const html = render(`/missions/${data.id}`, { [`mission:${data.id}`]: { status: "ready", data } });
+    assert.ok(!html.includes('<textarea'));
+    assert.ok(!html.includes('<iframe'));
+    assert.ok(html.includes("Редактор пока недоступен"));
+  }
 });
 test("all learning routes render loading state before receiving data", () => {
   for (const path of ["/worlds", "/worlds/html", "/worlds/html/lessons/html-foundations", "/missions/html-01"]) {
@@ -66,7 +82,7 @@ test("HTTP, network and format error UI offers retry without exposing diagnostic
   for (const kind of ["http", "network", "format", "not_found"]) {
     const html = render("/missions/html-01", { "mission:html-01": { status: "error", error: { kind, message: "SECRET STACK TRACE" } } });
     assert.ok(html.includes('role="alert"')); assert.ok(html.includes("Повторить загрузку"));
-    assert.ok(!html.includes("SECRET")); assert.ok(!html.includes("Семантический маяк"));
+    assert.ok(!html.includes("SECRET")); assert.ok(!html.includes("Первые слова"));
   }
 });
 test("unknown route IDs and wrong lesson-world relationship show Not Found", () => {

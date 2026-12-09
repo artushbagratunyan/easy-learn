@@ -4,6 +4,7 @@ from django.db.models import Prefetch, Q
 
 from .models import Challenge, Lesson, Track
 from .registry import APPROVED_CHECK_TYPES, FINAL_MISSION, PREREQUISITES, TRACK_SLUGS
+from .validators import get_validator
 
 
 def with_mission_relationships(queryset):
@@ -55,7 +56,7 @@ def publish_catalog(*, tracks=(), lessons=(), missions=()):
         validate_relationships(mission, complete=complete)
         if not complete:
             continue
-        if APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type:
+        if APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type or not get_validator(mission):
             raise ValidationError("This mission has no approved check type.")
         if mission.lesson_id:
             if mission.lesson_id not in published[Lesson]:
@@ -86,7 +87,8 @@ def public_missions(*, include_unsupported=False):
     for mission in with_mission_relationships(queryset):
         if mission.mission_id not in PREREQUISITES:
             continue
-        if not include_unsupported and APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type:
+        if not include_unsupported and (APPROVED_CHECK_TYPES.get(mission.mission_id) != mission.check_type
+                                        or not get_validator(mission)):
             continue
         try:
             validate_relationships(mission, complete=True)

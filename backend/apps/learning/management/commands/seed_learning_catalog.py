@@ -17,7 +17,7 @@ TRACKS = (
 )
 PUBLIC_FIELDS = (
     "title", "objective", "description", "instructions", "explanation", "starter_code", "hints",
-    "expected_behavior", "check_type", "public_criteria", "order", "difficulty",
+    "expected_behavior", "check_type", "public_criteria", "order", "difficulty", "content_version",
 )
 
 
