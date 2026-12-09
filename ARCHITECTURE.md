@@ -8,6 +8,41 @@
 
 ## 1. Идея проекта / Product idea
 
+### Wave 3.0 — актуальная граница реализации (09.12.2026)
+
+`html-01` v2 «Первые слова» заменяет старый документный маяк одним fragment
+упражнением p/div. Полный новый порядок HTML и происхождение материала:
+[спецификация](docs/learning/html-island-wave-3.md). Реестр остаётся 29 ID;
+html-02–07 не опубликованы и не имеют рабочих валидаторов.
+
+Серверный `validators.py:VALIDATORS` явно сопоставляет `(mission_id, content_version)`
+с типом проверки и доверенной callable. Ни DB check_type, ни private JSON не
+импортируют код. Публикация и public catalog проверяют регистрацию; submissions
+выбирает ту же callable. Новый HTML validator добавляется своей регистрацией,
+без переписывания HTTP transport. `html_check.py` использует strict html5lib
+parseFragment, allowlist p/div без атрибутов, глубину <5 open elements и ≤128
+вставок; общие лимиты 32/64 KiB остаются. Парсер не делает сеть/исполнение.
+
+Frontend выбирает поддержку через `missionCapabilities.js` (ID, версия, тип,
+preview profile и criterion IDs), а `checkHtmlMission(mission, code)` строит путь
+и проверяет ID/версию/feedback. Только опубликованные данные API попадают в
+редактор; fixture — явное исключение для разработки, без POST проверки.
+Preview profile first_words выпускает только p/div без атрибутов; неизвестный
+профиль не выпускает ни одного learner тега. CSP/sandbox не ослаблены.
+Изменение кода отменяет запрос и делает прежний результат устаревшим даже при undo.
+
+`Challenge.content_version` введена схемной миграцией 0003 с default=1 для
+существующих записей. Новый seed создаёт v2. Однонаправленная команда
+update_learning_content с обязательным from-version и dry-run сравнивает весь
+публичный v1 snapshot, lesson, связи и private rules до атомарного обновления.
+Неизвестные изменения вызывают отказ; пользовательская БД не менялась агентом.
+Attempt/Completion отсутствуют; будущие результаты должны ссылаться на версию,
+как описано в [предложении Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
+
+[Figma inventory](docs/design/figma-feature-inventory.md) охватывает полный snapshot,
+включая Player System. Профиль/геймификация/авторизация оригинала не импортированы.
+Дорожная карта TASK.md имеет приоритет над историческими целевыми разделами ниже.
+
 ### Реализованная интеграция Wave 1 / Current learning catalog
 
 Landing сохранён. Frontend разделён на `app` (routes/layout/provider), `pages`,
