@@ -1,12 +1,50 @@
 # Wave 3.0 — Learning Reset: итог реализации
 
+## Закрытие Wave 3.0 — решение COUnT от 09.12.2026
+
+**Статус: Completed — внутренний milestone.** COUnT подтвердил визуальную
+приёмку обновлённой html-01 и одобрил интерфейс без блокирующих замечаний.
+Явно разрешена интеграция [PR #32](https://github.com/artushbagratunyan/easy-learn/pull/32)
+в `dev` merge-коммитом после успешного CI на окончательном HEAD; оригинальные
+коммиты сохраняются. Merge в `main`, релиз и начало Wave 3.1 не разрешены.
+
+Одобренный код: `364489e033276efa5d07724cca9860f02d3936de`. Перед фиксацией
+этого решения подтверждены актуальный HEAD PR, отсутствие конфликтов и PASS
+всех трёх jobs [CI run 48326115389](https://github.com/artushbagratunyan/easy-learn/actions/runs/48326115389).
+Закрывающий коммит меняет только документацию; для него CI проверяется повторно
+перед merge. Merge SHA и push CI `dev` проверяются отдельно после интеграции,
+их evidence доступно в PR и кратком итоговом сообщении о поставке.
+
+Финальный review diff: блокирующих замечаний не выявлено. Проверены bounded
+html5lib fragment parser, explicit ID/version/type registry, publication gates,
+private-field allowlists, 32/64 KiB и version conflict, контролируемый catalog
+upgrade/dry-run, safe React text rendering, пустой sandbox/no-referrer и неизменённый
+CSP, CSRF/Origin, отмена stale replies и недоступность html-02. Crypto/settings,
+rate limiter/retention, dependency locks, Actions pins/permissions, artwork/fonts
+сохранены. Новые функции и полировка в рамках закрытия не выполнялись.
+
+Статусы не объединяются:
+
+- **PASS:** визуальная приёмка COUnT от 09.12.2026; технические тесты/build/audits
+  и headless browser/HTTP/UX gates, подтверждённые предыдущими отчётами и CI.
+- **NOT RUN:** самостоятельное прохождение абсолютным новичком, физические
+  устройства, настоящая экранная клавиатура, Edge/Firefox в текущем gate.
+  Отдельное подтверждение контента Hayk и независимое командное security review
+  не заявляются. Визуальное одобрение COUnT не выдаётся за эти проверки.
+- **BLOCKED до deployment evidence:** live TLS/proxy, retention supervisor,
+  Windows ACL, backup/restore и production load. Публичный release не объявляется.
+
+Ниже сохранены история реализации, результаты исходных проверок и ручной
+сценарий. Приоритет текущего статуса — у решения о закрытии в этом разделе.
+
 > Дополнение после ручной приёмки 09.12.2026: интерфейс короткой миссии
 > переработан. Актуальные UX-изменения, метрики трёх размеров и повторный
 > сценарий — в [UX review](wave-3.0-ux-review.md). Исходный отчёт ниже сохранён.
 
 Дата: 09.12.2026. Владелец реализации/интеграции — COUnT.
-Статус: локальный технический gate PASS, готово к ручной приёмке; завершение
-волны командой не объявляется. Wave 3.1 не начата. Merge/release не выполнялись.
+Исходный статус до решения COUnT: локальный технический gate PASS, готово к
+ручной приёмке; на тот момент завершение волны не объявлялось и merge/release
+не выполнялись. Wave 3.1 не начата.
 
 ## Исходное состояние и объём
 
