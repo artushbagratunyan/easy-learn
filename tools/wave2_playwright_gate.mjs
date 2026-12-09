@@ -98,7 +98,7 @@ console.log('PASS CSP blocks active loads; sandbox blocks popup, form submission
 
 await input.fill(valid);
 await page.getByRole('button', { name: 'Проверить решение' }).click();
-await page.getByText('Миссия пройдена! Структура HTML верна.').waitFor();
+await page.getByText('Миссия пройдена! Твоё приветствие оживило остров.').waitFor();
 assert.ok(csrfPosts.at(-1)['x-csrftoken']);
 await input.fill(valid.replace('остров', 'маяк'));
 await page.getByText('Код изменён после проверки. Проверьте новую версию.').waitFor();
@@ -172,7 +172,7 @@ await input.focus();
 await input.fill('<p>Текст с клавиатуры</p>');
 assert.equal(await input.inputValue(), '<p>Текст с клавиатуры</p>');
 assert.equal(await page.evaluate(() => document.documentElement.scrollWidth <= innerWidth), true);
-assert.ok((await page.locator('.code-editor').boundingBox()).height >= 180);
+assert.ok((await page.locator('.code-editor').boundingBox()).height >= 72);
 console.log('PASS narrow viewport with reduced height and focused editor (keyboard simulation only)');
 console.log('PASS reset and desktop/tablet/mobile viewport widths without page overflow');
 await browser.close();

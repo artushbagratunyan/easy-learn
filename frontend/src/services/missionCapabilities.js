@@ -4,8 +4,9 @@ const HTML_MISSIONS = {
   "html-01": {
     version: 2, checkType: "html_structure", previewProfile: "first_words",
     criteria: ["empty", "syntax", "paragraph", "text"],
-    introduction: "Начни с двух тегов: прочитай объяснение, измени код и проверь свой первый абзац.",
-    sceneInitial: "Приветствие ждёт своего абзаца", sceneSuccess: "Первый шаг сделан!",
+    introduction: "Твоё первое приветствие на HTML Island.",
+    layout: "first_words", editor: { minRows: 2, maxRows: 10 },
+    sceneInitial: "Приветствие ждёт тебя", sceneSuccess: "Остров тебя услышал!",
   },
 };
 

@@ -59,6 +59,7 @@ def main():
             subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             if args.wave21:
                 subprocess.run(['node', 'tools/wave21_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
+                subprocess.run(['node', 'tools/wave30_ux_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             # HTTP concurrency exhausts the peer's check window; run after UI gates.
             env['WAVE_HTTP_BASE'] = 'http://127.0.0.1:5174'
             subprocess.run([python, 'tools/check_wave2_http.py'], cwd=ROOT, env=env, check=True, timeout=60)

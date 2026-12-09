@@ -46,8 +46,8 @@ test("mini-course shows source explanation and escaped code example", () => {
 });
 test("mission renders public fields, HTML workspace and progressive hints", () => {
   const html = render("/missions/html-01");
-  for (const expected of ["Первые слова", "Контекст", "Учебная цель", "Инструкция", "Объяснение", "Задание и подсказки", "HTML-редактор", "Сцена и предпросмотр", "Ожидаемое поведение", "Публичные критерии", "Добро пожаловать на остров!"]) assert.ok(html.includes(expected), expected);
-  assert.ok((html.match(/<details/g) || []).length >= 3);
+  for (const expected of ["Первые слова", "Контекст", "Учебная цель", "Объяснение", "HTML даёт тексту смысл", "Преврати приветствие в абзац", "Твой остров", "Ожидаемое поведение", "Публичные критерии", "Добро пожаловать на остров!"]) assert.ok(html.includes(expected), expected);
+  assert.ok(html.includes('<summary>Подробнее о задании</summary>'));
   assert.ok(html.includes("Восстановить заготовку"));
   assert.ok(html.includes("Проверить решение"));
   assert.ok(html.includes("&lt;div&gt;Добро пожаловать на остров!&lt;/div&gt;"));
@@ -56,6 +56,10 @@ test("mission renders public fields, HTML workspace and progressive hints", () =
   assert.ok(!html.includes("Успешно пройдено"));
   assert.ok(html.includes("Показать подсказку"));
   assert.ok(!html.includes("Для абзаца существует специальный HTML-тег."));
+  assert.ok(html.indexOf('class="tag-anatomy"') < html.indexOf('id="code-title"'));
+  for (const label of ["Открывающий тег", "Содержимое", "Закрывающий тег"]) assert.ok(html.includes(label));
+  assert.ok(!html.includes('href="/missions/html-02"'));
+  assert.ok(!html.includes("Продолжить обучение"));
 });
 
 test("future missions and unsupported revisions have no working editor", () => {

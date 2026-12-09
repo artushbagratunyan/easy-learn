@@ -12,6 +12,10 @@
 [Figma inventory](docs/design/figma-feature-inventory.md),
 [проект контракта Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
 
+После замечаний ручной приёмки первая миссия получила короткую наглядную теорию,
+компактный редактор, check на первом экране и заметное игровое завершение.
+[UX-доработка и повторный сценарий](docs/wave-3.0-ux-review.md).
+
 **Wave 2.1 — Completed.** Восстановлен визуальный дизайн Figma Make: боковая навигация, карта миров, исходные иллюстрации, Dark/Light темы и трёхзонная миссия. Функции Wave 2 и серверная проверка сохранены. COUnT одобрил визуальный дизайн 02.12.2026 без замечаний, блокирующих merge; [PR #29](https://github.com/artushbagratunyan/easy-learn/pull/29) вошёл в `dev` merge-коммитом. Firefox и физические устройства остаются отложенными до публичного стабильного релиза; это завершение волны не является публичным релизом. Подробности — в [отчёте Wave 2.1](docs/wave-2.1-design-report.md).
 
 Wave 1 закрыта решением COUnT как внутренний технический milestone. React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. В Wave 2 для `html-01` реализованы HTML-редактор, изолированный preview и серверная проверка. Для независимой frontend-разработки есть явный fixture-режим без проверки. Аккаунты и прогресс не реализованы. Browser security gate пройден в headless Chromium; физические устройства и оставшиеся браузеры по решению COUnT проверяются до публичного стабильного релиза. Итог — в [отчёте Wave 2](docs/wave-2-final-report.md).

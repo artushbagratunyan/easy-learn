@@ -12,15 +12,16 @@ import { useCatalog } from "../app/CatalogProvider.jsx";
 import CodeEditor from "../components/CodeEditor.jsx";
 import HtmlPreview from "../components/HtmlPreview.jsx";
 import CheckResult from "../components/CheckResult.jsx";
+import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
 import { htmlCapability } from "../services/missionCapabilities.js";
 const loadMission = (catalog, signal, key) => catalog.getMission(key.slice(8), { signal });
 
 function ProgressiveHints({ hints }) {
   const [visible, setVisible] = useState(0);
-  return <div className="mission-hints"><h3>Подсказки</h3>
-    <ol aria-live="polite">{hints.slice(0, visible).map((hint, index) => <li key={index}><ContentText text={hint} /></li>)}</ol>
-    {visible < hints.length && <button className="button button-quiet" type="button" onClick={() => setVisible(visible + 1)}>
+  return <div className="mission-hints"><h3>Нужна помощь?</h3>
+    <ol id="mission-hint-list" aria-live="polite">{hints.slice(0, visible).map((hint, index) => <li key={index}><ContentText text={hint} /></li>)}</ol>
+    {visible < hints.length && <button className="button button-quiet" type="button" aria-controls="mission-hint-list" onClick={() => setVisible(visible + 1)}>
       {visible ? "Следующая подсказка" : "Показать подсказку"}</button>}
   </div>;
 }
@@ -47,6 +48,14 @@ function HtmlMissionWorkspace({ mission }) {
   const active = useRef(null);
   const sequence = useRef(0);
   const fixture = catalog.source === "fixtures";
+  const passed = result?.passed && checkedCode === code && !pending && !error;
+  const arrivalTitle = useRef(null);
+  const arrivalPanel = useRef(null);
+  useEffect(() => {
+    if (!passed) return;
+    arrivalTitle.current?.focus({ preventScroll: true });
+    arrivalPanel.current?.scrollIntoView({ block: "nearest", behavior: window.matchMedia("(prefers-reduced-motion: reduce)").matches ? "instant" : "smooth" });
+  }, [passed]);
   useEffect(() => () => { sequence.current++; active.current?.abort(); }, []);
   const changeCode = (next) => {
     sequence.current++;
@@ -86,23 +95,32 @@ function HtmlMissionWorkspace({ mission }) {
   };
   const oversized = byteLength(code) > MAX_CODE_BYTES;
   return <>
-    <section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
-      <h2 id="code-title">HTML-редактор</h2><CodeEditor value={code} onChange={changeCode} />
-      <div className="editor-actions"><button className="button button-quiet" type="button" onClick={reset}>Восстановить заготовку</button>
-        <button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim()}>
-          {pending ? "Проверяем…" : "Проверить решение"}</button></div>
+    <section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · ПОПРОБУЙ</span>
+      <h2 id="code-title">Преврати приветствие в абзац</h2>
+      <ContentText text={mission.instructions} />
+      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} />
+      <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim()}>
+          {pending ? "Проверяем…" : "Проверить решение"}</button>
+        <button className="button button-quiet" type="button" onClick={reset}>Восстановить заготовку</button></div>
+      <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} />
       {fixture && <p className="fixture-check-notice">В режиме демонстрационных данных серверная проверка недоступна.</p>}
       {!code.trim() && <p role="status">Введите HTML-код перед проверкой. Можно восстановить заготовку.</p>}
+      <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />
     </section>
     <section className="learning-panel result-zone" aria-labelledby="result-title"><span className="zone-label">03 · РЕЗУЛЬТАТ</span>
-      <h2 id="result-title">Сцена и предпросмотр</h2>
-      <div className={`mission-scene${result?.passed && checkedCode === code ? " mission-scene-success" : ""}`} aria-hidden="true">
-        <img src="/adventure/gate.webp" alt="" /><span>{result?.passed && checkedCode === code ? support.sceneSuccess : support.sceneInitial}</span>
+      <h2 id="result-title">Твой остров</h2>
+      <div className={`mission-scene${passed ? " mission-scene-success" : ""}`} aria-hidden="true">
+        <img src="/adventure/gate.webp" alt="" /><div className="island-beacon">✦</div><span>{passed ? support.sceneSuccess : support.sceneInitial}</span>
       </div>
-      <h3>HTML-предпросмотр</h3><HtmlPreview code={code} mission={mission} />
-      <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} />
-      <h3>Ожидаемое поведение</h3><ContentText text={mission.expected_behavior} />
-      <h3>Публичные критерии</h3><ul className="criteria-list">{mission.public_criteria.map((criterion, i) => <li key={i}><ContentText text={criterion} /></li>)}</ul>
+      {passed && <div className="island-arrival" ref={arrivalPanel}>
+        <h3 ref={arrivalTitle} tabIndex={-1}>Остров тебя услышал!</h3>
+        <p>Ты написал свой первый абзац. Маленькая строка — начало большого приключения.</p>
+        <Link className="button button-primary" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
+        <p className="continuation-caption">Вернуться к мини-курсу «Основы HTML»</p>
+        <button type="button" className="button button-quiet" disabled aria-describedby="next-mission-note">Следующая миссия готовится</button>
+        <p id="next-mission-note">«Название острова» пока недоступно.</p>
+      </div>}
+      <h3>Твоё приветствие на странице</h3><HtmlPreview code={code} mission={mission} />
     </section>
   </>;
 }
@@ -116,13 +134,23 @@ export function MissionContent({ mission }) {
   crumbs.push({ label: mission.title });
   return <>
     <Breadcrumbs items={crumbs} /><span className="eyebrow">{mission.id} · ОПИСАНИЕ МИССИИ</span>
-    <h1>{mission.title}</h1><span className="difficulty">{difficultyLabels[mission.difficulty]}</span>
+    <div className="mission-title-row"><h1>{mission.title}</h1><span className="difficulty">{difficultyLabels[mission.difficulty]}</span></div>
     <p className="stage-note">{support
       ? support.introduction
       : "Для этого типа задания редактор и проверка пока недоступны."}</p>
     {mission.related_tracks && <nav className="related-worlds" aria-label="Связанные миры">{mission.related_tracks.map((slug) =>
       <Link key={slug} to={`/worlds/${slug}`}>{worlds.find((w) => w.slug === slug).title}</Link>)}</nav>}
-    <nav className="workspace-jump" aria-label="Разделы миссии"><a href="#theory-title">Задание</a><a href="#code-title">Код</a><a href="#result-title">Результат</a></nav>
+    {support?.layout === "first_words" ? <div className="first-words-path">
+      <FirstWordsTheory />
+      <div className="mission-workspace starter-workspace"><HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} /></div>
+      <details className="learning-panel mission-notes"><summary>Подробнее о задании</summary>
+        <h3>Учебная цель</h3><ContentText text={mission.objective} />
+        <h3>Контекст</h3><ContentText text={mission.description} />
+        <h3>Объяснение</h3><ContentText text={mission.explanation} />
+        <h3>Ожидаемое поведение</h3><ContentText text={mission.expected_behavior} />
+        <h3>Публичные критерии</h3><ul className="criteria-list">{mission.public_criteria.map((criterion, i) => <li key={i}><ContentText text={criterion} /></li>)}</ul>
+      </details>
+    </div> : <><nav className="workspace-jump" aria-label="Разделы миссии"><a href="#theory-title">Задание</a><a href="#code-title">Код</a><a href="#result-title">Результат</a></nav>
     <div className="mission-workspace">
       <section className="learning-panel theory-zone" aria-labelledby="theory-title"><span className="zone-label">01 · ТЕОРИЯ</span>
         <h2 id="theory-title">Задание и подсказки</h2><h3>Учебная цель</h3><ContentText text={mission.objective} />
@@ -144,7 +172,7 @@ export function MissionContent({ mission }) {
         <h3>Публичные критерии</h3><ul className="criteria-list">{mission.public_criteria.map((criterion, i) => <li key={i}><ContentText text={criterion} /></li>)}</ul>
         <button className="button button-quiet" type="button" disabled>Проверка пока недоступна</button>
       </section></>}
-    </div>
+    </div></>}
     {mission.lesson && mission.track && <Link className="button button-quiet mission-return" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>
       ← К мини-курсу
     </Link>}
