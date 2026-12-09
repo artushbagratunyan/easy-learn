@@ -168,6 +168,14 @@
 .mission-scene::after { content: ""; position: absolute; inset: 0; background: linear-gradient(0deg,#081020c9,transparent 60%); }
 .mission-scene span { position: absolute; z-index: 1; left: 12px; bottom: 10px; color: #e3eafa; font-size: 11px; }
 .mission-scene-success img { filter: saturate(1.3) drop-shadow(0 0 12px #59e8a2); }
+.mission-hints ol { padding-inline-start: 22px; }
+.mission-hints li { margin-block: 12px; }
+@media (max-width: 600px) {
+  .mission-workspace .code-editor { height: clamp(180px, 38dvh, 310px); }
+  .code-editor textarea, .editor-highlight, .editor-lines { font-size: 16px; }
+  .editor-actions .button, .mission-hints .button { min-height: 44px; }
+  .workspace-jump { scroll-margin-block-start: 70px; }
+}
 .html-preview { border-color: var(--edge-strong); }.html-preview iframe { height: 220px; }.html-preview p { background: var(--panel-raised) !important; color: var(--muted) !important; }
 .preview-placeholder { border-color: var(--edge-strong); }.preview-placeholder p { color: var(--muted); }
 .check-success { color: var(--green) !important; }.check-error { color: var(--error) !important; }.check-stale { color: var(--gold) !important; }

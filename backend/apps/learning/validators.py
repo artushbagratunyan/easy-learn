@@ -1,0 +1,21 @@
+"""Explicit trusted registrations; DB check_type never imports or executes code."""
+from dataclasses import dataclass
+from typing import Callable
+
+from .html_check import check_first_words
+
+
+@dataclass(frozen=True)
+class MissionValidator:
+    check_type: str
+    validate: Callable
+
+
+VALIDATORS = {
+    ("html-01", 2): MissionValidator("html_structure", check_first_words),
+}
+
+
+def get_validator(mission):
+    validator = VALIDATORS.get((mission.mission_id, mission.content_version))
+    return validator if validator and validator.check_type == mission.check_type else None

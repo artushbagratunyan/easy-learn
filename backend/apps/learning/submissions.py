@@ -9,7 +9,7 @@ from django.views.decorators.csrf import csrf_protect, ensure_csrf_cookie
 
 from .check_rate import check_retry_after
 from .errors import error_payload
-from .html_check import check_html_01
+from .validators import get_validator
 from .publication import public_missions
 
 MAX_CODE_BYTES = 32768
@@ -90,7 +90,8 @@ def check_mission(request, mission_id):
     )
     if mission is None:
         return json_error(404)
-    if (mission_id, mission.check_type) != ("html-01", "html_structure"):
+    validator = get_validator(mission)
+    if validator is None:
         return json_error(400)
 
     try:
@@ -101,8 +102,11 @@ def check_mission(request, mission_id):
     except (ValueError, RecursionError, OSError):
         return json_error(400)
 
-    if not isinstance(data, dict) or data.keys() - {"code"}:
+    if not isinstance(data, dict) or data.keys() - {"code", "content_version"}:
         return json_error(400)
+    if "content_version" in data and (type(data["content_version"]) is not int
+                                      or data["content_version"] != mission.content_version):
+        return json_error(409)
     code = data.get("code")
     if not isinstance(code, str):
         return json_error(400, fields={"code": ["Требуется непустая строка."]})
@@ -115,5 +119,6 @@ def check_mission(request, mission_id):
     if not code.strip():
         return json_error(400, fields={"code": ["Требуется непустая строка."]})
 
-    feedback = check_html_01(code)
-    return JsonResponse({"mission_id": mission_id, "passed": not feedback, "feedback": feedback})
+    feedback = validator.validate(code)
+    return JsonResponse({"mission_id": mission_id, "content_version": mission.content_version,
+                         "passed": not feedback, "feedback": feedback})

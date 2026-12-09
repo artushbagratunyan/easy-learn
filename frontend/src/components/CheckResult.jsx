@@ -1,4 +1,4 @@
-const LABELS = { document: "Документ", header: "Шапка", main: "Основная область", list: "Список" };
+const LABELS = { empty: "Начало", syntax: "Теги", paragraph: "Абзац", text: "Приветствие" };
 export default function CheckResult({ result, stale, error, pending }) {
   if (pending) return <p role="status">Проверяем решение…</p>;
   if (error) return <p role="alert" className="check-error">{error}</p>;

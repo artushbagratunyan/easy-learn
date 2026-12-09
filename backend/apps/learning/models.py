@@ -135,12 +135,14 @@ class Challenge(models.Model):
     prerequisites = models.ManyToManyField("self", symmetrical=False, blank=True, related_name="dependents")
     related_tracks = models.ManyToManyField(Track, blank=True, related_name="related_missions")
     validation_rules = models.JSONField(default=dict, blank=True, validators=[validate_private_rules])
+    content_version = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1)])
     is_published = models.BooleanField(default=False)
 
     class Meta:
         ordering = ("order", "mission_id")
         constraints = [
             models.CheckConstraint(condition=Q(mission_id__in=tuple(PREREQUISITES)), name="learning_mission_id_allowed"),
+            models.CheckConstraint(condition=Q(content_version__gte=1), name="learning_content_version_positive"),
             models.CheckConstraint(condition=Q(difficulty__in=("starter", "basic", "advanced")), name="learning_mission_difficulty_allowed"),
             models.CheckConstraint(
                 condition=(
