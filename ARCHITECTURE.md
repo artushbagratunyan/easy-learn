@@ -37,7 +37,13 @@ update_learning_content с обязательным from-version и dry-run ср
 публичный v1 snapshot, lesson, связи и private rules до атомарного обновления.
 Неизвестные изменения вызывают отказ; пользовательская БД не менялась агентом.
 Attempt/Completion отсутствуют; будущие результаты должны ссылаться на версию,
-как описано в [предложении Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
+как описано в [контракте Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
+
+Подготовка Wave 3.1: COUnT принял предложения Artush по контракту; публичные
+payloads html-02/03 и главы переданы в [контентной поставке](docs/learning/wave-3.1/README.md).
+Это не runtime-публикация. Guest/Attempt/Completion/progress API ожидают Artush;
+frontend capabilities и preview profiles пока поддерживают только html-01/v2.
+COUnT утвердил самостоятельный минимальный MissionCompletion с nullable Attempt/SET_NULL; Attempt purge через 90 дней не удаляет зачёт живого владельца. Реализация и миграции — Artush, детали в каноническом контракте.
 
 [Figma inventory](docs/design/figma-feature-inventory.md) охватывает полный snapshot,
 включая Player System. Профиль/геймификация/авторизация оригинала не импортированы.

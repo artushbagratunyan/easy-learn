@@ -140,14 +140,24 @@ security/Wave 2.1/UX jobs на окончательном HEAD. Финальны
 просмотрены без изменения одобренного интерфейса. Не проведённые проверки
 новичком/устройствами остаются NOT RUN, а не заменяются headless-результатами.
 
-### Wave 3.1 — Progress Engine и три рабочие HTML-миссии (НЕ НАЧАТА)
+### Wave 3.1 — Progress Engine и три рабочие HTML-миссии (ПОДГОТОВКА; gates открыты)
 
-1. **COUnT + Artush:** согласовать [контракт](docs/planning/wave-3.1-progress-contract.md)
-   до реализации. COUnT отвечает за архитектуру/безопасность и frontend.
+1. **COUnT + Artush — DONE (контракт):** COUnT принял предложения Artush по
+   [контракту](docs/planning/wave-3.1-progress-contract.md) по заданию count-rzy.
+   COUnT утвердил минимальный долговременный MissionCompletion, nullable Attempt
+   с SET_NULL и purge Attempt через 90 дней. Повторное согласование не нужно;
+   реализация и миграции остаются за Artush.
 2. **Artush:** guest server session, Attempt, versioned MissionCompletion,
    идемпотентность, права, progress/unlock, миграции и retention.
 3. **COUnT (контент/UX):** html-02 «Название острова», html-03 «Снаряжение» и короткие главы
-   мини-курса; утвердить рубрики до регистрации валидаторов.
+   мини-курса; утвердить рубрики до регистрации валидаторов. **DONE (материалы):**
+   [payloads, главы, эталоны и рубрики](docs/learning/wave-3.1/README.md).
+   Публикация/регистрация validators не выполнены; независимая ручная приёмка NOT RUN.
+   **DONE (независимая frontend-подготовка):** клиент контрактных endpoints, loading,
+   ошибки/retry, явный старт/истечение гостя и чтение progress после reload;
+   mock transport и browser integration только в tests. **BLOCKED (живая интеграция):**
+   в origin/dev 769fd70 нет guest-session, attempts, progress API Artush.
+   End-to-end сохранение/reload ожидают backend; клиентский зачёт/localStorage не подставляются. [Локальные проверки и остаток](docs/wave-3.1-count-final-fix-report.md).
 4. **Artush:** ручной путь из трёх миссий, reload, offline/error, реальные устройства.
 
 **Выход:** три опубликованные рабочие HTML-миссии, серверный progress после reload;
@@ -235,7 +245,7 @@ load/выбор БД, clean install, production/secret/TLS review, backup/restor
 ## 6. Открытые решения, которые надо закрыть вовремя
 
 1. **Wave 0:** контракт 0.1 и первые HTML-миссии подтверждены COUnT в журнале; устройства и ограничения записаны в матрице. Совместимость парсера и тесты реализации проверяются до Wave 2.
-2. **До Wave 3.1:** хранить ли гостевой прогресс только локально или на сервере; как переносить его в аккаунт без потери/подделки данных.
+2. **Wave 3.1:** серверный гостевой прогресс утверждён в контракте; claim отложен до Wave 3.2. Provenance после purge утверждён: самостоятельный минимальный Completion и nullable Attempt/SET_NULL; Artush реализует и проверяет до интеграции.
 3. **До Python в Wave 4.3:** отдельный origin/browser runtime или изолированный серверный runner; модель угроз и лимиты. Решение фиксирует COUnT в `ARCHITECTURE.md` и `SECURITY.md`.
 4. **До волны 5:** окончательный объём публичного релиза при готовности контента и runner. Цель — 29 качественных миссий, но число не может отменить требования безопасности.
 5. **До Wave 5:** результат проверки параллельных записей SQLite и решение по базе, резервным копиям и восстановлению.
