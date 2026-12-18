@@ -12,6 +12,9 @@ import { useCatalog } from "../app/CatalogProvider.jsx";
 import CodeEditor from "../components/CodeEditor.jsx";
 import HtmlPreview from "../components/HtmlPreview.jsx";
 import CheckResult from "../components/CheckResult.jsx";
+import ProgressStatus from "../components/ProgressStatus.jsx";
+import { useProgress } from "../hooks/useProgress.js";
+import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
 import { htmlCapability } from "../services/missionCapabilities.js";
@@ -37,7 +40,7 @@ function checkMessage(error) {
   return "Проверка сейчас недоступна. Попробуйте позже.";
 }
 
-function HtmlMissionWorkspace({ mission }) {
+function HtmlMissionWorkspace({ mission, progress }) {
   const { catalog } = useCatalog();
   const support = htmlCapability(mission);
   const [code, setCode] = useState(mission.starter_code);
@@ -47,6 +50,19 @@ function HtmlMissionWorkspace({ mission }) {
   const [error, setError] = useState("");
   const active = useRef(null);
   const sequence = useRef(0);
+  const submission = useRef(null);
+  const entry = progress.data?.missions.find(m => m.mission_id === mission.id && m.content_version === mission.content_version);
+  const persistent = progress.status === 'ready';
+  const legacy = progress.status === 'error' && progress.error.status === 404;
+  const allowed = persistent && ['available', 'completed'].includes(entry?.state);
+  useEffect(() => {
+    sequence.current++;
+    active.current?.abort(); active.current = null;
+    submission.current = null;
+    setPending(false); setResult(null); setCheckedCode(null); setError("");
+  }, [progress.identityGeneration]);
+  const next = result?.world_progress?.next_mission_id;
+  const nextAvailable = progress.data?.missions.some(m => m.mission_id === next && ['available', 'completed'].includes(m.state));
   const fixture = catalog.source === "fixtures";
   const passed = result?.passed && checkedCode === code && !pending && !error;
   const arrivalTitle = useRef(null);
@@ -62,7 +78,8 @@ function HtmlMissionWorkspace({ mission }) {
     active.current?.abort();
     active.current = null;
     setPending(false);
-    setError("");
+    setError(submission.current ? "Код изменён. Предыдущая запись могла завершиться на сервере; обновите прогресс." : "");
+    submission.current = null;
     setCheckedCode(null);
     setCode(next);
   };
@@ -73,7 +90,7 @@ function HtmlMissionWorkspace({ mission }) {
     setCheckedCode(null);
   };
   const check = async () => {
-    if (active.current || fixture) return;
+    if (active.current || fixture || !(allowed || legacy)) return;
     const controller = new AbortController();
     active.current = controller;
     const current = ++sequence.current;
@@ -82,13 +99,23 @@ function HtmlMissionWorkspace({ mission }) {
     setResult(null);
     setCheckedCode(null);
     try {
-      const checked = await checkHtmlMission(mission, code, { signal: controller.signal });
+      let checked;
+      if (persistent) {
+        submission.current ??= prepareAttempt(mission, code);
+        checked = await submitAttempt(submission.current, { signal: controller.signal });
+        submission.current = null;
+        progress.reload();
+      } else {
+        checked = await checkHtmlMission(mission, code, { signal: controller.signal });
+      }
       if (current !== sequence.current) return;
       setResult(checked);
       setCheckedCode(code);
     } catch (failure) {
       if (current !== sequence.current || failure.name === "AbortError") return;
-      setError(checkMessage(failure));
+      if (persistent && failure.status === 401) { submission.current = null; progress.reload(); }
+      // Retain the same immutable body/key after an uncertain outcome.
+      setError(persistent ? progressMessage(failure) : checkMessage(failure));
     } finally {
       if (current === sequence.current) { active.current = null; setPending(false); }
     }
@@ -99,10 +126,12 @@ function HtmlMissionWorkspace({ mission }) {
       <h2 id="code-title">Преврати приветствие в абзац</h2>
       <ContentText text={mission.instructions} />
       <CodeEditor value={code} onChange={changeCode} sizing={support.editor} />
-      <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim()}>
-          {pending ? "Проверяем…" : "Проверить решение"}</button>
+      <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim() || !(allowed || legacy)}>
+          {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>
         <button className="button button-quiet" type="button" onClick={reset}>Восстановить заготовку</button></div>
+      {legacy && <p role="status">Проверка без сохранения прогресса.</p>}
       <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} />
+      <ProgressStatus progress={progress} mission={mission} />
       {fixture && <p className="fixture-check-notice">В режиме демонстрационных данных серверная проверка недоступна.</p>}
       {!code.trim() && <p role="status">Введите HTML-код перед проверкой. Можно восстановить заготовку.</p>}
       <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />
@@ -117,8 +146,9 @@ function HtmlMissionWorkspace({ mission }) {
         <p>Ты написал свой первый абзац. Маленькая строка — начало большого приключения.</p>
         <Link className="button button-primary" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
         <p className="continuation-caption">Вернуться к мини-курсу «Основы HTML»</p>
-        <button type="button" className="button button-quiet" disabled aria-describedby="next-mission-note">Следующая миссия готовится</button>
-        <p id="next-mission-note">«Название острова» пока недоступно.</p>
+        {!nextAvailable && <><button type="button" className="button button-quiet" disabled aria-describedby="next-mission-note">Следующая миссия готовится</button>
+        <p id="next-mission-note">«Название острова» пока недоступно.</p></>}
+        {next && nextAvailable && <Link className="button button-primary" to={`/missions/${next}`}>Следующая доступная миссия →</Link>}
       </div>}
       <h3>Твоё приветствие на странице</h3><HtmlPreview code={code} mission={mission} />
     </section>
@@ -127,6 +157,8 @@ function HtmlMissionWorkspace({ mission }) {
 
 export function MissionContent({ mission }) {
   const support = htmlCapability(mission);
+  const { catalog } = useCatalog();
+  const progress = useProgress(catalog.source !== "fixtures");
   const world = worlds.find((item) => item.slug === mission.track);
   const crumbs = [{ label: "Миры", to: "/worlds" }];
   if (world) crumbs.push({ label: world.title, to: `/worlds/${world.slug}` },
@@ -142,7 +174,7 @@ export function MissionContent({ mission }) {
       <Link key={slug} to={`/worlds/${slug}`}>{worlds.find((w) => w.slug === slug).title}</Link>)}</nav>}
     {support?.layout === "first_words" ? <div className="first-words-path">
       <FirstWordsTheory />
-      <div className="mission-workspace starter-workspace"><HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} /></div>
+      <div className="mission-workspace starter-workspace"><HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /></div>
       <details className="learning-panel mission-notes"><summary>Подробнее о задании</summary>
         <h3>Учебная цель</h3><ContentText text={mission.objective} />
         <h3>Контекст</h3><ContentText text={mission.description} />
@@ -160,7 +192,7 @@ export function MissionContent({ mission }) {
         <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />
         <p className="prerequisites">Зависимости: {mission.prerequisites.length ? mission.prerequisites.join(", ") : "нет"}.</p>
       </section>
-      {support ? <HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} /> : <><section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
+      {support ? <HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /> : <><section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
         <h2 id="code-title">Стартовый код</h2><p>Исходный текст для чтения. Редактирование пока недоступно.</p>
         <pre className="starter-code" tabIndex={0} aria-label="Стартовый код миссии"><code>{mission.starter_code}</code></pre>
         <button className="button button-quiet" type="button" disabled>Редактор пока недоступен</button>

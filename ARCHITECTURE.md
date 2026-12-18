@@ -43,7 +43,7 @@ Attempt/Completion отсутствуют; будущие результаты �
 payloads html-02/03 и главы переданы в [контентной поставке](docs/learning/wave-3.1/README.md).
 Это не runtime-публикация. Guest/Attempt/Completion/progress API ожидают Artush;
 frontend capabilities и preview profiles пока поддерживают только html-01/v2.
-Retention Attempt и provenance Completion требуют технического решения до миграций.
+COUnT утвердил самостоятельный минимальный MissionCompletion с nullable Attempt/SET_NULL; Attempt purge через 90 дней не удаляет зачёт живого владельца. Реализация и миграции — Artush, детали в каноническом контракте.
 
 [Figma inventory](docs/design/figma-feature-inventory.md) охватывает полный snapshot,
 включая Player System. Профиль/геймификация/авторизация оригинала не импортированы.

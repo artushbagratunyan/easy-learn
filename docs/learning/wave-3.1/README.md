@@ -106,9 +106,40 @@ session, offline/retry, version conflict и write failure. При неопред
 с сервера. До этого не говорить «сохранено» и не заменять прогресс localStorage.
 
 Публикация ожидает Artush: guest/Attempt/Completion/unlock, безопасный seed/upgrade,
-раздельную регистрацию validators и сохранение версий. COUnT затем реализует
-capabilities, preview profiles (только нужные теги), integration и security gate.
+раздельную регистрацию validators и сохранение версий. COUnT подготовил клиент progress/attempts и серверные состояния html-01; живой E2E ожидает API. Затем нужны capabilities и preview profiles html-02/03 (только нужные теги), integration и security gate.
 Нельзя просто включить весь HTML в preview; CSP и пустой sandbox сохраняются.
 Требуется независимый просмотр новых preview/ownership границ и ручной путь
 Артуша с reload, ошибкой, клавиатурой и устройствами. До gates JSON не импортирован
 в runtime/fixtures, новые миссии не опубликованы. Wave 3.2+ ожидают выход Wave 3.1.
+
+## Проверка согласованности и handoff продолжения
+
+Устранены противоречия: прежняя обязательная связь Completion→Attempt конфликтовала
+с 90-дневным purge; теперь nullable SET_NULL и самостоятельный минимальный
+Completion определены в каноническом контракте. Фраза html-03 «в любом порядке»
+могла обещать зачёт перестановки, хотя рубрика сохраняет строки: контекст уточнён.
+Семантика ul и историческое авторство не менялись. Payloads проверяются публичной
+схемой API; validators/публикация этим не подтверждаются.
+
+Artush реализует POST /api/guest-session/ ({}; CSRF), GET /api/progress/ (без
+создания гостя) и POST /api/challenges/{id}/attempts/ (версия+code, CSRF и
+Idempotency-Key). Поля и ошибки — только канонический контракт. Требуются модели
+guest/Attempt/MissionCompletion/idempotency, ограничения владения и версии,
+transaction/unique constraint, атомарная запись+progress, fail-closed rollback,
+retention/purge и безопасная публикация html-02/03. Клиент не реализует этот backend.
+
+До интеграции проверить ответы attempts при неуспехе: completion:null, feedback
+и world_progress с completed/published_total/next_mission_id (null если продолжения
+нет). После успеха клиент перечитывает GET progress; ссылки на следующий ID
+появляются только при доступном/завершённом состоянии с сервера. Нет собственного
+unlock, XP, source-of-truth в localStorage или fallback mock API. На 401 нужен
+явный старт гостя, старый retry сбрасывается; после сети/503/невалидного ответа
+повторяется тот же body/key в памяти в пределах 24 часов. На reload код и ключ
+не восстанавливаются, только серверный прогресс. При 404 от progress существующая
+проверка Wave 3.0 доступна с явной надписью «без сохранения».
+
+Приёмка: тест-векторы рубрик выше; матрица транзакций/retention в каноническом
+контракте; новый mock-transport suite и browser integration — в frontend/tests.
+Живой путь три миссии→reload, гонки SQLite, настоящие cookie/CSRF/Origin нового
+API и реальное сохранение — зависимость от Artush, не заменяются mocks. Ручная
+проверка новичком, клавиатурой/устройствами и независимое security review открыты.
