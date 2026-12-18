@@ -2,8 +2,8 @@
 # Install: python -m pip install --require-hashes -r requirements.lock
 # Regenerate only after reviewing advisories and every version/hash change.
 
-Django==5.2.19 \
-    --hash=sha256:5965d974a5218a2b68a11dd1276434707f23886525c23f0598eccedaf4f4ca00
+Django==5.2.20 \
+    --hash=sha256:3b06f7a4843dea6bc14e33daf2044a40dc6df8c2105765ea03a29c64b61be0e0
 djangorestframework==3.18.3 \
     --hash=sha256:8544bb674846731b1e3c9b309236ee1dc412905a0aa725be2ec193ca950a7d12
 html5lib==1.1 \
