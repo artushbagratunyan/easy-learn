@@ -25,6 +25,14 @@ COUnT подтвердил визуальную приёмку обновлён�
 
 Wave 1 закрыта решением COUnT как внутренний технический milestone. React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. В Wave 2 для `html-01` реализованы HTML-редактор, изолированный preview и серверная проверка. Для независимой frontend-разработки есть явный fixture-режим без проверки. Аккаунты и прогресс не реализованы. Browser security gate пройден в headless Chromium; физические устройства и оставшиеся браузеры по решению COUnT проверяются до публичного стабильного релиза. Итог — в [отчёте Wave 2](docs/wave-2-final-report.md).
 
+## Текущая организация работ — 18.12.2026
+
+- **Активная интеграция — `dev`.** Wave 3.0 завершена как внутренний milestone и интегрирована в `dev`; `main` остаётся на Wave 2.1. PR `dev → main` не разрешён автоматически.
+- **Следующая волна — Wave 3.1:** серверный Progress Engine, сохранение Attempt/Completion и прогресса после перезагрузки, публикация `html-02` и `html-03`. Контракт пока **DRAFT / НЕ СОГЛАСОВАН**: реализация начинается только после согласования COUnT и Артуша.
+- **Ответственность:** COUnT (`count-rzy`) — руководство, frontend, архитектура, безопасность, а с Wave 3.1 также **весь новый учебный контент, сценарии, UX-тексты, подсказки, рубрики и дизайн-спецификации**, ранее запланированные для Айка. Артуш (`artushbagratunyan`) — Django/API/данные и независимые ручные проверки. Старые коммиты и авторство Айка **не переписываются**.
+- **SEC-03:** аудит CI обнаружил GHSA в зафиксированном Django 5.2.19. До интеграции патча Django 5.2.20 и успешного удалённого Backend CI security gate считается **открытым**. Не выключать аудит и не считать локальные тесты заменой GitHub Actions.
+- [Распределение задач и волны](TASK.md) · [Контракт Wave 3.1](docs/planning/wave-3.1-progress-contract.md) · [Спецификации HTML](docs/learning/html-island-wave-3.md).
+
 ## Локальный запуск
 
 Нужны Node.js 24 с npm и Python 3.14. `backend/requirements.txt` устанавливает
@@ -198,12 +206,12 @@ Vite proxy при запущенных серверах выполните из 
 - [План задач](TASK.md)
 - [Архитектура](ARCHITECTURE.md)
 - [Требования безопасности](SECURITY.md)
-- [Реестр и первая миссия Hayk](docs/learning/wave-0-content.md)
+- [Исторический реестр и первая миссия Айка (Wave 0)](docs/learning/wave-0-content.md)
 - [Единый API-контракт](docs/api-contract.md)
 - [Решения и согласование](docs/wave-0-decisions.md)
 - [Итоговый отчёт Wave 0](docs/wave-0-final-report.md)
 - [Frontend Foundation Wave 1: реализация и ограничения](docs/wave-1-frontend-report.md)
-- [UX-спецификация Айка, адаптированная к API 0.1](docs/learning/wave-1-ui-spec.md)
+- [Историческая UX-спецификация Айка, адаптированная к API 0.1](docs/learning/wave-1-ui-spec.md)
 - [Итог интеграции Wave 1](docs/wave-1-final-report.md)
 - [Security review Wave 1](docs/security/wave-1-review.md)
 - [Визуальное восстановление Wave 2.1](docs/wave-2.1-design-report.md)
