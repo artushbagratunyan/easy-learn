@@ -54,6 +54,8 @@ try {
     await page.getByRole('button', { name: 'Включить светлую тему' }).click();
     await save('light');
     await page.getByRole('button', { name: 'Включить тёмную тему' }).click();
+    await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
+    await page.getByText('Миссия доступна.', { exact: false }).waitFor();
 
     // Each reveal adds one hint, stays focusable, and never submits code.
     await page.getByRole('button', { name: 'Показать подсказку' }).focus();
@@ -70,9 +72,9 @@ try {
     await page.getByRole('heading', { name: 'Остров тебя услышал!' }).waitFor();
     const continuation = page.getByRole('link', { name: /Продолжить обучение/ });
     assert.equal(await continuation.getAttribute('href'), '/worlds/html/lessons/html-foundations');
-    assert.equal(await page.getByRole('button', { name: 'Следующая миссия готовится' }).isDisabled(), true);
-    assert.equal(await page.locator('a[href="/missions/html-02"]').count(), 0);
-    assert.equal((await page.request.get(`${base}/api/challenges/html-02/`)).status(), 404);
+    await page.getByRole('link', { name: 'Следующая доступная миссия →' }).waitFor();
+    assert.equal(await page.locator('a[href="/missions/html-02"]').count(), 1);
+    assert.equal((await page.request.get(`${base}/api/challenges/html-02/`)).status(), 200);
     if (!reducedMotion) await page.waitForTimeout(750);
     await save('success');
     const beacon = await page.locator('.island-beacon').evaluate(el => ({ opacity: getComputedStyle(el).opacity, animation: getComputedStyle(el).animationName }));
@@ -87,7 +89,7 @@ try {
     await context.close();
   }
   if (screenshots) await writeFile(path.join(screenshots, 'metrics.json'), JSON.stringify(metrics, null, 2));
-  console.log('PASS Wave 3.0 UX: theory, first-screen check, adaptive editor, one scroll, hints, real-server scene, continuation and locked unpublished mission.');
+  console.log('PASS Wave 3.0 UX: theory, first-screen check, adaptive editor, one scroll, hints, real-server scene and server-controlled continuation.');
 } finally {
   await browser.close();
 }

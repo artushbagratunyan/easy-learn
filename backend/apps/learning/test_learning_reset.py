@@ -41,7 +41,7 @@ class FragmentTests(SimpleTestCase):
     def test_validator_requires_explicit_identity_version_and_type(self):
         mission = SimpleNamespace(mission_id='html-01', content_version=2, check_type='html_structure')
         self.assertIsNotNone(get_validator(mission))
-        for field, value in (('mission_id', 'html-02'), ('content_version', 1), ('check_type', 'python')):
+        for field, value in (('mission_id', 'html-04'), ('content_version', 1), ('check_type', 'python')):
             candidate = SimpleNamespace(**{**vars(mission), field: value})
             self.assertIsNone(get_validator(candidate))
         # A later mission can register a distinct callable without changing dispatch.

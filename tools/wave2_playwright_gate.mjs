@@ -19,13 +19,16 @@ const csrfPosts = [];
 page.on('request', request => {
   if (/^https?:/.test(request.url()) && !request.url().startsWith('http://127.0.0.1:')) thirdParty.push(request.url());
   if (request.url().includes(':8765/')) external.push(request.url());
-  if (request.url().endsWith('/api/challenges/html-01/check/')) csrfPosts.push(request.headers());
+  if (request.url().endsWith('/api/challenges/html-01/attempts/')) csrfPosts.push(request.headers());
 });
 page.on('requestfailed', request => { if (request.url().includes(':8765/')) externalFailed.push({ url: request.url(), error: request.failure()?.errorText }); });
 page.on('requestfinished', request => { if (request.url().includes(':8765/')) externalFinished.push(request.url()); });
 await page.goto(`${base}/missions/html-01`);
 const input = page.getByRole('textbox', { name: 'HTML-код решения' });
 await input.waitFor();
+await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
+await page.getByText('Миссия доступна.', { exact: false }).waitFor();
+const check = page.getByRole('button', { name: /^(Проверить решение|Повторить ту же попытку)$/ });
 const starter = await input.inputValue();
 assert.equal(starter, '<div>Добро пожаловать на остров!</div>');
 assert.equal(await page.locator('.mission-hints li').count(), 0);
@@ -97,12 +100,12 @@ assert.equal(page.url(), `${base}/missions/html-01`);
 console.log('PASS CSP blocks active loads; sandbox blocks popup, form submission, top navigation', attempts);
 
 await input.fill(valid);
-await page.getByRole('button', { name: 'Проверить решение' }).click();
+await check.click();
 await page.getByText('Миссия пройдена! Твоё приветствие оживило остров.').waitFor();
 assert.ok(csrfPosts.at(-1)['x-csrftoken']);
 await input.fill(valid.replace('остров', 'маяк'));
 await page.getByText('Код изменён после проверки. Проверьте новую версию.').waitFor();
-await page.getByRole('button', { name: 'Проверить решение' }).click();
+await check.click();
 await page.getByText(/Сохрани текст/).waitFor();
 console.log('PASS real Django check, targeted feedback, stale result, CSRF through Vite proxy');
 
@@ -111,53 +114,56 @@ let releaseResponse;
 let observedRequest;
 const requestSeen = new Promise(resolve => { observedRequest = resolve; });
 const responseReady = new Promise(resolve => { releaseResponse = resolve; });
-await page.route('**/api/challenges/html-01/check/', async route => {
+await page.route('**/api/challenges/html-01/attempts/', async route => {
   observedRequest();
   await responseReady;
   await route.fulfill({ contentType: 'application/json', body: JSON.stringify({
     mission_id: 'html-01', content_version: 2, passed: true, feedback: [],
+    attempt_id: '00000000-0000-4000-8000-000000000001', completion: { id: '00000000-0000-4000-8000-000000000002', created: false },
+    world_progress: { track: 'html', completed: 1, published_total: 3, next_mission_id: 'html-02' },
   }) }).catch(() => {}); // canceled fetch may close before fulfillment
 });
 await input.fill(valid);
-await page.getByRole('button', { name: 'Проверить решение' }).click();
+await check.click();
 await requestSeen;
 await input.fill(valid + ' ');
 await input.fill(valid);
 releaseResponse();
 await page.waitForTimeout(200);
 assert.equal(await page.locator('.check-success, .mission-scene-success').count(), 0);
-await page.unroute('**/api/challenges/html-01/check/');
+await page.unroute('**/api/challenges/html-01/attempts/');
 
-for (const [status, message] of [[403, /Не удалось подтвердить запрос/], [413, /Код или запрос слишком большой/],
-  [409, /Задание обновилось/]]) {
-  await page.route('**/api/challenges/html-01/check/', route => route.fulfill({ status, contentType: 'application/json', body: '{}' }));
-  await page.getByRole('button', { name: 'Проверить решение' }).click();
+for (const [status, message] of [[403, /Нет доступа к миссии/], [413, /Код или запрос слишком большой/],
+  [409, /Конфликт версии/]]) {
+  await page.route('**/api/challenges/html-01/attempts/', route => route.fulfill({ status, contentType: 'application/json', body: '{}' }));
+  await check.click();
   await page.getByRole('alert').filter({ hasText: message }).waitFor();
-  await page.unroute('**/api/challenges/html-01/check/');
+  await page.unroute('**/api/challenges/html-01/attempts/');
 }
 console.log('PASS progressive hints, canceled stale response, 403/409/413 states');
 
 await page.route('**/api/csrf/', route => route.abort());
-await page.getByRole('button', { name: 'Проверить решение' }).click();
-await page.getByText(/Сервер проверки недоступен/).waitFor();
+await check.click();
+await page.getByText(/Нет соединения/).waitFor();
 await page.unroute('**/api/csrf/');
-await page.route('**/api/challenges/html-01/check/', route => route.fulfill({ status: 429, headers: { 'Retry-After': '17', 'Content-Type': 'application/json' }, body: '{}' }));
-await page.getByRole('button', { name: 'Проверить решение' }).click();
+await page.route('**/api/challenges/html-01/attempts/', route => route.fulfill({ status: 429, headers: { 'Retry-After': '17', 'Content-Type': 'application/json' }, body: '{}' }));
+await check.click();
 await page.getByText(/Повторите через 17 сек/).waitFor();
-await page.unroute('**/api/challenges/html-01/check/');
+await page.unroute('**/api/challenges/html-01/attempts/');
 console.log('PASS network and rate-limit states');
 
-await page.route('**/api/challenges/html-01/check/', route => route.fulfill({
+await page.route('**/api/challenges/html-01/attempts/', route => route.fulfill({
   status: 200, contentType: 'application/json', body: JSON.stringify({
-    mission_id: 'html-01', content_version: 2, passed: false,
+    mission_id: 'html-01', content_version: 2, passed: false, completion: null,
+    attempt_id: '00000000-0000-4000-8000-000000000001', world_progress: { track: 'html', completed: 1, published_total: 3, next_mission_id: 'html-02' },
     feedback: [{ criterion: 'text', message: '<img src="http://127.0.0.1:8765/feedback" onerror="alert(1)">' }],
   }),
 }));
-await page.getByRole('button', { name: 'Проверить решение' }).click();
+await check.click();
 await page.getByText(/<img src=/).waitFor();
 assert.equal(await page.locator('.check-feedback img').count(), 0);
 assert.deepEqual(externalFinished, []);
-await page.unroute('**/api/challenges/html-01/check/');
+await page.unroute('**/api/challenges/html-01/attempts/');
 console.log('PASS untrusted feedback rendered as text');
 
 page.once('dialog', dialog => dialog.accept());

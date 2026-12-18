@@ -6,8 +6,13 @@ import { ResourceState, EmptyState } from "../components/CatalogStates.jsx";
 import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import MissionCard from "../components/MissionCard.jsx";
 import NotFound from "./NotFoundPage.jsx";
+import { useCatalog } from "../app/CatalogProvider.jsx";
+import { useProgress } from "../hooks/useProgress.js";
 const loadWorld = (catalog, signal, key) => catalog.getTrack(key.slice(6), { signal });
 export function WorldContent({ track }) {
+  const { catalog } = useCatalog();
+  const progress = useProgress(catalog.source !== "fixtures");
+  const worldProgress = progress.data?.worlds.find(w => w.track === track.slug);
   return <>
     <section className="learning-section"><h2>Учебные цели</h2>
       {track.lessons.length ? <ul className="objective-list">{track.lessons.map((lesson) => <li key={lesson.slug}>{lesson.objective}</li>)}</ul>
@@ -21,8 +26,9 @@ export function WorldContent({ track }) {
     </section>
     <section className="learning-section"><div className="learning-heading"><h2>Миссии</h2>
       <span>В источнике: {track.missions.length} · в плане: {track.mission_count}</span></div>
-      <p>Зависимости показывают учебную последовательность. Прогресс и разблокировка пока не отслеживаются.</p>
-      {track.missions.length ? <ol className="mission-list">{track.missions.map((mission) => <MissionCard key={mission.id} mission={mission} />)}</ol>
+      {worldProgress && progress.status === 'ready' && <p>Завершено {worldProgress.completed} из {worldProgress.published_total} опубликованных миссий.</p>}
+      <p>Зависимости показывают учебную последовательность.</p>
+      {track.missions.length ? <ol className="mission-list">{track.missions.map((mission) => <MissionCard key={mission.id} mission={mission} progress={progress} />)}</ol>
         : <EmptyState title="Описания миссий готовятся" />}
     </section>
   </>;

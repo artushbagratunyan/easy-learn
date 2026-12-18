@@ -11,7 +11,7 @@ export function useProgress(enabled) {
     active.current?.abort();
     const controller = new AbortController(); active.current = controller;
     const current = ++generation.current;
-    setState({ status: 'loading' });
+    setState(previous => ({ status: 'loading', data: create ? undefined : previous.data }));
     try {
       if (create) await startGuestSession({ signal: controller.signal });
       const data = await getProgress({ signal: controller.signal });
