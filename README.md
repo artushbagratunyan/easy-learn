@@ -4,16 +4,22 @@
 
 ## Состояние проекта
 
+**Wave 3.1 — серверный прогресс, техническая поставка на ревью.**
+Гостевые сессии, Attempt/Completion, версионный unlock, валидаторы html-02/03
+и команда публикации реализованы. Для публикации в локальной или staging БД
+используйте процедуру ниже. Независимая ручная приёмка и решение COUnT о merge
+остаются отдельными этапами. [Эксплуатация и retention](docs/security/wave-3.1-operations.md).
+
 **Wave 3.0 — Learning Reset: Completed, внутренний milestone (09.12.2026).**
 COUnT подтвердил визуальную приёмку обновлённой html-01 без блокирующих замечаний;
 поставка в `dev` — через [PR #32](https://github.com/artushbagratunyan/easy-learn/pull/32)
 с сохранением коммитов и проверкой CI. Прохождение абсолютным новичком и
-физические устройства остаются NOT RUN. Для Wave 3.1 подготовлены контракт и контент; рабочие progress endpoints ещё отсутствуют.
+физические устройства остаются NOT RUN. Для следующей волны был подготовлен контракт и контент.
 Первая миссия
 `html-01` v2 «Первые слова»: заменить div на p вокруг готового приветствия.
 Только один HTML-фрагмент, короткая теория и постепенные подсказки. Остальные
 шесть HTML-миссий — [спецификации](docs/learning/html-island-wave-3.md), не готовые задания.
-Прогресс/аккаунты/награды не реализованы. [Итог и проверки](docs/wave-3.0-final-report.md),
+В составе Wave 3.0 прогресс, аккаунты и награды отсутствовали. [Итог и проверки](docs/wave-3.0-final-report.md),
 [Figma inventory](docs/design/figma-feature-inventory.md),
 [контракт Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
 
@@ -28,7 +34,7 @@ Wave 1 закрыта решением COUnT как внутренний тех�
 ## Текущая организация работ — 18.12.2026
 
 - **Активная интеграция — `dev`.** Wave 3.0 завершена как внутренний milestone и интегрирована в `dev`; `main` остаётся на Wave 2.1. PR `dev → main` не разрешён автоматически.
-- **Следующая волна — Wave 3.1:** серверный Progress Engine, сохранение Attempt/Completion и прогресса после перезагрузки, публикация `html-02` и `html-03`. Контракт **согласован COUnT по предложениям Артуша**; [материалы html-02/03](docs/learning/wave-3.1/README.md) подготовлены. Progress API, валидаторы и публикация ожидают реализации Артуша; решение retention утверждено: минимальный долговременный Completion, nullable Attempt/SET_NULL, purge Attempt через 90 дней. Backend и миграции выполняет Артуш.
+- **Wave 3.1:** серверный Progress Engine, сохранение Attempt/Completion и прогресса после перезагрузки, публикация `html-02` и `html-03`. Контракт **согласован COUnT по предложениям Артуша**; [материалы html-02/03](docs/learning/wave-3.1/README.md) утверждены. Backend и миграции выполняет Артуш. Реализация в рабочей ветке готовится к независимой приёмке; retention сохраняет минимальный Completion при удалении Attempt через 90 дней (nullable Attempt/SET_NULL).
 - **Ответственность:** COUnT (`count-rzy`) — руководство, frontend, архитектура, безопасность, а с Wave 3.1 также **весь новый учебный контент, сценарии, UX-тексты, подсказки, рубрики и дизайн-спецификации**, ранее запланированные для Айка. Артуш (`artushbagratunyan`) — Django/API/данные и независимые ручные проверки. Старые коммиты и авторство Айка **не переписываются**.
 - **SEC-03:** аудит CI обнаружил GHSA в зафиксированном Django 5.2.19. До интеграции патча Django 5.2.20 и успешного удалённого Backend CI security gate считается **открытым**. Не выключать аудит и не считать локальные тесты заменой GitHub Actions.
 - [Распределение задач и волны](TASK.md) · [Контракт Wave 3.1](docs/planning/wave-3.1-progress-contract.md) · [Спецификации HTML](docs/learning/html-island-wave-3.md).
@@ -56,6 +62,7 @@ python -m venv .venv
 $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_learning_catalog
+.\.venv\Scripts\python.exe manage.py publish_wave31
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
@@ -69,6 +76,8 @@ $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py update_learning_content --from-version 1 --dry-run
 .\.venv\Scripts\python.exe manage.py update_learning_content --from-version 1
 .\.venv\Scripts\python.exe manage.py seed_learning_catalog
+.\.venv\Scripts\python.exe manage.py publish_wave31 --dry-run
+.\.venv\Scripts\python.exe manage.py publish_wave31
 ```
 
 Команда обновляет только точно совпадающий опубликованный v1 путь до v2,
@@ -189,9 +198,12 @@ Chromium; пути можно передать через `WAVE2_CHROMIUM_PATH` 
 Текущая криптоинвентаризация: [CBOM](docs/security/crypto-inventory.md);
 план PQC: [roadmap](docs/security/pqc-roadmap.md).
 
-Целевой реестр: **7/7/7/7 + 1 итоговая = 29**. Опубликована только `html-01`.
-`GET /api/csrf/` и `POST /api/challenges/html-01/check/` реализованы для
-первой HTML-миссии. Результаты не сохраняются. Для live HTTP-проверки через
+Целевой реестр: **7/7/7/7 + 1 итоговая = 29**. Seed создаёт `html-01/v2`,
+`publish_wave31` добавляет `html-02/v1` и `html-03/v1` и главы мини-курса.
+Для серверного прогресса доступны `POST /api/guest-session/`, `GET /api/progress/`
+и `POST /api/challenges/{id}/attempts/`. `GET /api/csrf/` выдаёт CSRF token;
+прежний `POST /api/challenges/html-01/check/` даёт анонимную обратную связь.
+Для live HTTP-проверки через
 Vite proxy при запущенных серверах выполните из корня
 `python tools/check_wave2_http.py`.
 

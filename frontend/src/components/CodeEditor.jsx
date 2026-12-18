@@ -8,7 +8,7 @@ function highlight(code) {
   });
 }
 
-export default function CodeEditor({ value, onChange, sizing }) {
+export default function CodeEditor({ value, onChange, sizing, firstWords = false }) {
   const mirror = useRef(null);
   const lines = useRef(null);
   const bytes = byteLength(value);
@@ -16,11 +16,14 @@ export default function CodeEditor({ value, onChange, sizing }) {
   const inputWrap = useRef(null);
   const [columns, setColumns] = useState(32);
   useEffect(() => {
-    if (!sizing || !inputWrap.current) return;
-    const measure = () => setColumns(Math.max(12, Math.floor((inputWrap.current.clientWidth - 20) / 9.6)));
+    const element = inputWrap.current;
+    if (!sizing || !element) return;
+    const measure = () => {
+      if (inputWrap.current === element) setColumns(Math.max(12, Math.floor((element.clientWidth - 20) / 9.6)));
+    };
     measure();
     const observer = new ResizeObserver(measure);
-    observer.observe(inputWrap.current);
+    observer.observe(element);
     return () => observer.disconnect();
   }, [sizing]);
   const visualRows = value.split("\n").reduce((sum, line) => sum + Math.max(1, Math.ceil([...line].length / columns)), 0);
@@ -40,7 +43,7 @@ export default function CodeEditor({ value, onChange, sizing }) {
           onScroll={syncScroll} wrap={sizing ? "soft" : "off"} spellCheck="false" autoCapitalize="off" autoComplete="off" autoCorrect="off" />
       </div>
     </div>
-    <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{sizing ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : "Пишите HTML здесь. Tab переводит фокус к следующему элементу."}</p>
+    <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : "Пишите HTML здесь. Tab переводит фокус к следующему элементу."}</p>
     {bytes > MAX_CODE_BYTES && <p className="editor-limit" role="alert">Код превышает лимит 32 КБ. Сократите его перед проверкой.</p>}
   </>;
 }

@@ -96,6 +96,7 @@ export async function submitAttempt(submission, opts = {}) {
     world_progress: { track: w.track, completed: w.completed, published_total: w.published_total, next_mission_id: w.next_mission_id } };
 }
 export function progressMessage(error) {
+  if (error.status === 413) return 'Код или запрос слишком большой. Сократите решение.';
   if (error.kind === 'session' || error.status === 401) return 'Гостевая сессия отсутствует или истекла. Начните новую; прежний прогресс автоматически не переносится.';
   if (error.status === 404) return 'Сохранение прогресса ещё недоступно на сервере.';
   if (error.status === 403) return 'Нет доступа к миссии или запрос не подтверждён. Обновите прогресс.';

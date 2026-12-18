@@ -7,22 +7,29 @@ import Breadcrumbs from "../components/Breadcrumbs.jsx";
 import ContentText from "../components/ContentText.jsx";
 import MissionCard from "../components/MissionCard.jsx";
 import NotFound from "./NotFoundPage.jsx";
+import { useCatalog } from "../app/CatalogProvider.jsx";
+import { useProgress } from "../hooks/useProgress.js";
 const loadLesson = async (catalog, signal, key) => {
   const [, track, slug] = key.split(":");
   const [lesson, lessons] = await Promise.all([catalog.getLesson(slug, { signal }), catalog.getLessons(track, { signal })]);
   return { lesson, lessons };
 };
 export function LessonContent({ lesson, lessons }) {
+  const { catalog } = useCatalog();
+  const progress = useProgress(catalog.source !== "fixtures");
   const index = lessons.findIndex((item) => item.slug === lesson.slug);
+  const firstAvailable = progress.status === 'ready' ? lesson.missions.find(mission =>
+    progress.data.missions.some(m => m.mission_id === mission.id && m.state === 'available'))
+    : lesson.missions.find(m => m.id === 'html-01');
   return <>
     <div className="learning-panel"><span className="eyebrow">УЧЕБНАЯ ЦЕЛЬ</span><h2>{lesson.objective}</h2></div>
     <section className="learning-section"><h2>Короткое объяснение</h2><ContentText text={lesson.content} />
       <p className="stage-note">Видео и анимации будут подключаться вместе с утверждёнными учебными материалами.</p>
     </section>
     <section className="learning-section"><h2>Связанные миссии</h2>
-      {lesson.missions.length ? <ol className="mission-list">{lesson.missions.map((mission) => <MissionCard key={mission.id} mission={mission} />)}</ol>
+      {lesson.missions.length ? <ol className="mission-list">{lesson.missions.map((mission) => <MissionCard key={mission.id} mission={mission} progress={progress} />)}</ol>
         : <EmptyState title="Миссии этого урока готовятся" />}
-      {lesson.missions.length > 0 && <Link className="button button-quiet lesson-start" to={`/missions/${lesson.missions[0].id}`}>
+      {firstAvailable && <Link className="button button-quiet lesson-start" to={`/missions/${firstAvailable.id}`}>
         Начать первую доступную миссию →
       </Link>}
     </section>

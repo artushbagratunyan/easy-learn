@@ -2,7 +2,7 @@
 from dataclasses import dataclass
 from typing import Callable
 
-from .html_check import check_first_words
+from .html_check import check_first_words, check_headings, check_lists
 
 
 @dataclass(frozen=True)
@@ -13,6 +13,8 @@ class MissionValidator:
 
 VALIDATORS = {
     ("html-01", 2): MissionValidator("html_structure", check_first_words),
+    ("html-02", 1): MissionValidator("html_structure", check_headings),
+    ("html-03", 1): MissionValidator("html_structure", check_lists),
 }
 
 

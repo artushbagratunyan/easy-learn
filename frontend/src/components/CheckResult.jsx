@@ -1,10 +1,10 @@
-const LABELS = { empty: "Начало", syntax: "Теги", paragraph: "Абзац", text: "Приветствие" };
-export default function CheckResult({ result, stale, error, pending }) {
+const LABELS = { empty: "Начало", syntax: "Теги", paragraph: "Абзац", text: "Текст", headings: "Заголовки", lists: "Списки" };
+export default function CheckResult({ result, stale, error, pending, successText }) {
   if (pending) return <p role="status">Проверяем решение…</p>;
   if (error) return <p role="alert" className="check-error">{error}</p>;
   if (!result) return <p className="check-instruction">Проверьте решение, когда будете готовы.</p>;
   if (stale) return <p role="status" className="check-stale">Код изменён после проверки. Проверьте новую версию.</p>;
-  if (result.passed) return <p role="status" className="check-success">Миссия пройдена! Твоё приветствие оживило остров.</p>;
+  if (result.passed) return <p role="status" className="check-success">Миссия пройдена! {successText || "Твоё приветствие оживило остров."}</p>;
   return <div role="status" className="check-feedback"><p>Пока есть что исправить:</p><ul>{result.feedback.map((item, index) =>
     <li key={`${item.criterion}-${index}`}><strong>{LABELS[item.criterion]}:</strong> {item.message}</li>)}</ul></div>;
 }

@@ -31,10 +31,11 @@ class JsonSubmissionMiddleware:
         return self.get_response(request)
 
     def process_view(self, request, view_func, view_args, view_kwargs):
-        if view_func is check_mission:
-            if request.method != "POST":
-                return json_error(405, headers={"Allow": "POST"})
-            if request.content_type != "application/json":
+        method = "POST" if view_func is check_mission else getattr(view_func, "json_submission_method", None)
+        if method:
+            if request.method != method:
+                return json_error(405, headers={"Allow": method})
+            if method == "POST" and request.content_type != "application/json":
                 return json_error(415)
         if view_func is csrf_token and request.method not in ("GET", "HEAD"):
             return json_error(405, headers={"Allow": "GET, HEAD"})
@@ -84,6 +85,10 @@ def check_mission(request, mission_id):
         return json_error(429, headers={"Retry-After": str(retry_after)})
     if request.META.get("QUERY_STRING"):
         return json_error(400)
+    # The legacy anonymous check remains available only for the original mission.
+    # New missions require server-owned unlock and the Attempt API.
+    if mission_id != "html-01":
+        return json_error(404)
     mission = next(
         (mission for mission in public_missions(include_unsupported=True) if mission.mission_id == mission_id),
         None,

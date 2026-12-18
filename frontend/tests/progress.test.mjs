@@ -78,5 +78,6 @@ test('feedback must belong to the supported mission/version capability', async (
   const s = prepareAttempt(mission, 'test', key);
   await assert.rejects(submitAttempt(s, { fetchImpl: async path => path === '/api/csrf/' ? json({ csrf_token: 'A'.repeat(64) }) :
     json({ ...result, passed: false, completion: null, feedback: [{ criterion: 'secret', message: 'do not render' }] }) }), { kind: 'format' });
-  assert.throws(() => prepareAttempt({ ...mission, id: 'html-02', content_version: 1 }, 'test', key), { kind: 'unsupported' });
+  assert.throws(() => prepareAttempt({ ...mission, id: 'html-04', content_version: 1 }, 'test', key), { kind: 'unsupported' });
+  assert.deepEqual(prepareAttempt({ ...mission, id: 'html-02', content_version: 1 }, 'test', key).criteria, ['headings', 'text', 'syntax']);
 });

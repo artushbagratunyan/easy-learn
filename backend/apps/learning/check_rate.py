@@ -25,18 +25,18 @@ def purge_expired_windows(now=None):
     return deleted
 
 
-def check_retry_after(remote_addr):
+def check_retry_after(remote_addr, *, scope="", limit=CHECKS_PER_MINUTE):
     try:
         # Also clean up on an existing peer, not just when a new peer arrives.
         purge_expired_windows()
-        return _reserve(remote_addr)
+        peer = peer_key(remote_addr)
+        return _reserve(f"{scope}:{peer}" if scope else peer, limit)
     except OperationalError:
         # SQLite contention/unavailability must never grant an unrecorded request.
         return WINDOW_SECONDS
 
 
-def _reserve(remote_addr):
-    peer = peer_key(remote_addr)
+def _reserve(peer, limit):
     windows = CheckRateWindow.objects
     for _ in range(8):
         window = windows.filter(pk=peer).first()
@@ -53,7 +53,7 @@ def _reserve(remote_addr):
             continue
 
         recent = [timestamp for timestamp in window.timestamps if timestamp > now - WINDOW_SECONDS]
-        if len(recent) >= CHECKS_PER_MINUTE:
+        if len(recent) >= limit:
             return max(1, ceil(recent[0] + WINDOW_SECONDS - now))
 
         if windows.filter(pk=peer, timestamps=window.timestamps).update(

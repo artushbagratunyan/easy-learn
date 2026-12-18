@@ -16,7 +16,9 @@ ROOT = Path(__file__).resolve().parents[1]
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python', default=sys.executable)
-    parser.add_argument('--wave21', action='store_true')
+    modes = parser.add_mutually_exclusive_group()
+    modes.add_argument('--wave21', action='store_true')
+    modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
     args = parser.parse_args()
     python = str(Path(args.python).resolve())
     for port in (8000, 5174, 5175):
@@ -30,7 +32,7 @@ def main():
                    DJANGO_DB_PATH=str(Path(temp) / 'gate.sqlite3'), WAVE2_EXTRA_BROWSERS='0')
         handles = []
         try:
-            for command in ('migrate', 'seed_learning_catalog'):
+            for command in ('migrate', 'seed_learning_catalog', 'publish_wave31'):
                 subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
             commands = [
                 ([python, 'manage.py', 'runserver', '127.0.0.1:8000', '--noreload'], ROOT / 'backend'),
@@ -56,13 +58,28 @@ def main():
                     if time.monotonic() >= deadline:
                         raise TimeoutError(f'Gate server on port {port} did not become ready.')
                     time.sleep(0.2)
-            subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
+            if not args.http_only:
+                subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             if args.wave21:
                 subprocess.run(['node', 'tools/wave21_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
                 subprocess.run(['node', 'tools/wave30_ux_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
+                subprocess.run(['node', 'tools/wave31_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
+            # Each independent live HTTP suite starts with a fresh rate window.
+            # This is the disposable test DB, after all browser checks have finished.
+            reset_rates = [python, 'manage.py', 'shell', '-c', 'from apps.learning.models import CheckRateWindow; CheckRateWindow.objects.all().delete()']
+            subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
             # HTTP concurrency exhausts the peer's check window; run after UI gates.
             env['WAVE_HTTP_BASE'] = 'http://127.0.0.1:5174'
             subprocess.run([python, 'tools/check_wave2_http.py'], cwd=ROOT, env=env, check=True, timeout=60)
+            subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+            env['WAVE31_DISPOSABLE_GATE'] = '1'
+            subprocess.run([python, 'tools/check_wave31_http.py'], cwd=ROOT, env=env, check=True, timeout=180)
+            marker = b'wave31-learner-code-sentinel'
+            for file in Path(temp).iterdir():
+                if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
+                    if marker in file.read_bytes():
+                        raise AssertionError('Learner source marker persisted in disposable database or server log.')
+            print('PASS synthetic learner code absent from disposable SQLite and server logs')
         finally:
             for child in children:
                 if child.poll() is None:

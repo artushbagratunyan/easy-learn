@@ -51,8 +51,16 @@ def main():
         updated = CurrentChallenge.objects.get(pk=original_pk)
         assert updated.content_version == 2 and updated.lesson_id == lesson.pk
         assert CurrentChallenge.objects.count() == 1 and CurrentTrack.objects.count() == 4
+        call_command("publish_wave31", dry_run=True)
+        assert CurrentChallenge.objects.count() == 1
+        call_command("publish_wave31")
+        call_command("publish_wave31")
+        call_command("seed_learning_catalog")
+        assert CurrentChallenge.objects.count() == 3
+        assert CurrentChallenge.objects.get(mission_id="html-01").pk == original_pk
+        call_command("purge_progress")
         connection.close()
-        print("PASS disposable v1 schema -> migration 0003 -> dry-run -> v2 upgrade -> seed twice; IDs preserved.")
+        print("PASS disposable v1 schema -> migrations 0003/0004 -> v2 upgrade -> Wave 3.1 dry-run and publication twice; IDs preserved.")
 
 
 if __name__ == "__main__":

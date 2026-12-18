@@ -1,5 +1,9 @@
 const CSP = "default-src 'none'; script-src 'none'; style-src 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; navigate-to 'none'";
-const PROFILES = { first_words: new Set(["p", "div"]) };
+const PROFILES = {
+  first_words: new Set(["p", "div"]),
+  headings: new Set(["h1", "h2", "p"]),
+  lists: new Set(["h1", "h2", "p", "ul", "ol", "li"]),
+};
 const escapeText = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 
 // This scanner never creates DOM nodes from source. Only exact, attribute-free

@@ -53,7 +53,7 @@ function HtmlMissionWorkspace({ mission, progress }) {
   const submission = useRef(null);
   const entry = progress.data?.missions.find(m => m.mission_id === mission.id && m.content_version === mission.content_version);
   const persistent = progress.status === 'ready';
-  const legacy = progress.status === 'error' && progress.error.status === 404;
+  const legacy = mission.id === 'html-01' && progress.status === 'error' && progress.error.status === 404;
   const allowed = persistent && ['available', 'completed'].includes(entry?.state);
   useEffect(() => {
     sequence.current++;
@@ -123,18 +123,18 @@ function HtmlMissionWorkspace({ mission, progress }) {
   const oversized = byteLength(code) > MAX_CODE_BYTES;
   return <>
     <section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · ПОПРОБУЙ</span>
-      <h2 id="code-title">Преврати приветствие в абзац</h2>
+      <h2 id="code-title">{support.codeTitle || "Преврати приветствие в абзац"}</h2>
       <ContentText text={mission.instructions} />
-      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} />
+      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} firstWords={support.layout === "first_words"} />
       <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim() || !(allowed || legacy)}>
           {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>
         <button className="button button-quiet" type="button" onClick={reset}>Восстановить заготовку</button></div>
       {legacy && <p role="status">Проверка без сохранения прогресса.</p>}
-      <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} />
+      <CheckResult result={result} stale={checkedCode !== code} pending={pending} error={error} successText={support.successText} />
       <ProgressStatus progress={progress} mission={mission} />
       {fixture && <p className="fixture-check-notice">В режиме демонстрационных данных серверная проверка недоступна.</p>}
       {!code.trim() && <p role="status">Введите HTML-код перед проверкой. Можно восстановить заготовку.</p>}
-      <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />
+      {support.layout === "first_words" && <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />}
     </section>
     <section className="learning-panel result-zone" aria-labelledby="result-title"><span className="zone-label">03 · РЕЗУЛЬТАТ</span>
       <h2 id="result-title">Твой остров</h2>
@@ -142,15 +142,15 @@ function HtmlMissionWorkspace({ mission, progress }) {
         <img src="/adventure/gate.webp" alt="" /><div className="island-beacon">✦</div><span>{passed ? support.sceneSuccess : support.sceneInitial}</span>
       </div>
       {passed && <div className="island-arrival" ref={arrivalPanel}>
-        <h3 ref={arrivalTitle} tabIndex={-1}>Остров тебя услышал!</h3>
-        <p>Ты написал свой первый абзац. Маленькая строка — начало большого приключения.</p>
+        <h3 ref={arrivalTitle} tabIndex={-1}>{support.sceneSuccess}</h3>
+        <p>{support.successText || "Ты написал свой первый абзац. Маленькая строка — начало большого приключения."}</p>
         <Link className="button button-primary" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
         <p className="continuation-caption">Вернуться к мини-курсу «Основы HTML»</p>
-        {!nextAvailable && <><button type="button" className="button button-quiet" disabled aria-describedby="next-mission-note">Следующая миссия готовится</button>
+        {!next && mission.id === 'html-01' && legacy && <><button type="button" className="button button-quiet" disabled aria-describedby="next-mission-note">Следующая миссия готовится</button>
         <p id="next-mission-note">«Название острова» пока недоступно.</p></>}
         {next && nextAvailable && <Link className="button button-primary" to={`/missions/${next}`}>Следующая доступная миссия →</Link>}
       </div>}
-      <h3>Твоё приветствие на странице</h3><HtmlPreview code={code} mission={mission} />
+      <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3><HtmlPreview code={code} mission={mission} />
     </section>
   </>;
 }
@@ -159,6 +159,8 @@ export function MissionContent({ mission }) {
   const support = htmlCapability(mission);
   const { catalog } = useCatalog();
   const progress = useProgress(catalog.source !== "fixtures");
+  const entry = progress.data?.missions.find(m => m.mission_id === mission.id && m.content_version === mission.content_version);
+  const allowed = ['available', 'completed'].includes(entry?.state);
   const world = worlds.find((item) => item.slug === mission.track);
   const crumbs = [{ label: "Миры", to: "/worlds" }];
   if (world) crumbs.push({ label: world.title, to: `/worlds/${world.slug}` },
@@ -192,7 +194,8 @@ export function MissionContent({ mission }) {
         <ProgressiveHints key={`${mission.id}:${mission.content_version}`} hints={mission.hints} />
         <p className="prerequisites">Зависимости: {mission.prerequisites.length ? mission.prerequisites.join(", ") : "нет"}.</p>
       </section>
-      {support ? <HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /> : <><section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
+      {support && !allowed ? <section className="learning-panel code-zone" aria-labelledby="code-title"><h2 id="code-title">Доступ к миссии</h2><ProgressStatus progress={progress} mission={mission} /></section>
+      : support ? <HtmlMissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /> : <><section className="learning-panel code-zone" aria-labelledby="code-title"><span className="zone-label">02 · КОД</span>
         <h2 id="code-title">Стартовый код</h2><p>Исходный текст для чтения. Редактирование пока недоступно.</p>
         <pre className="starter-code" tabIndex={0} aria-label="Стартовый код миссии"><code>{mission.starter_code}</code></pre>
         <button className="button button-quiet" type="button" disabled>Редактор пока недоступен</button>
