@@ -1,6 +1,6 @@
 # Безопасность Easy Learn
 
-Этот документ задаёт правила для сайта, где посетители будут писать HTML, CSS, JavaScript и Python. Наличие общего требования не означает, что все будущие функции уже реализованы. В ветке Wave 2 доступны каталог, редактор и серверная структурная проверка только `html-01`; JS/Python не исполняются, аккаунты и прогресс не включены. Текущие результаты — в [security review Wave 2](docs/security/wave-2-review.md).
+Этот документ задаёт правила для сайта, где посетители будут писать HTML, CSS, JavaScript и Python. Наличие общего требования не означает, что все будущие функции уже реализованы. Wave 3.1 добавляет серверный гостевой прогресс для трёх HTML-миссий, проверку их версий и retention. JS/Python по-прежнему не исполняются; аккаунты и награды отложены. Порядок работы с новыми данными — в [Wave 3.1 operations](docs/security/wave-3.1-operations.md). История проверок хранится в [security review Wave 2](docs/security/wave-2-review.md) и последующих отчётах.
 
 ## Сообщить об уязвимости
 
@@ -45,6 +45,14 @@
 - Перед production установить `DJANGO_DEBUG=0`, уникальный `DJANGO_SECRET_KEY`, явный `DJANGO_ALLOWED_HOSTS`, HTTPS, корректные trusted origins и заголовки безопасности. Запустить `python manage.py check --deploy`; проверять настройки на фактическом домене.
 
 ## Проверка перед каждым публичным релизом
+
+### PQS-02 (03.12.2026)
+
+Hash-locked зависимости, CI/browser gates, очистка rate-limit IP и плановая
+ротация ключей описаны в [hardening review](docs/security/pqs-02-hardening-review.md).
+Порядок запуска retention worker, ограниченный срок fallback keys и rollback —
+в [operations](docs/security/pqs-02-operations.md). Поддержка PQ-TLS не включена;
+реальное production deployment и физическая приёмка остаются отдельными gates.
 
 ### Уточнение Wave 0 (29.11.2026)
 

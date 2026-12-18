@@ -3,18 +3,15 @@
 Run after starting Django on 127.0.0.1:8000 and Vite on 127.0.0.1:5173.
 """
 import json
+import os
 from concurrent.futures import ThreadPoolExecutor
 from http.cookiejar import CookieJar
 from urllib.error import HTTPError
 from urllib.request import HTTPCookieProcessor, Request, build_opener
 
-ROOT = "http://127.0.0.1:5173"
-VALID_HTML = (
-    '<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Маяк острова</title></head>'
-    '<body><header><h1>Маяк острова</h1></header><main><h2>Выбери тропу</h2>'
-    '<ul><li>Лесная тропа</li><li>Береговая тропа</li><li>Горная тропа</li></ul>'
-    '</main></body></html>'
-)
+ROOT = os.environ.get("WAVE_HTTP_BASE", "http://127.0.0.1:5173")
+VALID_HTML = '<p>Добро пожаловать на остров!</p>'
+
 
 
 def main():
@@ -24,7 +21,7 @@ def main():
         assert "no-store" in response.headers["Cache-Control"]
         token = json.load(response)["csrf_token"]
 
-    for source, expected in ((VALID_HTML, True), (VALID_HTML.replace("Береговая тропа", "Лесная тропа"), False)):
+    for source, expected in ((VALID_HTML, True), (VALID_HTML.replace("остров", "маяк"), False)):
         request = Request(ROOT + "/api/challenges/html-01/check/",
                           data=json.dumps({"code": source}, ensure_ascii=False).encode("utf-8"),
                           headers={"Accept": "application/json", "Content-Type": "application/json", "X-CSRFToken": token})
@@ -34,10 +31,10 @@ def main():
             assert result["mission_id"] == "html-01"
             assert result["passed"] is expected
             assert result["feedback"] == ([] if expected else [{
-                "criterion": "list",
-                "message": "В списке должны быть три отдельные тропы: лесная, береговая и горная — именно в таком порядке. Создай три li внутри ul.",
+                "criterion": "text",
+                "message": "Сохрани текст «Добро пожаловать на остров!» — сейчас меняются только теги.",
             }])
-            print("PASS via Vite proxy:", "valid solution" if expected else "targeted list feedback")
+            print("PASS via Vite proxy:", "valid solution" if expected else "targeted text feedback")
 
     def concurrent_check(_):
         request = Request(ROOT + "/api/challenges/html-01/check/",

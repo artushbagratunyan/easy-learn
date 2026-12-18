@@ -136,10 +136,10 @@ test("fixtures require explicit development, share API shapes, and expose only t
   await assert.rejects(fixture.getMission("html-02"), { kind: "not_found" });
   await assert.rejects(fixture.getMission("final-01"), { kind: "not_found" });
   const first = await fixture.getMission("html-01"); first.title = "mutation";
-  assert.equal((await fixture.getMission("html-01")).title, "Семантический маяк");
+  assert.equal((await fixture.getMission("html-01")).title, "Первые слова");
 });
-test("minimal fixture matches the approved Hayk source, including code and hints", async () => {
+test("minimal fixture matches the Wave 3.0 public source, including code and hints", async () => {
   assert.deepEqual(source.mission, await buildHtmlFixture());
   assert.equal(source.lessonContent, await buildLessonContent());
-  assert.equal(source.mission.hints.length, 3); assert.equal(source.mission.public_criteria.length, 6);
+  assert.equal(source.mission.hints.length, 3); assert.equal(source.mission.public_criteria.length, 3);
 });

@@ -8,6 +8,7 @@ from django.db import transaction
 
 from ...models import Challenge, Lesson, Track
 from ...publication import publish_catalog
+from ...wave31_content import approved_payloads, extended_lesson
 
 TRACKS = (
     ("html", "HTML Island", "Построй первые страницы и освой язык разметки."),
@@ -17,7 +18,7 @@ TRACKS = (
 )
 PUBLIC_FIELDS = (
     "title", "objective", "description", "instructions", "explanation", "starter_code", "hints",
-    "expected_behavior", "check_type", "public_criteria", "order", "difficulty",
+    "expected_behavior", "check_type", "public_criteria", "order", "difficulty", "content_version",
 )
 
 
@@ -49,6 +50,11 @@ class Command(BaseCommand):
             tracks[slug] = seed_record(Track, "slug", slug, {
                 "name": name, "description": description, "order": order,
             })
+        existing = Lesson.objects.filter(slug="html-foundations").first()
+        if existing and existing.content != lesson_content:
+            combined = extended_lesson(lesson_content, approved_payloads())
+            if existing.content == combined:
+                lesson_content = combined
         lesson = seed_record(Lesson, "slug", "html-foundations", {
             "track": tracks["html"], "title": "Основы HTML", "objective": mission_fields["objective"],
             "content": lesson_content, "order": 1,

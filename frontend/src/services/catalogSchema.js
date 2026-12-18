@@ -75,9 +75,9 @@ export function parseMission(value) {
     hints: list(v.hints, 3, (item) => text(item, 2000)),
     expected_behavior: text(v.expected_behavior, 4000),
     check_type: text(v.check_type, 32), public_criteria: list(v.public_criteria, 20, (item) => text(item, 1000)),
+    content_version: integer(v.content_version, 1, 2147483647),
   };
   if (!result.hints.length || !result.public_criteria.length || result.prerequisites.includes(result.id)) invalid();
-  if (result.id === "html-01" && result.check_type !== "html_structure") invalid();
   if (result.id === "final-01") {
     if (result.track !== null || result.lesson !== null || result.order !== 29) invalid();
     result.related_tracks = unique(list(v.related_tracks, 4, (s) => id(s, isTrackSlug)), (s) => s);

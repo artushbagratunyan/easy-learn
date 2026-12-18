@@ -18,3 +18,4 @@ dist/
 .coverage
 .pytest_cache/
 *.make
+.wave30-qa/

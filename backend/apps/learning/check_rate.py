@@ -1,7 +1,7 @@
 from ipaddress import IPv6Address, ip_address
 from math import ceil
 from time import time
-from django.db import IntegrityError
+from django.db import IntegrityError, OperationalError
 
 from .models import CheckRateWindow
 
@@ -19,14 +19,29 @@ def peer_key(remote_addr):
     return str(address)
 
 
-def check_retry_after(remote_addr):
-    peer = peer_key(remote_addr)
+def purge_expired_windows(now=None):
+    """Delete only expired windows; one conditional DELETE protects renewed rows."""
+    deleted, _ = CheckRateWindow.objects.filter(expires_at__lte=time() if now is None else now).delete()
+    return deleted
+
+
+def check_retry_after(remote_addr, *, scope="", limit=CHECKS_PER_MINUTE):
+    try:
+        # Also clean up on an existing peer, not just when a new peer arrives.
+        purge_expired_windows()
+        peer = peer_key(remote_addr)
+        return _reserve(f"{scope}:{peer}" if scope else peer, limit)
+    except OperationalError:
+        # SQLite contention/unavailability must never grant an unrecorded request.
+        return WINDOW_SECONDS
+
+
+def _reserve(peer, limit):
     windows = CheckRateWindow.objects
     for _ in range(8):
         window = windows.filter(pk=peer).first()
         now = time()
         if window is None:
-            windows.filter(expires_at__lte=now).delete()
             try:
                 _, created = windows.get_or_create(
                     pk=peer, defaults={"timestamps": [now], "expires_at": now + WINDOW_SECONDS},
@@ -38,7 +53,7 @@ def check_retry_after(remote_addr):
             continue
 
         recent = [timestamp for timestamp in window.timestamps if timestamp > now - WINDOW_SECONDS]
-        if len(recent) >= CHECKS_PER_MINUTE:
+        if len(recent) >= limit:
             return max(1, ceil(recent[0] + WINDOW_SECONDS - now))
 
         if windows.filter(pk=peer, timestamps=window.timestamps).update(

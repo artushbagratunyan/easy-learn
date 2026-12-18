@@ -1,9 +1,11 @@
 import json
+import uuid
 
 from django.core.exceptions import ValidationError
 from django.core.validators import MaxLengthValidator, MaxValueValidator, MinValueValidator, RegexValidator
 from django.db import models, router
 from django.db.models import Q
+from django.utils import timezone
 
 from .registry import APPROVED_CHECK_TYPES, FINAL_MISSION, PREREQUISITES, TRACK_SLUGS
 
@@ -63,6 +65,64 @@ class CheckRateWindow(models.Model):
     peer = models.CharField(max_length=45, primary_key=True)
     timestamps = models.JSONField()
     expires_at = models.FloatField(db_index=True)
+
+
+class GuestActor(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    session = models.OneToOneField("sessions.Session", on_delete=models.CASCADE)
+    created_at = models.DateTimeField(default=timezone.now, editable=False)
+    expires_at = models.DateTimeField(db_index=True)
+
+
+class Attempt(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    actor = models.ForeignKey(GuestActor, on_delete=models.CASCADE)
+    mission_id = models.SlugField(max_length=32)
+    content_version = models.PositiveIntegerField()
+    created_at = models.DateTimeField(default=timezone.now, db_index=True)
+    passed = models.BooleanField()
+    feedback = models.JSONField()
+    code_digest = models.CharField(max_length=64)
+
+    class Meta:
+        constraints = [models.CheckConstraint(condition=Q(content_version__gte=1), name="attempt_version_positive")]
+
+
+class MissionCompletion(models.Model):
+    id = models.UUIDField(primary_key=True, default=uuid.uuid4, editable=False)
+    actor = models.ForeignKey(GuestActor, on_delete=models.CASCADE)
+    mission_id = models.SlugField(max_length=32)
+    content_version = models.PositiveIntegerField()
+    completed_at = models.DateTimeField(default=timezone.now)
+    provenance_kind = models.CharField(max_length=32, default="validated_attempt", editable=False)
+    attempt = models.OneToOneField(Attempt, on_delete=models.SET_NULL, null=True, blank=True)
+
+    class Meta:
+        constraints = [
+            models.UniqueConstraint(fields=("actor", "mission_id", "content_version"), name="completion_actor_mission_version"),
+            models.CheckConstraint(condition=Q(content_version__gte=1), name="completion_version_positive"),
+            models.CheckConstraint(condition=Q(provenance_kind="validated_attempt"), name="completion_validated_provenance"),
+        ]
+
+    def save(self, *args, **kwargs):
+        if self._state.adding:
+            using = kwargs.get("using") or router.db_for_write(MissionCompletion, instance=self)
+            if not Attempt.objects.using(using).filter(pk=self.attempt_id, actor_id=self.actor_id,
+                    mission_id=self.mission_id, content_version=self.content_version, passed=True).exists():
+                raise ValidationError("Completion must originate from a successful attempt of the same actor and mission version.")
+        return super().save(*args, **kwargs)
+
+
+class AttemptReplay(models.Model):
+    actor = models.ForeignKey(GuestActor, on_delete=models.CASCADE)
+    mission_id = models.SlugField(max_length=32)
+    key = models.UUIDField()
+    fingerprint = models.CharField(max_length=64)
+    response = models.JSONField()
+    expires_at = models.DateTimeField(db_index=True)
+
+    class Meta:
+        constraints = [models.UniqueConstraint(fields=("actor", "mission_id", "key"), name="replay_actor_endpoint_key")]
 
 
 class Track(models.Model):
@@ -135,12 +195,14 @@ class Challenge(models.Model):
     prerequisites = models.ManyToManyField("self", symmetrical=False, blank=True, related_name="dependents")
     related_tracks = models.ManyToManyField(Track, blank=True, related_name="related_missions")
     validation_rules = models.JSONField(default=dict, blank=True, validators=[validate_private_rules])
+    content_version = models.PositiveIntegerField(default=1, validators=[MinValueValidator(1)])
     is_published = models.BooleanField(default=False)
 
     class Meta:
         ordering = ("order", "mission_id")
         constraints = [
             models.CheckConstraint(condition=Q(mission_id__in=tuple(PREREQUISITES)), name="learning_mission_id_allowed"),
+            models.CheckConstraint(condition=Q(content_version__gte=1), name="learning_content_version_positive"),
             models.CheckConstraint(condition=Q(difficulty__in=("starter", "basic", "advanced")), name="learning_mission_difficulty_allowed"),
             models.CheckConstraint(
                 condition=(
@@ -171,8 +233,8 @@ class Challenge(models.Model):
             track_slug = self.mission_id.partition("-")[0]
             if not Lesson.objects.using(self._state.db).filter(pk=self.lesson_id, track__slug=track_slug).exists():
                 raise ValidationError({"lesson": "The lesson must belong to the mission's track."})
-        if self.mission_id == "html-01" and self.check_type != APPROVED_CHECK_TYPES["html-01"]:
-            raise ValidationError({"check_type": "html-01 requires html_structure."})
+        if self.mission_id in APPROVED_CHECK_TYPES and self.check_type != APPROVED_CHECK_TYPES[self.mission_id]:
+            raise ValidationError({"check_type": f"{self.mission_id} requires html_structure."})
 
     def save(self, *args, **kwargs):
         self.check_id_immutability(kwargs.get("using") or router.db_for_write(Challenge, instance=self))

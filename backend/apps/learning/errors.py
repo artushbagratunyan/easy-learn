@@ -1,6 +1,7 @@
 import logging
 
 from django.http import JsonResponse
+from django.utils.cache import add_never_cache_headers
 
 logger = logging.getLogger("django.request")
 
@@ -11,10 +12,12 @@ ERRORS = {
     404: ("not_found", "Ресурс не найден."),
     405: ("method_not_allowed", "Метод не поддерживается."),
     406: ("not_acceptable", "Доступен только формат JSON."),
+    409: ("content_version_conflict", "Задание обновилось. Обновите страницу перед проверкой."),
     413: ("request_too_large", "Запрос слишком большой."),
     415: ("unsupported_media_type", "Формат запроса не поддерживается."),
     429: ("rate_limited", "Слишком много запросов."),
     500: ("internal_error", "Внутренняя ошибка сервера."),
+    503: ("progress_unavailable", "Сохранение прогресса временно недоступно."),
 }
 
 
@@ -46,6 +49,9 @@ class CatalogErrorMiddleware:
             response.content = json_error.content
             response.headers["Content-Type"] = "application/json"
             response.headers["Content-Length"] = str(len(response.content))
+        if request.path_info in ("/api/guest-session/", "/api/progress/") or (
+                request.path_info.startswith("/api/challenges/") and request.path_info.endswith("/attempts/")):
+            add_never_cache_headers(response)
         return response
 
     def process_exception(self, request, exception):

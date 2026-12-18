@@ -7,6 +7,11 @@
 `GET /api/health/` → `200 {"status":"ok"}`. В ветке Wave 2 реализованы
 CSRF bootstrap и POST-проверка только для `html-01`. Описание Wave 0 ниже сохраняет исторический контекст.
 
+Обновление Wave 3.0 (09.12.2026): html-01 v2 «Первые слова», один fragment p/div.
+MissionDetail дополнен обязательным `content_version` (positive integer).
+MissionSummary не меняется. Версии и новые критерии ниже относятся к текущему API;
+старый материал Wave 0 остаётся историей, не рубрикой нового задания.
+
 ## Модель данных
 
 Внутренние PK — BigAutoField, никогда не являются публичным mission ID.
@@ -32,6 +37,9 @@ CSRF bootstrap и POST-проверка только для `html-01`. Опис�
   `check_type` CharField(32); `public_criteria` JSONField list of 1–20
   strings, each max 1000; `order` PositiveSmallIntegerField;
   `difficulty` enum `starter|basic|advanced`.
+- `Challenge.content_version`: PositiveIntegerField, ≥1; существующие записи
+  после schema migration имеют 1, новая html-01 имеет 2. Проверять можно только
+  явно зарегистрированную пару mission ID/version с совпадающим check_type.
 - `Challenge.prerequisites`: directed M2M to Challenge, no self references,
   duplicates or cycles; validate the whole content graph before publication.
   Every referenced ID must exist. Requirements within a track precede the
@@ -58,6 +66,7 @@ migrations or progress storage are added in Wave 0.
 Required fields and types:
 
 - `id`: stable mission ID string (maps to `mission_id`, not PK).
+- `content_version`: положительное целое, идентичность учебной редакции.
 - `track`: one of four slugs; null only for final-01.
 - `lesson`: global lesson slug; null only for final-01.
 - `title`, `objective`, `description`, `instructions`, `explanation`,
@@ -107,7 +116,7 @@ GET endpoints are anonymous read-only and contain only published content.
   Return all four tracks, sorted by order. Final mission is not counted twice.
 - `GET /api/tracks/{slug}/` → 200 the same track fields, plus
   `lessons:[{"slug":"html-foundations","title":"Основы HTML","objective":"Создать структуру страницы","order":1}]`
-  and `missions:[{"id":"html-01","title":"Семантический маяк","order":1,"difficulty":"starter","prerequisites":[]}]`.
+  and `missions:[{"id":"html-01","title":"Первые слова","order":1,"difficulty":"starter","prerequisites":[]}]`.
   Entries shown are schema examples, not the complete catalog.
 - `GET /api/lessons/?track=html` → 200 `{"results":[LessonSummary]}`;
   track required and validated (400 on invalid query). Sorted by order;
@@ -118,11 +127,17 @@ GET endpoints are anonymous read-only and contain only published content.
   `/api/challenges/final-01/` works without a fifth Track. No nested alias
   `/api/tracks/html/challenges/html-01/`; Hayk's draft URL is superseded.
 - `POST /api/challenges/{id}/check/`: `Content-Type: application/json`,
-  body **only** `{"code":"<HTML source>"}`. Unknown fields, non-string code,
+  body `{"code":"<HTML fragment>","content_version":2}`. Для совместимости
+  исходного анонимного transport версия может быть опущена: проверяется текущая
+  версия без сохранения результата. Текущий frontend всегда передаёт версию и
+  требует её совпадения в ответе. Несовпадение/нецелая версия → 409
+  `content_version_conflict`. Unknown fields, non-string code,
   empty/whitespace-only code and unsupported check types → 400.
   Only explicitly enabled check types accepted. No user ID, passed flag,
   reward or client validation result is accepted as authority.
-  Valid request → 200 `{"mission_id":"html-01","passed":false,"feedback":[{"criterion":"main","message":"Добавь основную область main."}]}`.
+  Valid request → 200 `{"mission_id":"html-01","content_version":2,"passed":false,"feedback":[{"criterion":"paragraph","message":"Для абзаца нужен тег p. Замени открывающий и закрывающий div."}]}`.
+  Для html-01/v2 критерии: paragraph, text, syntax; прямой вызов валидатора
+  дополнительно возвращает empty, но HTTP пустой код отклоняет до parser.
   A solution failing structural criteria, including malformed HTML, returns
   200 with passed false, not a server error. Feedback contains only safe
   public criterion IDs/messages; never raw reflected HTML or hidden cases.
@@ -175,5 +190,5 @@ stable mission IDs and learning fields. Four tracks have seven missions each;
 one final mission links all four without creating another world. Public data
 uses explicit allowlists; validation rules and hidden tests stay private.
 Health and the five read-only catalog endpoints are implemented in Wave 1.
-CSRF bootstrap and checking endpoints remain future specifications. Team approval is recorded separately and must not
+CSRF bootstrap and html-01 checking are implemented; Wave 3.0 adds versioned fragment checking. Team approval is recorded separately and must not
 be inferred from this document or from successful builds.

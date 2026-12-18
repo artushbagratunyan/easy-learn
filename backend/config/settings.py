@@ -1,3 +1,4 @@
+import json
 import os
 from pathlib import Path
 
@@ -11,6 +12,20 @@ if not SECRET_KEY:
         SECRET_KEY = 'local-development-only-not-for-deployment'
     else:
         raise ImproperlyConfigured('Set DJANGO_SECRET_KEY when DJANGO_DEBUG is disabled.')
+
+if not DEBUG and (len(SECRET_KEY) < 50 or len(set(SECRET_KEY)) < 5
+                  or SECRET_KEY.startswith(('django-insecure-', 'local-development-', 'replace-'))):
+    raise ImproperlyConfigured('Production DJANGO_SECRET_KEY must be generated securely (at least 50 characters).')
+
+try:
+    SECRET_KEY_FALLBACKS = json.loads(os.getenv('DJANGO_SECRET_KEY_FALLBACKS', '[]'))
+except (ValueError, TypeError):
+    raise ImproperlyConfigured('DJANGO_SECRET_KEY_FALLBACKS must be a JSON array of previous keys.') from None
+if (not isinstance(SECRET_KEY_FALLBACKS, list) or len(SECRET_KEY_FALLBACKS) > 3
+        or any(not isinstance(key, str) or not key for key in SECRET_KEY_FALLBACKS)
+        or SECRET_KEY in SECRET_KEY_FALLBACKS
+        or len(set(SECRET_KEY_FALLBACKS)) != len(SECRET_KEY_FALLBACKS)):
+    raise ImproperlyConfigured('DJANGO_SECRET_KEY_FALLBACKS must contain up to 3 distinct previous keys.')
 
 ALLOWED_HOSTS = [host.strip() for host in os.getenv('DJANGO_ALLOWED_HOSTS', '127.0.0.1,localhost').split(',') if host.strip()]
 
@@ -54,7 +69,7 @@ ASGI_APPLICATION = 'config.asgi.application'
 
 DATABASES = {'default': {
     'ENGINE': 'django.db.backends.sqlite3',
-    'NAME': BASE_DIR / 'db.sqlite3',
+    'NAME': os.getenv('DJANGO_DB_PATH', str(BASE_DIR / 'db.sqlite3')),
     'OPTIONS': {'timeout': 5},
 }}
 

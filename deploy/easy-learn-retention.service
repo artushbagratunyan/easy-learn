@@ -1,0 +1,21 @@
+# Template only: review paths/user/secret-file ACLs on the chosen production host.
+[Unit]
+Description=Easy-Learn expired rate-limit IP cleanup
+After=local-fs.target
+
+[Service]
+Type=simple
+User=easy-learn
+Group=easy-learn
+WorkingDirectory=/srv/easy-learn/backend
+EnvironmentFile=/etc/easy-learn/backend.env
+ExecStart=/srv/easy-learn/backend/.venv/bin/python manage.py purge_check_rates --watch --interval 30
+Restart=always
+RestartSec=5
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+
+[Install]
+WantedBy=multi-user.target

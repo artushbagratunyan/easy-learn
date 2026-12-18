@@ -54,7 +54,7 @@ class MissionDetailSerializer(MissionSummarySerializer):
     class Meta(MissionSummarySerializer.Meta):
         fields = MissionSummarySerializer.Meta.fields + (
             "track", "lesson", "objective", "description", "instructions", "explanation",
-            "starter_code", "hints", "expected_behavior", "check_type", "public_criteria", "related_tracks",
+            "starter_code", "hints", "expected_behavior", "check_type", "public_criteria", "related_tracks", "content_version",
         )
 
     def get_fields(self):

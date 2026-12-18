@@ -6,10 +6,10 @@ FINAL_MISSION = "final-01"
 PREREQUISITES = {
     "html-01": (),
     "html-02": ("html-01",),
-    "html-03": ("html-01",),
-    "html-04": ("html-02",),
-    "html-05": ("html-02",),
-    "html-06": ("html-02",),
+    "html-03": ("html-02",),
+    "html-04": ("html-03",),
+    "html-05": ("html-04",),
+    "html-06": ("html-05",),
     "html-07": tuple(f"html-0{number}" for number in range(1, 7)),
     "css-01": ("html-01",),
     "css-02": ("css-01",),
@@ -35,4 +35,4 @@ PREREQUISITES = {
     FINAL_MISSION: tuple(f"{slug}-07" for slug in TRACK_SLUGS),
 }
 
-APPROVED_CHECK_TYPES = {"html-01": "html_structure"}
+APPROVED_CHECK_TYPES = {mission: "html_structure" for mission in ("html-01", "html-02", "html-03")}
