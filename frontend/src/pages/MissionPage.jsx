@@ -47,6 +47,7 @@ function HtmlMissionWorkspace({ mission, progress }) {
   const [result, setResult] = useState(null);
   const [checkedCode, setCheckedCode] = useState(null);
   const [pending, setPending] = useState(false);
+  const [requiresPageReload, setRequiresPageReload] = useState(false);
   const [error, setError] = useState("");
   const active = useRef(null);
   const sequence = useRef(0);
@@ -60,6 +61,7 @@ function HtmlMissionWorkspace({ mission, progress }) {
     active.current?.abort(); active.current = null;
     submission.current = null;
     setPending(false); setResult(null); setCheckedCode(null); setError("");
+    setRequiresPageReload(false);
   }, [progress.identityGeneration]);
   const next = result?.world_progress?.next_mission_id;
   const nextAvailable = progress.data?.missions.some(m => m.mission_id === next && ['available', 'completed'].includes(m.state));
@@ -78,7 +80,9 @@ function HtmlMissionWorkspace({ mission, progress }) {
     active.current?.abort();
     active.current = null;
     setPending(false);
-    setError(submission.current ? "Код изменён. Предыдущая запись могла завершиться на сервере; обновите прогресс." : "");
+    if (!requiresPageReload) {
+      setError(submission.current ? "Код изменён. Предыдущая запись могла завершиться на сервере; обновите прогресс." : "");
+    }
     submission.current = null;
     setCheckedCode(null);
     setCode(next);
@@ -90,7 +94,7 @@ function HtmlMissionWorkspace({ mission, progress }) {
     setCheckedCode(null);
   };
   const check = async () => {
-    if (active.current || fixture || !(allowed || legacy)) return;
+    if (active.current || fixture || requiresPageReload || !(allowed || legacy)) return;
     const controller = new AbortController();
     active.current = controller;
     const current = ++sequence.current;
@@ -114,6 +118,11 @@ function HtmlMissionWorkspace({ mission, progress }) {
     } catch (failure) {
       if (current !== sequence.current || failure.name === "AbortError") return;
       if (persistent && failure.status === 401) { submission.current = null; progress.reload(); }
+      if (persistent && failure.status === 409) {
+        // The server rejected this attempt: refresh the mission before another POST.
+        submission.current = null;
+        setRequiresPageReload(true);
+      }
       // Retain the same immutable body/key after an uncertain outcome.
       setError(persistent ? progressMessage(failure) : checkMessage(failure));
     } finally {
@@ -126,7 +135,7 @@ function HtmlMissionWorkspace({ mission, progress }) {
       <h2 id="code-title">{support.codeTitle || "Преврати приветствие в абзац"}</h2>
       <ContentText text={mission.instructions} />
       <CodeEditor value={code} onChange={changeCode} sizing={support.editor} firstWords={support.layout === "first_words"} />
-      <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || oversized || !code.trim() || !(allowed || legacy)}>
+      <div className="editor-actions"><button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || requiresPageReload || oversized || !code.trim() || !(allowed || legacy)}>
           {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>
         <button className="button button-quiet" type="button" onClick={reset}>Восстановить заготовку</button></div>
       {legacy && <p role="status">Проверка без сохранения прогресса.</p>}

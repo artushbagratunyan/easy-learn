@@ -140,7 +140,14 @@ for (const [status, message] of [[403, /Нет доступа к миссии/],
   await page.getByRole('alert').filter({ hasText: message }).waitFor();
   await page.unroute('**/api/challenges/html-01/attempts/');
 }
+assert.equal(await check.isDisabled(), true, 'HTTP 409 blocks another check until reload');
+assert.equal(await page.getByRole('button', { name: 'Повторить ту же попытку', exact: true }).count(), 0,
+  'a rejected attempt is not replayable');
 console.log('PASS progressive hints, canceled stale response, 403/409/413 states');
+
+await page.reload();
+await page.getByText(/Прогресс восстановлен с сервера/).waitFor();
+await input.fill(valid);
 
 await page.route('**/api/csrf/', route => route.abort());
 await check.click();
