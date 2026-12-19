@@ -140,29 +140,28 @@ security/Wave 2.1/UX jobs на окончательном HEAD. Финальны
 просмотрены без изменения одобренного интерфейса. Не проведённые проверки
 новичком/устройствами остаются NOT RUN, а не заменяются headless-результатами.
 
-### Wave 3.1 — Progress Engine и три рабочие HTML-миссии (ПОДГОТОВКА; gates открыты)
+### Wave 3.1 — Progress Engine и три рабочие HTML-миссии (ИНТЕГРАЦИЯ ПРОВЕРЕНА ЛОКАЛЬНО; ПРИЁМКА ОТКРЫТА)
 
-1. **COUnT + Artush — DONE (контракт):** COUnT принял предложения Artush по
-   [контракту](docs/planning/wave-3.1-progress-contract.md) по заданию count-rzy.
-   COUnT утвердил минимальный долговременный MissionCompletion, nullable Attempt
-   с SET_NULL и purge Attempt через 90 дней. Повторное согласование не нужно;
-   реализация и миграции остаются за Artush.
-2. **Artush:** guest server session, Attempt, versioned MissionCompletion,
-   идемпотентность, права, progress/unlock, миграции и retention.
-3. **COUnT (контент/UX):** html-02 «Название острова», html-03 «Снаряжение» и короткие главы
-   мини-курса; утвердить рубрики до регистрации валидаторов. **DONE (материалы):**
-   [payloads, главы, эталоны и рубрики](docs/learning/wave-3.1/README.md).
-   Публикация/регистрация validators не выполнены; независимая ручная приёмка NOT RUN.
-   **DONE (независимая frontend-подготовка):** клиент контрактных endpoints, loading,
-   ошибки/retry, явный старт/истечение гостя и чтение progress после reload;
-   mock transport и browser integration только в tests. **BLOCKED (живая интеграция):**
-   в origin/dev 769fd70 нет guest-session, attempts, progress API Artush.
-   End-to-end сохранение/reload ожидают backend; клиентский зачёт/localStorage не подставляются. [Локальные проверки и остаток](docs/wave-3.1-count-final-fix-report.md).
-4. **Artush:** ручной путь из трёх миссий, reload, offline/error, реальные устройства.
+1. **COUnT + Artush — DONE (контракт):** согласованы
+   [контракт](docs/planning/wave-3.1-progress-contract.md), минимальный MissionCompletion,
+   nullable Attempt с SET_NULL и purge Attempt через 90 дней.
+2. **Artush — интегрировано в `dev` ([PR #38](https://github.com/artushbagratunyan/easy-learn/pull/38)):**
+   гостевая сессия, Attempt/Completion, идемпотентность, права, progress/unlock, миграции,
+   валидаторы и команда публикации.
+3. **COUnT — frontend и материалы интегрированы ([PR #36](https://github.com/artushbagratunyan/easy-learn/pull/36)):**
+   html-02 «Название острова», html-03 «Снаряжение», главы и согласованные рубрики.
+   Независимая проверка подтвердила живой API, последовательный unlock, 3/3 после
+   перезагрузки и публикацию на одноразовой SQLite. Это не подтверждает публикацию
+   в staging/production. [Отчёт QA](docs/wave-3.1-integration-qa.md).
+4. **Открыто:** полный Chromium CI на актуальном [PR #39](https://github.com/artushbagratunyan/easy-learn/pull/39);
+   независимый ручной проход Артуша (три миссии, reload, offline/error, мобильная клавиатура
+   на физическом устройстве); контентная/UX-приёмка COUnT. Обновлять статус только после
+   фиксации результатов. Публикация в целевом окружении и merge требуют отдельного решения.
 
-**Выход:** три опубликованные рабочие HTML-миссии, серверный progress после reload;
-гонки и повторные запросы не создают дубликаты; stale versions не зачтены;
-права/CSRF/retention/rollback и ручная приёмка подтверждены. XP ещё не начисляется.
+**Выход:** три опубликованные рабочие HTML-миссии в согласованном окружении,
+серверный progress после reload; повторы/гонки без дубликатов и stale versions
+не зачтены; права/CSRF/retention/rollback и ручная приёмка подтверждены.
+XP ещё не начисляется.
 
 ### Wave 3.2 — Player System (НЕ НАЧАТА)
 
