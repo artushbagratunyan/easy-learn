@@ -1,25 +1,34 @@
-import { useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useState } from "react";
+import { useLocation } from "react-router-dom";
 import Header from "../components/Header.jsx";
-import Footer from "../components/Footer.jsx";
 import { useCatalog } from "./CatalogProvider.jsx";
 import RouteEffects from "./RouteEffects.jsx";
+
+function readPreference(name) {
+  try { return window.localStorage.getItem("easy-learn-" + name); } catch { return null; }
+}
+function savePreference(name, value) {
+  try { window.localStorage.setItem("easy-learn-" + name, value); } catch { /* optional */ }
+}
 export default function AppLayout({ children }) {
   const { catalog } = useCatalog();
-  const [theme, setTheme] = useState(() => {
-    if (typeof window === "undefined") return "dark";
-    try { return window.localStorage.getItem("easy-learn-theme") === "light" ? "light" : "dark"; }
-    catch { return "dark"; }
-  });
+  const { pathname } = useLocation();
+  const [theme, setTheme] = useState(() => readPreference("theme") === "light" ? "light" : "dark");
+  const [paused, setPaused] = useState(() => readPreference("motion") === "off");
   useLayoutEffect(() => { document.documentElement.dataset.theme = theme; }, [theme]);
-  const toggleTheme = () => setTheme((current) => {
-    const next = current === "dark" ? "light" : "dark";
-    try { window.localStorage.setItem("easy-learn-theme", next); } catch { /* optional preference */ }
-    return next;
-  });
-  return <div className="app-shell" data-theme={theme}><a className="skip-link" href="#main-content">К содержимому</a>
-    <Header theme={theme} onToggleTheme={toggleTheme} /><RouteEffects />
+  useEffect(() => { savePreference("motion", paused ? "off" : "on"); }, [paused]);
+  const toggleTheme = () => {
+    const next = theme === "dark" ? "light" : "dark";
+    savePreference("theme", next);
+    setTheme(next);
+  };
+  return <div className="app-shell" data-theme={theme} data-paused={paused} data-landing={pathname === "/"}>
+    <a className="skip-link" href="#main-content">К содержимому</a>
+    <Header theme={theme} onToggleTheme={toggleTheme} paused={paused} onPause={() => setPaused(!paused)} />
+    <RouteEffects />
     {catalog.source === "fixtures" && <aside className="source-notice" aria-label="Источник данных">
-      Демонстрационные данные Wave 0 · описания для разработки, без прогресса и проверки кода.
+      Демонстрационные данные Wave 0 · без прогресса и проверки кода.
     </aside>}
-    <main id="main-content" tabIndex={-1}>{children}</main><Footer /></div>;
+    <main id="main-content" tabIndex={-1} key={pathname}>{children}</main>
+  </div>;
 }

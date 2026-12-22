@@ -11,7 +11,7 @@ export default function WorldCard({ world }) {
     </span>
     <span className="world-card-copy"><strong>{world.title}<span aria-hidden="true">↗</span></strong>
       <span>{world.description}</span>
-      <small>{world.language} · {world.missions} миссий в плане</small>
+      <small>{world.language} <span className="world-card-cta">Исследовать мир →</span></small>
     </span>
   </Link>;
 }

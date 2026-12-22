@@ -38,8 +38,9 @@ try {
     return reply({}, 404);
   });
   await page.goto('http://127.0.0.1:5187/missions/html-01');
-  await page.getByText('Гостевая сессия отсутствует или истекла.', { exact: false }).waitFor();
-  assert.ok(await page.getByRole('button', { name: 'Проверить решение', exact: true }).isDisabled());
+  await page.getByRole('button', { name: 'Начать гостевую сессию' }).waitFor();
+  assert.equal(await page.getByRole('button', { name: 'Проверить решение', exact: true }).count(), 0);
+  assert.equal(posts.length, 0);
   await page.getByRole('button', { name: 'Начать гостевую сессию' }).focus();
   await page.keyboard.press('Enter');
   await page.getByText('Миссия доступна.', { exact: false }).waitFor();

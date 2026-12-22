@@ -27,7 +27,7 @@ function render(path, initialResources = resources, options = {}) {
 }
 test("HTML world links to the mini-course and approved mission without invented progress", () => {
   const html = render("/worlds/html");
-  for (const expected of ["Учебные цели", "Основы HTML", 'href="/worlds/html/lessons/html-foundations"', 'href="/missions/html-01"', "Зависимости", "Стартовый", "В источнике: 1"]) assert.ok(html.includes(expected), expected);
+  for (const expected of ["Миссии", "Основы HTML", 'href="/worlds/html/lessons/html-foundations"', 'href="/missions/html-01"', "Стартовый", "Открыть мини-курс"]) assert.ok(html.includes(expected), expected);
   assert.ok(!html.includes("XP")); assert.ok(!html.includes("разблокировано"));
 });
 for (const slug of ["css", "javascript", "python"]) {
@@ -145,7 +145,7 @@ test("router history navigates back and forward through the learning path in mem
     await router.navigate(-1); assert.equal(router.state.location.pathname, "/worlds/html/lessons/html-foundations");
     assert.ok(output().includes("Короткое объяснение"));
     await router.navigate(-1); assert.equal(router.state.location.pathname, "/worlds/html");
-    assert.ok(output().includes("Учебные цели"));
+    assert.ok(output().includes("Миссии"));
     await router.navigate(1); assert.ok(output().includes("Короткое объяснение"));
     await router.navigate(1); assert.ok(output().includes("Публичные критерии"));
   } finally { router.dispose(); }

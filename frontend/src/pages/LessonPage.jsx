@@ -18,21 +18,24 @@ export function LessonContent({ lesson, lessons }) {
   const { catalog } = useCatalog();
   const progress = useProgress(catalog.source !== "fixtures");
   const index = lessons.findIndex((item) => item.slug === lesson.slug);
-  const firstAvailable = progress.status === 'ready' ? lesson.missions.find(mission =>
-    progress.data.missions.some(m => m.mission_id === mission.id && m.state === 'available'))
-    : lesson.missions.find(m => m.id === 'html-01');
+  const firstStep = progress.status === "ready" ? lesson.missions.find(mission =>
+    progress.data.missions.some(m => m.mission_id === mission.id && m.state === "available"))
+    : lesson.missions.find(mission => !mission.prerequisites.length);
+  const destination = firstStep || lesson.missions[0];
   return <>
-    <div className="learning-panel"><span className="eyebrow">УЧЕБНАЯ ЦЕЛЬ</span><h2>{lesson.objective}</h2></div>
-    <section className="learning-section"><h2>Короткое объяснение</h2><ContentText text={lesson.content} />
-      <p className="stage-note">Видео и анимации будут подключаться вместе с утверждёнными учебными материалами.</p>
-    </section>
-    <section className="learning-section"><h2>Связанные миссии</h2>
+    <div className="lesson-intro">
+      <p>{lesson.objective}</p>
+      {destination && <Link className="button button-primary lesson-start" to={`/missions/${destination.id}`}>
+        {firstStep ? "Начать первую доступную миссию" : "Открыть задание"} →
+      </Link>}
+    </div>
+    <div className="lesson-reader">
+      <section className="learning-section"><h2>Короткое объяснение</h2><ContentText text={lesson.content} /></section>
+      <section className="learning-section"><h2>Миссии</h2>
       {lesson.missions.length ? <ol className="mission-list">{lesson.missions.map((mission) => <MissionCard key={mission.id} mission={mission} progress={progress} />)}</ol>
         : <EmptyState title="Миссии этого урока готовятся" />}
-      {firstAvailable && <Link className="button button-quiet lesson-start" to={`/missions/${firstAvailable.id}`}>
-        Начать первую доступную миссию →
-      </Link>}
-    </section>
+      </section>
+    </div>
     <nav className="lesson-navigation" aria-label="Навигация по мини-курсу">
       {index > 0 && <Link className="button button-quiet" to={`/worlds/${lesson.track}/lessons/${lessons[index - 1].slug}`}>← {lessons[index - 1].title}</Link>}
       <Link className="button button-quiet" to={`/worlds/${lesson.track}`}>К учебному миру</Link>

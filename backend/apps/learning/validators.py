@@ -2,6 +2,7 @@
 from dataclasses import dataclass
 from typing import Callable
 
+from .intro_checks import check_css_portal, check_js_greeting, check_python_greeting
 from .html_check import check_first_words, check_headings, check_lists
 
 
@@ -12,6 +13,9 @@ class MissionValidator:
 
 
 VALIDATORS = {
+    ("css-01", 1): MissionValidator("css_portal", check_css_portal),
+    ("javascript-01", 1): MissionValidator("js_greeting", check_js_greeting),
+    ("python-01", 1): MissionValidator("python_greeting", check_python_greeting),
     ("html-01", 2): MissionValidator("html_structure", check_first_words),
     ("html-02", 1): MissionValidator("html_structure", check_headings),
     ("html-03", 1): MissionValidator("html_structure", check_lists),

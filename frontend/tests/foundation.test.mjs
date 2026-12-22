@@ -33,10 +33,10 @@ function render(path) {
   );
 }
 
-test("home and world list expose real navigation and planned total", () => {
+test("home and world list expose real navigation and first exercise", () => {
   const home = render("/");
   assert.match(home, /Не просто учи код/);
-  assert.match(home, /29/);
+  assert.ok(home.includes('href="/missions/html-01"'));
   for (const path of ["/", "/worlds"]) {
     const html = render(path);
     for (const slug of ["html", "css", "javascript", "python"]) {
@@ -49,10 +49,10 @@ for (const [slug, title] of Object.entries({
   html: "HTML Island", css: "CSS Kingdom",
   javascript: "JavaScript City", python: "Python Universe",
 })) {
-  test(`world route ${slug} renders its title and preparation state`, () => {
+  test(`world route ${slug} renders its title and learning introduction`, () => {
     const html = render(`/worlds/${slug}`);
     assert.ok(html.includes(title));
-    assert.ok(html.includes("Путь обучения готовится"));
+    assert.ok(html.includes("Короткая теория, практика в редакторе"));
     assert.doesNotMatch(html, /Страница не найдена/);
   });
 }

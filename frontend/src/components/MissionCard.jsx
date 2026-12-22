@@ -1,16 +1,24 @@
 import { Link } from "react-router-dom";
+
 export const difficultyLabels = { starter: "Стартовый", basic: "Базовый", advanced: "Продвинутый" };
+
 export default function MissionCard({ mission, progress }) {
   const entry = progress?.data?.missions.find(m => m.mission_id === mission.id);
-  const accessible = !progress || progress.status === 'disabled' ||
-    (progress.status === 'ready' && ['available', 'completed'].includes(entry?.state)) ||
-    (mission.id === 'html-01' && (!progress.data || progress.status === 'loading'));
-  return <li className="mission-card">
-    <span className="mission-number" aria-hidden="true">{String(mission.order).padStart(2, "0")}</span>
-    <div><span className="difficulty">{difficultyLabels[mission.difficulty]}</span>
-      <h3>{accessible ? <Link to={`/missions/${mission.id}`}>{mission.title}<span aria-hidden="true"> ↗</span></Link> : mission.title}</h3>
-      {entry && <p>{entry.state === 'completed' ? 'Завершена' : entry.state === 'available' ? 'Доступна' : 'Закрыта'}</p>}
-      <p className="prerequisites">Зависимости: {mission.prerequisites.length ? mission.prerequisites.join(", ") : "нет"}.</p>
-    </div>
+  const state = entry?.state;
+  const action = state === "completed" ? "Повторить" : state === "locked" ? "Как открыть"
+    : mission.prerequisites.length && !entry ? "Условия" : "Начать";
+  return <li className="mission-card" data-state={state}>
+    <Link className="mission-row" to={`/missions/${mission.id}`}>
+      <span className="mission-number" aria-hidden="true">{String(mission.order).padStart(2, "0")}</span>
+      <div className="mission-summary">
+        <h3>{mission.title}</h3>
+        <span>{difficultyLabels[mission.difficulty]}{state === "completed" ? " · Завершена" : state === "locked" ? " · Закрыта" : ""}</span>
+      </div>
+      <span className="mission-action">{action}
+        <svg viewBox="0 0 24 24" width="20" height="20" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
+          <path d="M4 12h16m-6-6 6 6-6 6" />
+        </svg>
+      </span>
+    </Link>
   </li>;
 }

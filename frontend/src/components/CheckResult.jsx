@@ -1,4 +1,4 @@
-const LABELS = { empty: "Начало", syntax: "Теги", paragraph: "Абзац", text: "Текст", headings: "Заголовки", lists: "Списки" };
+const LABELS = { empty: "Начало", syntax: "Синтаксис", paragraph: "Абзац", text: "Сообщение", color: "Цвет", radius: "Скругление", headings: "Заголовки", lists: "Списки" };
 export default function CheckResult({ result, stale, error, pending, successText }) {
   if (pending) return <p role="status">Проверяем решение…</p>;
   if (error) return <p role="alert" className="check-error">{error}</p>;

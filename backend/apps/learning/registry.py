@@ -35,4 +35,7 @@ PREREQUISITES = {
     FINAL_MISSION: tuple(f"{slug}-07" for slug in TRACK_SLUGS),
 }
 
-APPROVED_CHECK_TYPES = {mission: "html_structure" for mission in ("html-01", "html-02", "html-03")}
+APPROVED_CHECK_TYPES = {
+    **{mission: "html_structure" for mission in ("html-01", "html-02", "html-03")},
+    "css-01": "css_portal", "javascript-01": "js_greeting", "python-01": "python_greeting",
+}

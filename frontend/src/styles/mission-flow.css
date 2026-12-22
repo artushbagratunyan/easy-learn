@@ -1,0 +1,170 @@
+/* Full-row links stay available even before a visitor starts a session. */
+.mission-list { gap: 0; border-block: 1px solid var(--edge); }
+.mission-list::before { display: none; }
+.mission-list .mission-card {
+  display: block;
+  min-width: 0;
+  padding: 0;
+  border: none;
+  border-radius: 0;
+  background: transparent;
+}
+.mission-list .mission-card + .mission-card { border-top: 1px solid var(--edge); }
+.mission-row {
+  display: grid;
+  grid-template-columns: 36px minmax(0, 1fr) auto;
+  align-items: center;
+  gap: 16px;
+  min-height: 80px;
+  padding: 10px 14px;
+  text-decoration: none;
+  transition: background .25s ease;
+}
+.mission-row:hover, .mission-row:focus-visible {
+  background: linear-gradient(90deg, color-mix(in srgb, var(--world-accent) 9%, transparent), transparent);
+}
+.mission-row .mission-number {
+  padding: 0;
+  font: 500 23px/1.1 "Space Grotesk", sans-serif;
+  font-variant-numeric: tabular-nums;
+}
+.mission-summary h3 { margin: 0; font-size: 17px; letter-spacing: -.025em; }
+.mission-summary > span { font-size: 12px; color: var(--muted); }
+.mission-action { display: flex; align-items: center; gap: 12px; color: var(--text); font-size: 13px; }
+.mission-action svg { color: var(--world-accent); transition: transform .3s cubic-bezier(.2,.72,.2,1); }
+.mission-row:hover svg, .mission-row:focus-visible svg { transform: translateX(5px); }
+.mission-card[data-state="completed"] .mission-summary > span { color: var(--green); }
+.app-shell[data-theme="light"] :is(.mission-row, .mission-page, .lesson-reader) {
+  --world-accent: color-mix(in srgb, var(--text) 45%, var(--accent));
+}
+
+/* Keep the action beside the exercise, including on the first visit. */
+.mission-page .mission-title-row { margin-bottom: 12px; }
+.mission-page .mission-workspace .code-zone > .content-text p {
+  margin: 0 0 12px;
+  line-height: 1.5;
+  color: var(--text);
+}
+.mission-page .code-zone .editor-actions { margin-top: 10px; padding-top: 0; }
+.mission-page .editor-actions .button { margin: 0; }
+.mission-page .code-zone .editor-actions .button-primary { flex: 1; }
+.mission-page .code-zone .editor-help { margin: 6px 0 0; }
+.mission-page .editor-actions .mission-progress {
+  display: flex;
+  flex-direction: column-reverse;
+  gap: 6px;
+  margin: 0;
+  flex: 1 1 100%;
+}
+.mission-page .editor-actions:has(.guest-start) { align-items: start; }
+.mission-page .editor-actions:has(.guest-start) > .button-quiet:disabled { display: none; }
+.mission-page .editor-actions .mission-progress .button { min-height: 44px; width: 100%; }
+.mission-page .mission-progress {
+  display: flex;
+  align-items: center;
+  gap: 6px 14px;
+  flex-wrap: wrap;
+  margin-top: 16px;
+}
+.mission-page .mission-progress p { margin: 0; color: var(--muted); font-size: 12px; line-height: 1.55; }
+.mission-progress .progress-refresh {
+  padding: 4px 0;
+  background: transparent;
+  border: 0;
+  color: var(--accent);
+  font: inherit;
+  font-size: 12px;
+  text-align: left;
+}
+.mission-progress .progress-refresh:hover, .continue-lesson:hover { text-decoration: underline; }
+.mission-page .mission-locked {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  align-items: center;
+  min-height: 320px;
+  overflow: hidden;
+  border-block: 1px solid var(--edge);
+}
+.mission-locked-copy { width: min(640px, 60%); padding-block: 32px; }
+.mission-locked-copy h2 { margin: 0 0 12px; font-size: clamp(19px, 2vw, 26px); line-height: 1.28; letter-spacing: -.04em; }
+.mission-locked-copy .content-text { color: var(--muted); font-size: 15px; line-height: 1.7; }
+.mission-locked-copy .mission-progress { align-items: start; flex-direction: column; gap: 10px; margin-top: 24px; }
+.mission-locked-copy .mission-progress p { color: var(--text); font-size: 14px; }
+.mission-locked img {
+  position: absolute;
+  z-index: -1;
+  right: 0;
+  width: 43%;
+  max-height: 100%;
+  object-fit: contain;
+  mask-image: radial-gradient(ellipse 47% 51% at 50% 50%, black 65%, transparent);
+}
+.mission-page .result-zone .island-arrival h3 { font-size: 18px; margin: 0; color: var(--green); }
+.mission-page .island-arrival h3:focus:not(:focus-visible) { outline: none; }
+.mission-page .result-zone .island-arrival .button { margin-top: 12px; white-space: normal; text-align: center; }
+.mission-page .continue-lesson { display: inline-block; margin-top: 12px; color: var(--text); font-size: 13px; }
+.mission-page .result-zone :is(.portal-preview, .console-preview) { margin-top: 14px; }
+.mission-page .mission-scene > span { font-size: 14px; font-weight: 700; }
+.mission-page .mission-workspace .mission-scene img { transition: transform .6s cubic-bezier(.22,.76,.25,1), filter .45s ease; }
+.mission-page .mission-scene-success img { transform: scale(1.06); }
+.mission-page .code-zone .check-feedback, .mission-page .code-zone .check-success { margin-top: 12px; }
+.mission-page .code-zone .check-feedback ul { margin-bottom: 0; }
+.mission-page .code-zone .check-feedback li { overflow-wrap: anywhere; }
+@media (prefers-reduced-motion: no-preference) {
+  .mission-locked-copy, .mission-page .island-arrival, .mission-page .mission-hints li:last-child,
+  .mission-page .check-feedback, .mission-page .check-success {
+    animation: lesson-reveal .38s cubic-bezier(.22,.76,.25,1) both;
+  }
+  @keyframes lesson-reveal {
+    from { opacity: .2; transform: translateY(8px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+}
+
+.lesson-intro {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px 28px;
+  margin-block: 16px 30px;
+}
+.lesson-intro p { margin: 0; color: var(--muted); max-width: 54ch; font-size: 16px; }
+.lesson-intro .lesson-start { flex: none; margin: 0; }
+.lesson-reader { display: grid; grid-template-columns: minmax(0,1.25fr) minmax(335px,1fr); gap: clamp(26px,5vw,84px); }
+.lesson-reader .learning-section { margin: 0; min-width: 0; }
+.lesson-reader h2 { margin: 0 0 16px; }
+.lesson-reader .content-text p { font-size: 15px; line-height: 1.8; color: var(--text); }
+.lesson-reader .content-text pre { margin: 20px 0; }
+
+@media (max-width: 1250px) {
+  .mission-workspace:not(.starter-workspace) .theory-zone { grid-row: 2; }
+  .mission-workspace:not(.starter-workspace) :is(.code-zone,.result-zone) { grid-row: 1; }
+}
+@media (max-width: 960px) {
+  .lesson-reader { grid-template-columns: minmax(0,1fr); }
+  .lesson-intro { flex-wrap: wrap; }
+  .lesson-intro .lesson-start { flex: initial; text-align: center; }
+  .mission-locked-copy { width: 72%; }
+  .mission-locked img { width: 32%; }
+}
+@media (max-width: 900px) {
+  .mission-workspace:not(.starter-workspace) .theory-zone { grid-row: 3; }
+  .mission-workspace:not(.starter-workspace) .result-zone { grid-row: 2; }
+}
+@media (max-width: 600px) {
+  .mission-row { grid-template-columns: 28px minmax(0,1fr) auto; gap: 9px; padding-inline: 3px; }
+  .mission-row .mission-number { font-size: 20px; }
+  .mission-row .mission-summary h3 { font-size: 15px; }
+  .mission-row .mission-action { gap: 6px; font-size: 12px; }
+  .mission-page .mission-title-row { margin-bottom: 0; }
+  .mission-page .first-words-path { gap: 8px; }
+  .mission-page .first-words-theory .zone-label { margin-bottom: 3px; }
+  .mission-page .first-words-path .code-zone > .content-text p { margin-bottom: 8px; }
+  .mission-page .mission-locked { flex-direction: column; }
+  .mission-locked-copy { width: 100%; padding-block: 20px; }
+  .mission-locked img { position: static; width: min(100%, 250px); max-height: 240px; }
+  .mission-page .editor-actions .button-primary { min-width: 100%; }
+  .mission-page .editor-actions .button-quiet { font-size: 12px; }
+  .mission-page .code-zone .editor-actions .button-quiet { min-height: 40px; }
+}

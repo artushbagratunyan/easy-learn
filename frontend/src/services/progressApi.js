@@ -1,4 +1,4 @@
-import { htmlCapability } from './missionCapabilities.js';
+import { missionCapability } from './missionCapabilities.js';
 import { isMissionId, isTrackSlug } from './catalogSchema.js';
 import { byteLength, MAX_BODY_BYTES, MAX_CODE_BYTES } from './checkApi.js';
 
@@ -68,7 +68,7 @@ export async function startGuestSession(opts = {}) {
 // Immutable in-memory submission. Reuse this object for uncertain retries;
 // never persist code/key, change its body, or replay across guest identities.
 export function prepareAttempt(mission, code, key = globalThis.crypto.randomUUID()) {
-  const support = htmlCapability(mission);
+  const support = missionCapability(mission);
   if (!support) throw new ProgressError('unsupported');
   if (!isMissionId(mission.id) || !version(mission.content_version) || !uuid(key)) throw new ProgressError('input');
   if (typeof code !== 'string' || !code.trim()) throw new ProgressError('empty');

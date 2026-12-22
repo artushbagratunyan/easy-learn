@@ -24,6 +24,24 @@ const HTML_MISSIONS = {
   },
 };
 
+const INTRO_MISSIONS = {
+  "css-01": { version: 1, checkType: "css_portal", language: "CSS", filename: "portal.css", criteria: ["syntax", "color", "radius"],
+    introduction: "Придай порталу цвет и форму.", codeTitle: "Раскрась портал", previewTitle: "Твой портал", editor: { minRows: 7, maxRows: 14 },
+    sceneInitial: "Портал ждёт твоих стилей", sceneSuccess: "Портал готов!", successText: "Ты изменил цвет и скругление с помощью CSS.", output: null },
+  "javascript-01": { version: 1, checkType: "js_greeting", language: "JavaScript", filename: "signal.js", criteria: ["syntax", "text"],
+    introduction: "Одна строка — первый сигнал из города.", codeTitle: "Отправь сообщение", previewTitle: "Консоль", editor: { minRows: 5, maxRows: 12 },
+    sceneInitial: "Город ждёт твой сигнал", sceneSuccess: "Сигнал получен!", successText: "Твоя первая команда JavaScript вывела сообщение.", output: "Привет, JavaScript!" },
+  "python-01": { version: 1, checkType: "python_greeting", language: "Python", filename: "hello.py", criteria: ["syntax", "text"],
+    introduction: "Первое сообщение в Python Universe.", codeTitle: "Поздоровайся со Вселенной", previewTitle: "Консоль", editor: { minRows: 5, maxRows: 12 },
+    sceneInitial: "Вселенная ждёт приветствие", sceneSuccess: "Контакт установлен!", successText: "Ты написал свою первую команду Python.", output: "Привет, Python!" },
+};
+
+export function missionCapability(mission) {
+  if (mission.track === "html") return htmlCapability(mission);
+  const support = INTRO_MISSIONS[mission.id];
+  return mission.id === `${mission.track}-01` && support?.version === mission.content_version && support.checkType === mission.check_type ? support : null;
+}
+
 export function htmlCapability(mission) {
   const support = HTML_MISSIONS[mission.id];
   return mission.track === "html" && support?.version === mission.content_version &&

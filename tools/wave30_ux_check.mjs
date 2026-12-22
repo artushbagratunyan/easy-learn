@@ -24,6 +24,15 @@ try {
     await input.waitFor();
     await page.evaluate(() => document.fonts.ready);
     const check = page.getByRole('button', { name: 'Проверить решение', exact: true });
+    const start = page.getByRole('button', { name: 'Начать гостевую сессию' });
+    await start.waitFor();
+    const startBox = await start.boundingBox();
+    assert.ok(startBox.y + startBox.height <= height - 8, `${width}: active guest action visible above fold`);
+    await start.click();
+    await page.getByText('Миссия доступна.', { exact: false }).waitFor();
+    assert.ok(await check.isEnabled());
+    assert.equal(await input.evaluate(el => document.activeElement === el), true);
+    assert.equal(await page.evaluate(() => window.scrollY), 0);
     const button = await check.boundingBox();
     const editor = await page.locator('.code-editor').boundingBox();
     const theory = await page.locator('.first-words-theory').boundingBox();
@@ -54,8 +63,7 @@ try {
     await page.getByRole('button', { name: 'Включить светлую тему' }).click();
     await save('light');
     await page.getByRole('button', { name: 'Включить тёмную тему' }).click();
-    await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
-    await page.getByText('Миссия доступна.', { exact: false }).waitFor();
+
 
     // Each reveal adds one hint, stays focusable, and never submits code.
     await page.getByRole('button', { name: 'Показать подсказку' }).focus();

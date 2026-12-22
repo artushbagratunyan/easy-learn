@@ -38,6 +38,7 @@ await page.getByRole('button', { name: 'Следующая подсказка' }
 assert.equal(await page.locator('.mission-hints li').count(), 2);
 await page.getByRole('button', { name: 'Следующая подсказка' }).click();
 assert.equal(await page.locator('.mission-hints li').count(), 3);
+await page.evaluate(() => document.fonts.load('600 14px Manrope'));
 await page.evaluate(() => document.fonts.ready);
 assert.equal(await page.evaluate(() => document.fonts.check('600 14px Manrope')), true);
 assert.ok((await page.evaluate(() => performance.getEntriesByType('resource').map(entry => entry.name))).some(url => url.includes('/fonts/') && /\.ttf$/.test(url)));

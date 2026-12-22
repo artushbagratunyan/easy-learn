@@ -8,7 +8,7 @@ function highlight(code) {
   });
 }
 
-export default function CodeEditor({ value, onChange, sizing, firstWords = false }) {
+export default function CodeEditor({ value, onChange, sizing, firstWords = false, language = "HTML", filename = "index.html" }) {
   const mirror = useRef(null);
   const lines = useRef(null);
   const bytes = byteLength(value);
@@ -33,17 +33,17 @@ export default function CodeEditor({ value, onChange, sizing, firstWords = false
     if (lines.current) lines.current.scrollTop = event.currentTarget.scrollTop;
   };
   return <>
-    <div className="editor-meta"><span><span className="file-dot" aria-hidden="true" /> index.html <small>HTML · UTF-8</small></span><span className={bytes > MAX_CODE_BYTES ? "editor-limit" : ""}>
+    <div className="editor-meta"><span><span className="file-dot" aria-hidden="true" /> {filename} <small>{language} · UTF-8</small></span><span className={bytes > MAX_CODE_BYTES ? "editor-limit" : ""}>
       {bytes.toLocaleString("ru-RU")} / {MAX_CODE_BYTES.toLocaleString("ru-RU")} байт</span></div>
     <div className={`code-editor${sizing ? " code-editor-compact" : ""}`} style={sizing ? { "--editor-rows": rows } : undefined}>
       <pre className="editor-lines" aria-hidden="true" ref={lines}>{Array.from({ length: count }, (_, i) => `${i + 1}\n`)}</pre>
       <div className="editor-input-wrap" ref={inputWrap}>
-        <pre className="editor-highlight" aria-hidden="true" ref={mirror}><code>{highlight(value)}{"\n"}</code></pre>
-        <textarea aria-label="HTML-код решения" aria-describedby="editor-help" value={value} onChange={(event) => onChange(event.target.value)}
+        <pre className="editor-highlight" aria-hidden="true" ref={mirror}><code>{language === "HTML" ? highlight(value) : value}{"\n"}</code></pre>
+        <textarea aria-label={`${language}-код решения`} aria-describedby="editor-help" value={value} onChange={(event) => onChange(event.target.value)}
           onScroll={syncScroll} wrap={sizing ? "soft" : "off"} spellCheck="false" autoCapitalize="off" autoComplete="off" autoCorrect="off" />
       </div>
     </div>
-    <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : "Пишите HTML здесь. Tab переводит фокус к следующему элементу."}</p>
+    <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : `Пишите ${language} здесь. Tab переводит фокус к следующему элементу.`}</p>
     {bytes > MAX_CODE_BYTES && <p className="editor-limit" role="alert">Код превышает лимит 32 КБ. Сократите его перед проверкой.</p>}
   </>;
 }

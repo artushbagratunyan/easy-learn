@@ -19,7 +19,7 @@ export function useProgress(enabled) {
     } catch (error) {
       if (current === generation.current && error.name !== 'AbortError') {
         if (error.status === 401) setIdentityGeneration(n => n + 1);
-        setState({ status: 'error', error });
+        setState({ status: 'error', error, cookieMissing: create && error.status === 401 });
       }
     }
   };

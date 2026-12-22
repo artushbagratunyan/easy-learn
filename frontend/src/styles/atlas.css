@@ -1,0 +1,151 @@
+.cartography,.world-journey { min-height:calc(100svh - var(--mast)) }
+.cartography { display:flex; flex-direction:column; align-items:center; justify-content:center; padding:20px 0 }
+.cartography .story-title,.world-info .story-title { font-size:clamp(50px,5vw,86px); margin:0; letter-spacing:-.048em }
+.cartography .story-title { z-index:2; text-align:center; margin-bottom:-1vw; animation:arrive .6s var(--flow) }
+.map-stage { position:relative; isolation:isolate; width:min(100%,max(1020px,138svh),1800px); aspect-ratio:16/9; animation:map-in .85s var(--flow) }
+.map-stage .atlas-art { z-index:-2; mask-image:linear-gradient(0deg,transparent,#000 15% 82%,transparent),linear-gradient(90deg,transparent,#000 10% 90%,transparent); mask-composite:intersect }
+.course-thread { position:absolute; inset:0; width:100%; height:100%; pointer-events:none; stroke:var(--lilac); stroke-width:1.1; stroke-dasharray:3 5 }
+.course-thread path { opacity:.55 }
+.course-thread use { stroke-dasharray:15 600; stroke-width:2; stroke-linecap:round; animation:follow 14s linear infinite }
+.map-stage .destination { width:23%; height:47%; top:9%; left:4.5%; justify-content:end; transform:none; border-radius:40%; transition:background .4s }
+.destination.theme-css { left:25.5%; top:38% }
+.destination.theme-javascript { left:50.5%; top:12% }
+.destination.theme-python { left:71.5%; top:39% }
+.destination .islet { display:none }
+.destination strong { display:flex; align-items:center; gap:10px; padding:10px 15px; border:1px solid color-mix(in srgb,var(--world-accent) 50%,#1d2442); border-radius:8px; font:700 clamp(15px,1.18vw,21px) "Space Grotesk",sans-serif; color:#fbfaff; background:#0a1026eb; transition:transform .45s var(--flow),box-shadow .4s }
+.destination strong i { width:7px; height:7px; transform:rotate(45deg); background:var(--world-accent); box-shadow:0 0 12px var(--world-accent) }
+.destination:is(:hover,:focus-visible) strong { transform:translateY(-7px); box-shadow:0 0 32px color-mix(in srgb,var(--world-accent) 38%,transparent) }
+.destination:is(:hover,:focus-visible) { background:radial-gradient(closest-side,color-mix(in srgb,var(--world-accent) 15%,transparent),transparent) }
+.chart-key { display:flex; gap:4vw; align-items:center; margin-top:4px }
+.chart-key .chart-link { border:0; background:none !important; overflow:visible; font-size:14px; font-weight:700 }
+.chart-link span { margin-right:9px; font:600 13px "Space Grotesk",sans-serif; color:var(--world-accent) }
+.world-spread { display:grid; grid-template-columns:minmax(0,1fr) 46%; gap:3vw; max-width:1660px; margin:auto; align-items:center; padding:clamp(36px,7vh,96px) var(--gutter) }
+.world-info { animation:arrive .57s var(--flow) }
+.world-info>p { font-size:clamp(15px,1.22vw,22px); line-height:1.65; margin:14px 0; color:var(--muted) }
+.world-portrait { grid-area:1/2; position:relative; display:grid; place-items:center; aspect-ratio:1; animation:map-in .8s var(--flow) }
+.world-portrait:before { position:absolute; inset:-18%; content:""; background:radial-gradient(closest-side,color-mix(in srgb,var(--world-accent) 19%,transparent),transparent) }
+.astrolabe { position:absolute; inset:3%; border-radius:50%; border:1px solid color-mix(in srgb,var(--world-accent) 19%,transparent); outline:1px dashed color-mix(in srgb,var(--world-accent) 20%,transparent); outline-offset:14px; animation:turn 135s linear infinite }
+.astrolabe:before,.astrolabe:after { content:""; position:absolute; top:-5px; left:50%; width:10px; height:10px; background:var(--world-accent); box-shadow:0 0 14px var(--world-accent); transform:rotate(45deg) }
+.astrolabe:after { top:auto; bottom:-5px }
+.world-portrait .islet { width:100%; animation:levitate 6.5s ease-in-out infinite }
+.read-lesson { display:inline-flex; align-items:center; gap:10px; color:var(--world-accent); padding:10px 0; font-weight:700 }
+.read-lesson svg:last-child { transition:transform .35s var(--flow) }
+.read-lesson:hover svg:last-child { transform:translateX(5px) }
+.route-label { margin:clamp(24px,5vh,50px) 0 14px }
+.route-label h2 { font-size:23px; margin:0; letter-spacing:-.035em }
+.route-label>span { color:var(--muted); font-size:13px }
+.app-shell main>.inner-page { max-width:1600px; padding-inline:var(--gutter); animation:arrive .36s var(--flow) }
+.app-shell .learning-panel { border-radius:12px }
+.app-shell .code-editor { background:#090e1f; transition:box-shadow .25s,border-color .25s }
+.app-shell .mission-scene img { transition:transform .9s var(--flow),filter .6s }
+.app-shell .mission-scene-success img { transform:scale(1.06) }
+.app-shell :is(.check-feedback,.check-success,.island-arrival,.mission-hints li) { animation:arrive .42s var(--flow) }
+.app-shell .mission-workspace { gap:14px }
+.app-shell .mission-workspace:not(.starter-workspace) .learning-panel { padding:16px }
+.app-shell .mission-workspace .code-zone>.content-text { margin-bottom:14px }
+.app-shell .mission-workspace.starter-workspace .code-zone>.content-text { margin-bottom:0 }
+.app-shell .mission-page .editor-actions { padding-top:0 }
+.app-shell .mission-page .code-zone .editor-actions .button { margin-top:0 }
+.app-shell .mission-page .editor-meta { color:#e9e6ff; border:1px solid #333c5d; border-bottom:none; background:#171e36; border-radius:10px 10px 0 0; margin-bottom:0 }
+.app-shell .mission-page .code-editor { border-radius:0 0 10px 10px }
+.app-shell .mission-page .file-dot { background:var(--world-accent) }
+.app-shell .console-preview p { color:#acb9d6 }
+.app-shell[data-theme=light] .theme-html { --world-accent:#aa4716 }
+.app-shell[data-theme=light] .map-stage .destination { --world-accent:#bea4ff }
+.app-shell[data-theme=light] .world-portrait .islet { filter:drop-shadow(0 12px 30px #14113439) }
+@keyframes follow { to { stroke-dashoffset:-1230 } }
+@keyframes map-in { from { opacity:0; transform:scale(.955) translateY(12px) } }
+@media(max-width:1180px) {
+  .app-shell { --gutter:4vw }
+  .opening { width:51%; margin-left:0 }
+  .portal-plane { width:126vw; left:75% }
+  .course-stop>svg { display:none }
+  .stop-label strong { font-size:16px }
+  .course-stop .islet { width:9.8vw }
+  .world-spread { grid-template-columns:minmax(0,1fr) 42% }
+}
+@media(max-width:920px) {
+  .app-shell { --mast:66px }
+  .mast { grid-template-columns:1fr auto auto; gap:12px }
+  .journey-nav { gap:22px }
+  .journey-nav>* { font-size:13px }
+  .journey-nav svg { display:none }
+  .instruments { gap:2px }
+  .opening { width:55% }
+  .departure h1 { font-size:8.8vw }
+  .departure-actions { gap:18px; margin-top:24px }
+  .start-quest { padding-inline:17px; gap:12px }
+  .portal-plane { left:76%; width:135vw }
+  .course-stop { flex-direction:column; align-items:center; text-align:center; gap:0 }
+  .course-stop .islet { width:112px }
+  .stop-label small { display:none }
+  .chart-key { gap:2.5vw }
+  .chart-link span { display:none }
+  .world-spread { grid-template-columns:minmax(0,1fr) 36% }
+}
+@media(max-width:740px) {
+  .app-shell { --gutter:20px; --mast:60px }
+  .mast { gap:7px }
+  .wordmark { font-size:22px }
+  .emblem { height:30px; margin-right:7px }
+  .mast .mobile-menu { display:grid; order:3; background:transparent; border:0 }
+  .help-button { display:none }
+  .instruments { gap:3px }
+  .instrument { width:37px; height:37px }
+  .motion-control { margin-left:1px; width:32px; height:32px }
+  .flight-menu { position:absolute; top:100%; inset-inline:14px; visibility:hidden; opacity:0; transform:translateY(-10px); transition:visibility .25s,opacity .25s,transform .32s var(--flow); background:var(--panel); border:1px solid var(--edge-strong); border-radius:15px; box-shadow:0 18px 55px #0006 }
+  .flight-menu.open { visibility:visible; opacity:1; transform:none }
+  .journey-scrim { display:block; position:fixed; inset:0; z-index:20; background:#05091eb0; border:0 }
+  .journey-nav { flex-direction:column; align-items:stretch; padding:10px 20px; gap:1px }
+  .journey-nav>* { font-size:15px; height:46px }
+  .journey-nav .active:after { display:none }
+  .journey-nav svg,.mobile-help { display:flex }
+  .departure { --art-height:clamp(228px,33svh,370px); --dock:170px }
+  .frontispiece { flex-direction:column; justify-content:center; padding:var(--art-height) var(--gutter) 22px }
+  .opening { width:100%; text-align:center }
+  .chapter-line { display:none }
+  .departure h1 { font-size:clamp(53px,14.8vw,82px); margin:0 0 12px }
+  .opening p { font-size:14px; max-width:395px; margin:auto; line-height:1.55; text-wrap:balance }
+  .departure-actions { justify-content:center; gap:17px; margin-top:19px }
+  .map-link,.start-quest { font-size:13px; gap:8px; min-height:47px }
+  .portal-plane { width:calc(var(--art-height) * 2.8); left:50%; top:calc(var(--mast) + var(--art-height) * .45); mask-image:linear-gradient(0deg,transparent 0%,black 31% 80%,transparent) }
+  .portal-target { top:0; width:72%; left:50%; height:var(--art-height); transform:translateX(-50%) }
+  .app-shell[data-theme=light] .portal-plane { mask-image:radial-gradient(ellipse 35% 55% at 73% 45%,black 40%,transparent 91%) }
+  .course-rail { grid-template-columns:repeat(2,minmax(0,1fr)); padding:8px 0 12px; gap:2px 0 }
+  .course-stop { flex-direction:row; text-align:left; padding:0; gap:1px; justify-content:flex-start }
+  .course-stop .islet { width:clamp(51px,15vw,82px) }
+  .course-stop:not(:last-child):after { display:none }
+  .stop-label strong { font-size:clamp(12px,3.4vw,16px); white-space:nowrap }
+  .stop-label small { display:block; font-size:9px }
+  .map-stage { width:100%; display:grid; grid-template-columns:1fr 1fr; aspect-ratio:auto; padding:12px 8px; gap:18px 0 }
+  .map-stage .atlas-art,.course-thread,.chart-key { display:none }
+  .map-stage .destination { position:relative; inset:auto; width:auto; height:auto; gap:0 }
+  .destination .islet { display:block; width:100%; max-width:245px; animation:levitate 5s ease-in-out infinite }
+  .destination:nth-of-type(even) .islet { animation-delay:-2s }
+  .destination strong { font-size:14px; gap:6px; padding:10px }
+  .world-spread { display:flex; flex-direction:column-reverse; padding:18px var(--gutter) 38px; gap:20px }
+  .world-portrait { width:min(56vw,228px) }
+  .world-info { width:100% }
+  .world-info .story-title,.cartography .story-title { font-size:clamp(40px,10vw,60px) }
+  .world-info .breadcrumbs { margin-bottom:12px }
+  .world-info>p { font-size:14px; margin:9px 0 }
+  .world-info .route-label { margin-top:20px }
+  .journey-dialog>div { padding:0 16px 18px }
+  .index-group a { gap:10px; font-size:13px }
+  .app-shell main>.inner-page { padding-inline:16px }
+}
+@media(max-width:365px) {
+  .app-shell { --gutter:13px }
+  .start-quest { padding-inline:12px }
+  .departure-actions { gap:11px }
+  .course-stop .islet { width:46px }
+  .journey-dialog .index-group a span { display:none }
+}
+@media(prefers-reduced-motion:reduce) {
+  .motion-control,.comet { display:none }
+  .vortex b { opacity:0 }
+}
+.app-shell[data-paused=true] *, .app-shell[data-paused=true] *::before,.app-shell[data-paused=true] *::after {
+  animation:none !important; transition:none !important
+}
+.app-shell[data-paused=true] .vortex b { opacity:0 }
