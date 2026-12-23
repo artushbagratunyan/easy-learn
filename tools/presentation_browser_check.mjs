@@ -70,7 +70,7 @@ try {
     const img = document.querySelector('.wordmark .emblem');
     return img?.complete && img.naturalWidth > 0;
   });
-  assert.equal(await logo.getAttribute('src'), '/favicon.svg');
+  assert.equal(await logo.getAttribute('src'), '/brand-mark.png');
   for (const mark of ['html5','css3','javascript','python']) {
     const src = '/adventure/marks/' + mark + '.svg';
     assert.equal(await page.locator('.network-hero image[href="' + src + '"]').count(), 1);

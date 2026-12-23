@@ -19,8 +19,8 @@ export function Icon({ name, size = 20 }) {
 }
 
 export function Emblem() {
-  // The same compact EL mark is used in the wordmark and the browser tab.
-  return <img className="emblem" src="/favicon.svg" alt="" aria-hidden="true" width="40" height="40" />;
+  // The same supplied book/code mark is used in the wordmark and the browser tab.
+  return <img className="emblem" src="/brand-mark.png" alt="" aria-hidden="true" width="40" height="40" />;
 }
 
 export const artName = slug => slug === 'javascript' ? 'js' : slug;
