@@ -2,7 +2,7 @@ import { Link } from "react-router-dom";
 import { ResourceState, EmptyState } from "../components/CatalogStates.jsx";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import NightSky from "../components/NightSky.jsx";
-import Atlas from "../components/Atlas.jsx";
+import WorldNetwork from "../components/WorldNetwork.jsx";
 const loadWorlds = (catalog, signal) => catalog.getTracks({ signal });
 
 export default function Worlds() {
@@ -11,7 +11,7 @@ export default function Worlds() {
     <NightSky/>
     <h1 className="story-title">Карта <em>миров</em></h1>
     <ResourceState resource={resource}>{tracks => tracks.length
-      ? <><Atlas tracks={tracks}/>
+      ? <><WorldNetwork tracks={tracks}/>
         <nav className="chart-key" aria-label="Список миров">{tracks.map(track =>
           <Link key={track.slug} className={'world-card chart-link theme-' + track.slug} to={'/worlds/' + track.slug}>
             <span>{String(track.order).padStart(2, '0')}</span>{track.name}

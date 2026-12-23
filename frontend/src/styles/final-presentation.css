@@ -1,0 +1,308 @@
+/* The Code Atlas: architectural models, ink routes and a warm paper edition.
+   All art is transparent vector geometry; no dark raster fringe to mask. */
+.app-shell {
+  --ink:#edf4f5; --veil:#0d1723; --bg:#0d1723; --lilac:#82d8ce;
+  --text:#edf4f5; --muted:#a9bdc4; --faint:#91a3aa; --accent:#82d8ce;
+  --panel:#152433; --panel-raised:#1c3040; --edge:#2d4350; --edge-strong:#405b66;
+  --paper-line:#49626c; --network-ink:#9db1b6; --network-surface:#172a38;
+  --brand-accent:#77dbca; --primary:#286e68; --primary-hover:#31817a;
+  --gutter:clamp(24px,5.2vw,106px);
+}
+.app-shell[data-theme="light"] {
+  --ink:#162d38; --text:#162d38; --muted:#465f65; --faint:#536c71;
+  --veil:#f5f1e8; --bg:#f5f1e8; --panel:#fffdf7; --panel-raised:#eae9e0;
+  --edge:#d8d8ce; --edge-strong:#b4c4bd; --accent:#176960; --lilac:#176960;
+  --network-ink:#687f79; --paper-line:#a3b7ae; --network-surface:#e8ede4;
+  --brand-accent:#197b6e; --primary:#176960; --primary-hover:#12594f;
+  --green:#176952; --error:#9c3e29; --purple-soft:#e1ece3;
+}
+:root[data-theme="light"] { background:#f5f1e8; color:#162d38 }
+.app-shell .mast { border-color:var(--edge) }
+.wordmark { color:var(--ink); gap:0; white-space:nowrap }
+.wordmark span { color:var(--brand-accent) }
+.wordmark .emblem { width:34px; height:34px; margin-right:8px; color:var(--ink) }
+.emblem-route { stroke:var(--brand-accent) }
+.emblem-route-end { fill:var(--brand-accent) }
+.wordmark:hover .emblem { transform:translateY(-2px) }
+.instrument:hover { background:color-mix(in srgb,var(--brand-accent) 12%,transparent) }
+.journey-nav .active::after { background:var(--brand-accent); border-radius:1px }
+.app-shell .button-primary,.start-quest {
+  background:var(--primary); color:#fff; border:1px solid color-mix(in srgb,var(--brand-accent) 35%,var(--primary));
+  box-shadow:0 5px 12px #081e2420;
+}
+.app-shell .button-primary:hover:not(:disabled),.start-quest:hover { background:var(--primary-hover); box-shadow:0 7px 18px #081e2430 }
+.start-quest:before { display:none }
+.start-quest svg,.map-link svg { transition:transform .3s var(--flow) }
+.start-quest:hover svg { transform:translateX(3px) }
+[data-theme="light"] .journey-dialog { box-shadow:0 20px 60px #4b655545 }
+[data-theme="light"] .journey-dialog::backdrop { background:#314c4966; backdrop-filter:blur(4px) }
+
+/* A real surface, not a gradient laid over the night illustration. */
+.departure {
+  background:var(--veil);
+  --dock:clamp(100px,16svh,176px);
+  padding-top:var(--mast); display:flex; justify-content:flex-start;
+}
+.departure::before {
+  content:""; position:absolute; inset:0; z-index:-1; pointer-events:none;
+  background:radial-gradient(ellipse at 74% 47%,#244b5340,transparent 58%);
+}
+.app-shell[data-theme="light"] .departure::before {
+  background:radial-gradient(ellipse at 76% 43%,#dce8d8 0%,transparent 56%);
+}
+.frontispiece {
+  flex:1; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
+  gap:clamp(12px,2vw,38px); align-items:center; min-height:0;
+  padding:clamp(16px,3vh,44px) var(--gutter);
+}
+.opening { width:auto; min-width:0; margin:0; z-index:1 }
+.chapter-line { letter-spacing:.18em; gap:10px }
+.chapter-line span { width:30px; background:var(--brand-accent) }
+.chapter-line span:after,.course-rail:before,.course-rail:after { display:none }
+.departure h1 {
+  font-size:clamp(70px,min(8.5vw,17.7svh),155px); line-height:.93;
+  margin:16px 0 20px -.045em; letter-spacing:-.07em; text-wrap:nowrap;
+}
+.departure h1 em { display:block; color:var(--brand-accent); font-style:italic }
+.departure h1 em:after { display:none }
+.opening p { max-width:29em; font-size:clamp(14px,1.17vw,20px); line-height:1.6; color:var(--muted) }
+.departure-actions { margin-top:clamp(20px,3.7svh,40px); gap:16px clamp(20px,2vw,40px) }
+.start-quest,.map-link { min-height:48px }
+.start-quest { border-radius:8px; gap:16px; padding:0 22px }
+.map-link { color:var(--ink) }
+.course-dock { padding:0 var(--gutter); background:transparent; flex:none }
+.course-rail { border-color:var(--edge); min-height:var(--dock); gap:0 }
+.course-stop { padding:8px 12px; justify-content:flex-start; gap:12px; border-radius:0; transition:background .22s,color .22s }
+.course-stop:not(:last-child):after { background:var(--edge); height:55% }
+.course-stop:before { inset:0; background:color-mix(in srgb,var(--world-accent) 8%,transparent); border-top:none }
+.course-stop .islet { width:clamp(66px,7.3vw,128px); aspect-ratio:1.24; animation:none }
+.stop-label strong { font-size:clamp(14px,1.25vw,23px) }
+.stop-label small { letter-spacing:.06em }
+.course-stop>svg { margin-left:auto }
+.course-stop:is(:hover,:focus-visible) .world-model { transform:translateY(-4px) }
+
+/* Fixed geometry and semantic color families, with distinct lit/shaded
+   material values. SVG has genuine transparency at every edge. */
+.theme-html,.islet-html,.model-html { --model-color:#ec8a5f; --model-pale:#ffe1c2; --model-deep:#a54b37 }
+.theme-css,.islet-css,.model-css { --model-color:#79a9e6; --model-pale:#ceeaff; --model-deep:#39699e }
+.theme-javascript,.islet-javascript,.model-javascript { --model-color:#e4be5a; --model-pale:#f8edb5; --model-deep:#96712c }
+.theme-python,.islet-python,.model-python { --model-color:#6acea0; --model-pale:#c9ebd6; --model-deep:#347e6d }
+.app-shell[data-theme=light] :is(.theme-html,.islet-html,.model-html) { --model-color:#e68b5b; --model-pale:#fff0d9; --model-deep:#9a5339; --world-accent:#9a5339; }
+.app-shell[data-theme=light] :is(.theme-css,.islet-css,.model-css) { --model-color:#7fa7d0; --model-pale:#dcebf7; --model-deep:#416f9a; --world-accent:#416f9a; }
+.app-shell[data-theme=light] :is(.theme-javascript,.islet-javascript,.model-javascript) { --model-color:#dcb94d; --model-pale:#fff1c7; --model-deep:#8b6e28; --world-accent:#855f0c; }
+.app-shell[data-theme=light] :is(.theme-python,.islet-python,.model-python) { --model-color:#76b899; --model-pale:#d9f0da; --model-deep:#37785e; --world-accent:#37785e; }
+.world-model {
+  display:block; width:100%; height:auto; overflow:visible;
+  --model-outline:#0a1b25; --model-platform:#284350; --model-paper:#102835;
+  --model-detail:var(--model-pale); --model-grid:#92b0b147;
+  transition:transform .32s var(--flow);
+}
+[data-theme="light"] .world-model {
+  --model-outline:#385657; --model-platform:#dee6d8; --model-paper:var(--model-pale);
+  --model-detail:var(--model-deep); --model-grid:#71918475;
+}
+.model-shadow { fill:#000; opacity:.15; transform:translateY(2px) }
+[data-theme="light"] .model-shadow { fill:#6d8879; opacity:.27 }
+.model-side { fill:var(--model-deep); stroke:var(--model-outline); stroke-width:1.1 }
+.model-depth { fill:color-mix(in srgb,var(--model-deep) 77%,var(--model-outline)); stroke:var(--model-outline); stroke-width:1.1 }
+.model-top { fill:var(--model-platform); stroke:var(--model-outline); stroke-width:1.15 }
+.model-frame { fill:var(--model-color); stroke:var(--model-outline); stroke-width:1.15 }
+.model-paper { fill:var(--model-paper); stroke:var(--model-outline); stroke-width:.9 }
+.model-accent { fill:var(--model-pale); stroke:var(--model-outline); stroke-width:.8 }
+.model-detail { stroke:var(--model-detail); stroke-width:2; }
+.model-wire { stroke:var(--model-grid); stroke-width:.85 }
+.islet { display:grid; place-items:center; aspect-ratio:1.24 }
+.islet .world-model { max-height:100% }
+
+/* Two layers are enough: ink on the fixed axonometric grid, then stations.
+   CSS transitions are only opacity/transform for the animated elements. */
+.world-network {
+  position:relative; min-width:0; width:100%; isolation:isolate; color:var(--network-ink);
+  display:grid; grid-template-rows:auto minmax(0,1fr) auto; align-items:center;
+  padding:9px 0 8px; font-family:"Space Grotesk",Manrope,sans-serif;
+}
+.network-caption,.network-footer {
+  display:flex; justify-content:space-between; gap:10px; align-items:center;
+  letter-spacing:.13em; font-size:10px; font-weight:600; line-height:1;
+  padding:8px 10px; border-block:1px solid var(--edge);
+}
+.network-caption span:first-child { display:inline-flex; align-items:center; gap:6px; color:var(--brand-accent) }
+.network-caption i { width:7px; height:7px; background:var(--brand-accent); display:inline-block; border-radius:1px }
+.network-footer { font-size:9px; border-top:0; opacity:.8 }
+.network-plane {
+  width:100%; aspect-ratio:640/394; position:relative;
+  transform:translate3d(var(--camera-x,0px),var(--camera-y,0px),0);
+  transition:transform .32s var(--flow);
+}
+.network-hero { max-width:850px; justify-self:center }
+.network-lines {
+  position:absolute; inset:0; width:100%; height:100%; fill:none; overflow:visible;
+}
+.network-grid { stroke:var(--paper-line); opacity:.4; stroke-width:.9 }
+.network-route { stroke:var(--brand-accent); stroke-width:1.5; opacity:.8; stroke-linejoin:round }
+.route-dash { stroke:var(--brand-accent); stroke-dasharray:9 620; stroke-width:3.4; stroke-linecap:round;
+  animation:route-travel 6s linear infinite; opacity:.9 }
+@keyframes route-travel { from { stroke-dashoffset:0 } to { stroke-dashoffset:-629 } }
+.route-junction { fill:var(--network-surface); stroke:var(--brand-accent); stroke-width:1.4 }
+.network-station {
+  --station-x:7%; --station-y:0%;
+  position:absolute; left:var(--station-x); top:var(--station-y); width:39%;
+  display:grid; grid-template-rows:auto auto; align-items:center; justify-items:center;
+  z-index:1; transition:transform .38s var(--flow); outline-offset:4px;
+}
+.network-station.theme-css { --station-x:57%; --station-y:0% }
+.network-station.theme-javascript { --station-x:7%; --station-y:48% }
+.network-station.theme-python { --station-x:57%; --station-y:48% }
+.network-station:nth-of-type(2) { z-index:2 }
+.station-model { display:block; width:75%; max-width:210px; transition:transform .45s var(--flow) }
+.station-label {
+  display:flex; align-items:center; gap:9px; justify-content:flex-start; color:var(--ink);
+  padding:5px 9px; min-width:0; width:max-content; max-width:100%;
+  background:var(--panel); border:1px solid color-mix(in srgb,var(--model-color) 55%,var(--edge));
+  box-shadow:0 4px 12px #081e241c; border-radius:5px; transition:background .23s,border-color .23s;
+}
+.station-number { color:var(--world-accent,var(--model-color)); font-size:10px; font-weight:700; }
+.station-name { font-size:clamp(13px,1.2vw,19px); line-height:1.05; font-weight:700; letter-spacing:-.04em; }
+.station-name small { display:block; font:600 9px/1.35 Manrope,sans-serif; margin-top:3px; color:var(--muted); letter-spacing:0; }
+.station-label svg { color:var(--world-accent,var(--model-color)); flex:none }
+.network-station:is(:hover,:focus-visible) { z-index:3; transform:translateY(-4px) }
+.network-station:is(:hover,:focus-visible) .station-model { transform:scale(1.045) translateY(-4px) }
+.network-station:is(:hover,:focus-visible) .station-label { background:var(--panel-raised); border-color:var(--model-color) }
+.network-map { width:min(800px,92vw,136svh); margin:16px auto; }
+.network-map .station-model { max-width:245px }
+.cartography .story-title { margin-bottom:0 }
+.cartography .chart-key { margin:0 0 16px }
+.cartography .chart-link:hover { color:var(--brand-accent) }
+.sky { background:radial-gradient(ellipse at 68% 38%,#244b5330,transparent 63%),var(--veil) }
+.starlight i { box-shadow:none; animation:none; opacity:.27; background:#b6cdd0 }
+.app-shell[data-theme=light] .sky { background:radial-gradient(ellipse at 70% 42%,#dae8d8,transparent 66%),var(--veil) }
+.app-shell[data-theme=light] .starlight { display:none }
+.app-shell[data-theme=light] .world-portrait .islet { filter:none }
+.astrolabe { animation:none; outline-offset:10px }
+.astrolabe:before,.astrolabe:after { box-shadow:none }
+.world-portrait .islet { width:90%; animation:none }
+.world-portrait:before { background:radial-gradient(closest-side,color-mix(in srgb,var(--world-accent) 13%,transparent),transparent) }
+
+@media (min-width:741px) and (max-height:700px) {
+  .app-shell { --mast:64px }
+  .departure { --dock:105px }
+  .frontispiece { padding-block:12px }
+  .departure h1 { margin-block:12px 16px; font-size:clamp(64px,min(8vw,16.6svh),110px) }
+  .departure-actions { margin-top:17px }
+  .network-hero { width:min(100%,calc((100svh - var(--mast) - var(--dock) - 104px)*1.62)) }
+}
+@media (max-width:1024px) and (min-width:741px) {
+  .frontispiece { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:9px }
+  .course-stop { justify-content:center; gap:3px }
+  .course-stop .islet { width:clamp(75px,11vw,100px) }
+  .course-stop>svg { display:none }
+}
+@media (max-width:740px) {
+  .wordmark .emblem { width:28px; height:28px; margin-right:6px }
+  .departure { --dock:auto }
+  .frontispiece { display:flex; flex-direction:column; padding:22px var(--gutter) 14px; gap:20px }
+  .opening { width:100%; text-align:center; order:0 }
+  .chapter-line { display:flex; justify-content:center; font-size:10px }
+  .chapter-line span { display:none }
+  .departure h1 { font-size:clamp(49px,12.5vw,82px); line-height:1.05; margin:8px 0 11px; white-space:normal; letter-spacing:-.06em }
+  .departure h1 em { display:inline }
+  .opening p { max-width:400px; line-height:1.55; font-size:14px }
+  .departure-actions { margin-top:17px; gap:14px }
+  .start-quest { padding-inline:15px; min-height:44px; gap:9px }
+  .map-link { min-height:44px }
+  .network-hero { order:1; width:min(100%,470px); padding:0 }
+  .station-label { padding:4px 6px; gap:5px }
+  .station-name { font-size:13px }
+  .station-name small { font-size:8px }
+  .station-number { font-size:9px }
+  .station-model { width:78% }
+  .station-label svg { display:none }
+  .network-plane { aspect-ratio:640/475 }
+  .network-caption { padding:6px; font-size:9px }
+  .network-footer { padding:5px 6px; font-size:8px }
+  .network-map { width:min(94vw,530px); margin:10px auto }
+  .course-rail { min-height:auto; gap:5px 0; padding:8px 0 14px }
+  .course-stop { min-height:56px; padding:2px; gap:5px }
+  .course-stop .islet { width:clamp(46px,16vw,76px) }
+  .stop-label strong { font-size:clamp(12px,3.4vw,16px) }
+  .world-portrait .islet { width:100% }
+}
+@media (max-width:360px) {
+  .app-shell { --gutter:12px }
+  .station-name { font-size:11px }
+  .station-name small { font-size:7px }
+  .network-caption,.network-footer { letter-spacing:.07em }
+}
+.app-shell[data-paused=true] .network-plane {
+  transform:none; transition:none;
+}
+@media (prefers-reduced-motion:reduce) {
+  html { scroll-behavior:auto }
+  .app-shell *, .app-shell *::before,.app-shell *::after {
+    animation:none !important; transition:none !important;
+  }
+  .network-plane { transform:none }
+}
+
+/* The editor keeps its exact geometry and syntax mirror; paper-mode ink
+   and gutter are genuinely light, rather than a dark editor pasted on top. */
+.app-shell[data-theme=light] .mission-page .editor-meta {
+  background:#e4e9df; color:#293e45; border-color:var(--edge-strong);
+}
+.app-shell[data-theme=light] .code-editor {
+  background:#fffdf7; border-color:var(--edge-strong); color-scheme:light;
+}
+.app-shell[data-theme=light] .editor-lines { background:#eaece3; color:#536b68; border-color:var(--edge) }
+.app-shell[data-theme=light] .editor-highlight { color:#213b43 }
+.app-shell[data-theme=light] .code-editor textarea { caret-color:#162d38 }
+.app-shell[data-theme=light] .code-editor :is(.syntax-tag,.syntax-tag-close,.syntax-comment,.syntax-entity,.syntax-text) { color:#243b42 }
+.app-shell[data-theme=light] .code-editor .syntax-tag { color:#9a4d29 }
+.app-shell[data-theme=light] .code-editor .syntax-tag-close { color:#126556 }
+.app-shell[data-theme=light] .code-editor .syntax-comment { color:#536b68 }
+.app-shell[data-theme=light] .code-editor .syntax-entity { color:#365f92 }
+.app-shell[data-theme=light] .learning-panel .editor-limit { color:var(--error) }
+.app-shell[data-theme=light] .check-success { color:var(--green) !important }
+.app-shell[data-theme=light] .check-error { color:var(--error) !important }
+.app-shell[data-theme=light] .check-stale { color:#855f0c !important }
+.app-shell[data-theme=light] .html-preview p { background:var(--panel-raised); color:var(--text) }
+.app-shell[data-theme=light] .console-preview { background:#f5f5ed; color:var(--ink) }
+.app-shell[data-theme=light] .console-bar { border-color:var(--edge); color:var(--muted) }
+.app-shell[data-theme=light] .console-bar > span:first-child,.app-shell[data-theme=light] .console-prompt { color:var(--accent) }
+.app-shell[data-theme=light] .console-preview p,.app-shell[data-theme=light] .console-idle { color:var(--muted) }
+.app-shell[data-theme=light] .portal-grid {
+  background:linear-gradient(#75908126 1px,transparent 1px),linear-gradient(90deg,#75908126 1px,transparent 1px),#f0f1e8;
+  background-size:20px 20px;
+}
+.paper-scene { display:none }
+.app-shell[data-theme=light] .mission-scene { background:var(--network-surface); }
+.app-shell[data-theme=light] .mission-scene img,.app-shell[data-theme=light] .mission-scene::after { display:none }
+.app-shell[data-theme=light] .paper-scene { display:grid; place-items:center; height:100%; }
+.app-shell[data-theme=light] .paper-scene .world-model { width:auto; height:91%; max-width:90%; }
+.app-shell[data-theme=light] .mission-scene > span { color:var(--ink); background:var(--panel); border-radius:4px; padding:3px 7px; }
+.app-shell[data-theme=light] .mission-scene-success .island-beacon { color:var(--green); background:transparent; box-shadow:none; font-size:20px; top:4px; left:auto; right:4px; width:32px; height:32px }
+.mission-locked-model { position:absolute; z-index:-1; right:2%; width:38%; max-height:100%; }
+@media(max-width:600px) {
+  .mission-locked-model { position:relative; width:min(60%,210px); right:auto; margin:0 auto; z-index:auto; }
+  .mission-page .mission-locked { flex-direction:column-reverse; }
+}
+
+/* Keep the paper illustration within the actual scene box, including at
+   the shortest presentation viewport. A successful scene remains static. */
+.app-shell[data-theme=light] .paper-scene { position:absolute; inset:0; width:100%; height:100%; }
+.app-shell[data-theme=light] .paper-scene .world-model {
+  position:absolute; top:47%; left:50%; transform:translate(-50%,-50%);
+  height:84%; width:auto; max-width:86%;
+}
+.skip-link:not(:focus) { clip-path:inset(50%); }
+@media (prefers-reduced-motion:no-preference) {
+  .network-hero .station-model { animation:model-arrival .58s var(--flow) backwards }
+  .network-hero .theme-css .station-model { animation-delay:.08s }
+  .network-hero .theme-javascript .station-model { animation-delay:.16s }
+  .network-hero .theme-python .station-model { animation-delay:.24s }
+  @keyframes model-arrival { from { opacity:0; transform:translateY(11px) } }
+}
+@media (min-width:1025px) and (max-height:700px) {
+  .mission-page .mission-workspace:not(.starter-workspace) .code-zone { padding:13px; }
+  .mission-page .mission-workspace:not(.starter-workspace) .code-editor-compact { min-height:120px; }
+  .mission-page .mission-workspace:not(.starter-workspace) .editor-help { margin-block:4px; }
+}

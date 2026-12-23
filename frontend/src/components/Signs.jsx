@@ -1,3 +1,5 @@
+import WorldModel from "./WorldModel.jsx";
+
 const paths = {
   home: 'M3 10.5 12 3l9 7.5V21h-6v-7H9v7H3z',
   atlas: 'M3 5 9 3l6 2 6-2v16l-6 2-6-2-6 2z M9 3v16m6-14v16',
@@ -17,20 +19,18 @@ export function Icon({ name, size = 20 }) {
 }
 
 export function Emblem() {
-  return <svg className="emblem" aria-hidden="true" viewBox="0 0 46 48" fill="none">
-    <path d="M23 0 41 17v16L23 47 5 33V17Z" fill="#7350de"/>
-    <path d="M23 0 5 17v16l18-19z" fill="#c2a6ff"/>
-    <path d="m23 0 18 17v16L23 14z" fill="#9269f9"/>
-    <path d="m23 8 13 13v10L23 42 10 31V21z" fill="#151031"/>
-    <path d="M23 2v10M4 25h6m26 0h6M23 40v7" stroke="#faf4ff" strokeWidth="1.5"/>
-    <path d="m23 14 3 8 6 3-6 3-3 9-3-9-6-3 6-3Z" fill="#eee4ff"/>
-    <path d="M23 14v23l3-9 6-3-6-3Z" fill="#a37aff"/>
+  return <svg className="emblem" aria-hidden="true" viewBox="0 0 40 40" fill="none">
+    {/* Open brackets form a rising path; the four steps suggest four worlds. */}
+    <path d="M16 5H10L3 12v16l7 7h6v-6h-4l-3-3V14l3-3h4z" fill="currentColor"/>
+    <path d="M24 5h6l7 7v16l-7 7h-6v-6h4l3-3V14l-3-3h-4z" fill="currentColor"/>
+    <path className="emblem-route" d="M13 25h6v-6h7v-6" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter"/>
+    <path className="emblem-route-end" d="M24 11h6v6h-6z"/>
   </svg>;
 }
 
 export const artName = slug => slug === 'javascript' ? 'js' : slug;
 export function Island({ slug }) {
   return <span className={'islet islet-' + slug} aria-hidden="true">
-    <img src={'/adventure/' + artName(slug) + '.webp'} alt="" draggable="false" />
+    <WorldModel slug={slug}/>
   </span>;
 }

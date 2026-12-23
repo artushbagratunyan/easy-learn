@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { ResourceState, EmptyState } from "../components/CatalogStates.jsx";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
-import NightSky from "../components/NightSky.jsx";
+import WorldNetwork from "../components/WorldNetwork.jsx";
 import { Icon, Island } from "../components/Signs.jsx";
 
 const loadWorlds = (catalog, signal) => catalog.getTracks({ signal });
@@ -21,7 +21,6 @@ function CourseRail({ tracks }) {
 export default function Home() {
   const resource = useCatalogResource("worlds", loadWorlds);
   return <div className="departure">
-    <NightSky portal/>
     <div className="frontispiece">
       <div className="opening">
         <div className="chapter-line"><span/>Основы программирования</div>
@@ -32,7 +31,7 @@ export default function Home() {
           <Link className="map-link" to="/worlds"><Icon name="atlas" size={20}/>Выбрать мир</Link>
         </div>
       </div>
-      <Link to="/worlds" className="portal-target" aria-label="Пройти через портал к карте миров"/>
+      <WorldNetwork compact tracks={resource.status === "ready" ? resource.data : []}/>
     </div>
     <div className="course-dock">
       <ResourceState resource={resource}>{tracks => tracks.length

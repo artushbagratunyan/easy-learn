@@ -17,6 +17,7 @@ import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
+import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
 import { missionCapability } from "../services/missionCapabilities.js";
 const loadMission = (catalog, signal, key) => catalog.getMission(key.slice(8), { signal });
@@ -154,7 +155,7 @@ function MissionWorkspace({ mission, progress }) {
     <section className="learning-panel result-zone" aria-labelledby="result-title"><span className="zone-label">03 · РЕЗУЛЬТАТ</span>
       <h2 id="result-title">{mission.track === "html" ? "Твой остров" : support.previewTitle}</h2>
       <div className={`mission-scene${passed ? " mission-scene-success" : ""}`} aria-hidden="true">
-        <img src={`/adventure/${mission.track === "html" ? "gate" : mission.track === "javascript" ? "js" : mission.track}.webp`} alt="" /><div className="island-beacon">✦</div>{!passed && <span>{support.sceneInitial}</span>}
+        <img src={`/adventure/${mission.track === "html" ? "gate" : mission.track === "javascript" ? "js" : mission.track}.webp`} alt="" /><div className="paper-scene"><WorldModel slug={mission.track}/></div><div className="island-beacon">✦</div>{!passed && <span>{support.sceneInitial}</span>}
       </div>
       {passed && <div className="island-arrival" ref={arrivalPanel}>
         <h3 ref={arrivalTitle} tabIndex={-1}>{support.sceneSuccess}</h3>
@@ -219,7 +220,7 @@ export function MissionContent({ mission }) {
         <ContentText text={mission.instructions} />
         <ProgressStatus progress={progress} mission={mission} />
       </div>
-      <img src={`/adventure/${mission.track === "javascript" ? "js" : mission.track}.webp`} alt="" />
+      <div className="mission-locked-model"><WorldModel slug={mission.track}/></div>
     </div> : <><nav className="workspace-jump" aria-label="Разделы миссии"><a href="#code-title">Код</a><a href="#result-title">Результат</a><a href="#theory-title">Теория</a></nav>
     <div className="mission-workspace">
       <section className="learning-panel theory-zone" aria-labelledby="theory-title"><span className="zone-label">01 · ТЕОРИЯ</span>

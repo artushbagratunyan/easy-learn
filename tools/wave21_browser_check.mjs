@@ -10,7 +10,7 @@ try {
   const errors = [];
   page.on('pageerror', error => errors.push(error.message));
   await page.goto(base, { waitUntil: 'domcontentloaded' });
-  await page.getByRole('heading', { name: /Не просто учи код/ }).waitFor();
+  await page.getByRole('heading', { name: /Миры кода/ }).waitFor();
   console.log('landing ready');
   assert.equal(await page.locator('.app-shell').getAttribute('data-theme'), 'dark');
   await page.getByRole('button', { name: 'Включить светлую тему' }).click();
@@ -18,16 +18,16 @@ try {
   await page.reload({ waitUntil: 'domcontentloaded' });
   assert.equal(await page.locator('.app-shell').getAttribute('data-theme'), 'light');
   await page.getByRole('link', { name: 'Выбрать мир' }).click();
-  await page.getByRole('heading', { name: 'Четыре мира. Твой путь.' }).waitFor();
-  await page.locator('.atlas-pin').first().waitFor();
+  await page.getByRole('heading', { name: 'Карта миров' }).waitFor();
+  await page.locator('.network-map a.network-station').first().waitFor();
   console.log('worlds ready');
   assert.equal(await page.locator('.app-shell').getAttribute('data-theme'), 'light');
-  assert.equal(await page.locator('.atlas-pin').count(), 4);
-  assert.ok(await page.locator('.atlas-art').evaluate(img => img.complete && img.naturalWidth > 0));
+  assert.equal(await page.locator('.network-map a.network-station').count(), 4);
+  assert.equal(await page.locator('.network-map .station-model svg').count(), 4);
   for (const slug of ['html', 'css', 'javascript', 'python']) {
     assert.ok(await page.locator(`a[href="/worlds/${slug}"]`).count() >= 2);
   }
-  await page.locator('a.world-card[href="/worlds/html"]').click();
+  await page.locator('.network-map a[href="/worlds/html"]').click();
   await page.getByRole('heading', { name: 'HTML Island' }).waitFor();
   console.log('world ready');
   await page.getByRole('link', { name: /Открыть мини-курс/ }).click();
@@ -52,8 +52,8 @@ try {
       await menu.click();
       assert.equal(await viewport.locator('.mobile-menu').getAttribute('aria-expanded'), 'true');
       await viewport.getByRole('link', { name: /Миры/ }).first().click();
-      await viewport.getByRole('heading', { name: 'Четыре мира. Твой путь.' }).waitFor();
-      assert.equal(await viewport.locator('.sidebar').evaluate(el => el.classList.contains('sidebar-open')), false);
+      await viewport.getByRole('heading', { name: 'Карта миров' }).waitFor();
+      assert.equal(await viewport.locator('.mobile-menu').getAttribute('aria-expanded'), 'false');
     }
     await viewport.close();
   }
