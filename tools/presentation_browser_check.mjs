@@ -32,6 +32,15 @@ const readyHome = async () => {
 const fit = async (name, { firstScreen = false } = {}) => {
   const metrics = await page.evaluate(() => ({
     wide: document.documentElement.scrollWidth - innerWidth,
+    overlapping: [...document.querySelectorAll('.network-plane')].some(plane => {
+      const labels = [...plane.querySelectorAll('.station-label')].map(el => el.getBoundingClientRect());
+      return labels.some((a,i) => labels.slice(i+1).some(b => a.left < b.right && a.right > b.left && a.top < b.bottom && a.bottom > b.top));
+    }),
+    uneven: [...document.querySelectorAll('.network-plane')].some(plane => {
+      const heights = [...plane.querySelectorAll('.station-label')].map(el => el.getBoundingClientRect().height);
+      return heights.length > 1 && Math.max(...heights)-Math.min(...heights) > 1;
+    }),
+    truncated: [...document.querySelectorAll('.station-name,.stop-label')].some(el => el.scrollWidth > el.clientWidth + 1),
     tall: document.documentElement.scrollHeight - innerHeight,
     cut: [...document.querySelectorAll('.network-station .station-label, .course-stop, .departure-actions a')].some(el => {
       const r = el.getBoundingClientRect();
@@ -40,6 +49,9 @@ const fit = async (name, { firstScreen = false } = {}) => {
   }));
   assert.ok(metrics.wide <= 1, name + ': horizontal overflow ' + metrics.wide);
   assert.equal(metrics.cut, false, name + ': inaccessible control');
+  assert.equal(metrics.overlapping, false, name + ': overlapping map labels');
+  assert.equal(metrics.truncated, false, name + ': clipped label text');
+  assert.equal(metrics.uneven, false, name + ': unequal map label heights');
   if (firstScreen) assert.ok(metrics.tall <= 1, name + ': home must fit the first screen (' + metrics.tall + ')');
 };
 const screenshots = async (label) => {
@@ -55,12 +67,22 @@ try {
   await theme('dark');
   // Pointer response, reset and theme persistence are actual UI behavior.
   const network = page.locator('.network-hero');
+  const firstStation = network.locator('a.network-station').first();
+  await page.waitForTimeout(850);
+  const before = await firstStation.boundingBox();
   await network.hover({ position: { x: 20, y: 60 } });
   await page.waitForTimeout(400);
   assert.notEqual(await network.evaluate(el => el.style.getPropertyValue('--camera-x')), '0px');
+  assert.notEqual(await network.locator('.station-model').first().evaluate(el => getComputedStyle(el).transform), 'matrix(1, 0, 0, 1, 0, 0)');
+  assert.deepEqual(await firstStation.boundingBox(), before, 'pointer motion must not shift the link hit area');
+  await firstStation.focus();
+  await page.waitForTimeout(300);
+  assert.equal(await network.locator('.route-html').evaluate(el => getComputedStyle(el).strokeWidth), '3px');
+  assert.equal(await network.evaluate(el => el.getAnimations({ subtree: true }).some(a => a.effect.getTiming().iterations === Infinity)), false);
+  await firstStation.blur();
   await page.locator('.motion-control').click();
   assert.equal(await page.locator('.app-shell').getAttribute('data-paused'), 'true');
-  assert.equal(await page.locator('.network-plane').evaluate(el => getComputedStyle(el).transform), 'none');
+  assert.equal(await page.locator('.network-lines').evaluate(el => getComputedStyle(el).transform), 'none');
   await page.locator('.motion-control').click();
   await page.mouse.move(1,1);
   await fit('home dark 1366x594', { firstScreen:true });
@@ -73,8 +95,22 @@ try {
   await screenshots('home-light-1366x594');
   results.push('theme persistence, hero motion/paused, first screen: PASS');
 
-  // Enter the first mission by the primary CTA, remaining missions from the
-  // actual hero world links and the world mission lists. No direct mission URLs.
+  // Every map and dock world link must remain usable in both themes.
+  for (const mode of ['dark','light']) {
+    await theme(mode);
+    for (const slug of ['html','css','javascript','python']) {
+      for (const nav of ['.network-hero','.course-rail']) {
+        await home(); await readyHome();
+        const link = page.locator(nav + ' a[href="/worlds/' + slug + '"]');
+        await link.click();
+        await page.locator('.mission-list a[href="/missions/' + slug + '-01"]').waitFor();
+        assert.ok(page.url().endsWith('/worlds/' + slug));
+      }
+    }
+    await home(); await readyHome();
+  }
+  results.push('all four hero and dock links in both themes: PASS');
+  // All missions are reached from real controls, no direct mission URLs.
   await page.getByRole('link', { name: 'Начать с HTML' }).click();
   await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
   const solutions = {
@@ -132,12 +168,48 @@ try {
     }
     results.push('viewport '+width+'x'+height+': both themes, home/map/world/mission fit');
   }
+  // Actual touch input on the narrow viewport, rather than mouse clicks alone.
+  const touch = await browser.newPage({viewport:{width:390,height:844}, isMobile:true, hasTouch:true});
+  await touch.goto(base);
+  for (const slug of ['html','css','javascript','python']) {
+    await touch.locator('.network-hero a[href="/worlds/' + slug + '"]').tap();
+    await touch.locator('.mission-list a[href="/missions/' + slug + '-01"]').waitFor();
+    await touch.getByRole('link',{name:'Easy Learn — главная'}).tap();
+    await touch.locator('.course-stop[href="/worlds/' + slug + '"]').tap();
+    await touch.locator('.mission-list a[href="/missions/' + slug + '-01"]').waitFor();
+    await touch.getByRole('link',{name:'Easy Learn — главная'}).tap();
+  }
+  await touch.close();
+  results.push('390x844: all four hero and dock links with actual emulated touch input');
+  // Slow catalog response must not move the opening or map when the dock populates.
+  for (const [width,height] of [[1366,594],[390,844]]) {
+    const slow = await browser.newPage({ viewport:{width,height}, reducedMotion:'reduce' });
+    let release;
+    const gate = new Promise(resolve => { release = resolve; });
+    await slow.route('**/api/tracks/', async route => { await gate; await route.continue(); });
+    await slow.goto(base, { waitUntil:'domcontentloaded' });
+    await slow.locator('.course-dock [aria-busy="true"]').waitFor();
+    await slow.evaluate(() => document.fonts.ready);
+    const positions = async () => slow.evaluate(() => ['.opening','.network-hero','.course-dock'].map(selector => {
+      const {x,y,width,height}=document.querySelector(selector).getBoundingClientRect();
+      return [x,y,width,height];
+    }));
+    const loading = await positions();
+    release();
+    await slow.locator('.course-stop').first().waitFor();
+    const loaded = await positions();
+    loaded.forEach((box,i) => box.forEach((value,j) => {
+      assert.ok(Math.abs(value-loading[i][j]) <= 1, 'layout shift after catalog load at ' + width + 'x' + height);
+    }));
+    await slow.close();
+  }
+  results.push('delayed catalog: stable opening, map and dock on desktop and mobile');
   const reduced = await browser.newPage({ viewport: { width: 1366, height: 594 }, reducedMotion:'reduce' });
   await reduced.goto(base);
   await reduced.locator('.network-hero a.network-station').first().waitFor();
-  assert.equal(await reduced.locator('.route-dash').evaluate(el => getComputedStyle(el).animationName), 'none');
+  assert.equal(await reduced.locator('.route-segment').first().evaluate(el => getComputedStyle(el).animationName), 'none');
   await reduced.locator('.network-hero').hover();
-  assert.equal(await reduced.locator('.network-plane').evaluate(el => getComputedStyle(el).transform), 'none');
+  assert.equal(await reduced.locator('.network-lines').evaluate(el => getComputedStyle(el).transform), 'none');
   await reduced.close();
   results.push('prefers-reduced-motion: PASS');
   assert.deepEqual(errors, []);

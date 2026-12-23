@@ -4,7 +4,7 @@
   --ink:#edf4f5; --veil:#0d1723; --bg:#0d1723; --lilac:#82d8ce;
   --text:#edf4f5; --muted:#a9bdc4; --faint:#91a3aa; --accent:#82d8ce;
   --panel:#152433; --panel-raised:#1c3040; --edge:#2d4350; --edge-strong:#405b66;
-  --paper-line:#49626c; --network-ink:#9db1b6; --network-surface:#172a38;
+  --paper-line:#607c88; --network-ink:#bdcbd0; --network-surface:#172a38;
   --brand-accent:#77dbca; --primary:#286e68; --primary-hover:#31817a;
   --gutter:clamp(24px,5.2vw,106px);
 }
@@ -12,7 +12,7 @@
   --ink:#162d38; --text:#162d38; --muted:#465f65; --faint:#536c71;
   --veil:#f5f1e8; --bg:#f5f1e8; --panel:#fffdf7; --panel-raised:#eae9e0;
   --edge:#d8d8ce; --edge-strong:#b4c4bd; --accent:#176960; --lilac:#176960;
-  --network-ink:#687f79; --paper-line:#a3b7ae; --network-surface:#e8ede4;
+  --network-ink:#49645c; --paper-line:#7e9a8d; --network-surface:#e8ede4;
   --brand-accent:#197b6e; --primary:#176960; --primary-hover:#12594f;
   --green:#176952; --error:#9c3e29; --purple-soft:#e1ece3;
 }
@@ -51,35 +51,56 @@
   background:radial-gradient(ellipse at 76% 43%,#dce8d8 0%,transparent 56%);
 }
 .frontispiece {
-  flex:1; display:grid; grid-template-columns:minmax(0,.9fr) minmax(0,1.1fr);
-  gap:clamp(12px,2vw,38px); align-items:center; min-height:0;
+  flex:1; display:grid; grid-template-columns:minmax(0,.86fr) minmax(0,1.14fr);
+  gap:clamp(16px,2.7vw,42px); align-items:center; min-height:0;
   padding:clamp(16px,3vh,44px) var(--gutter);
 }
 .opening { width:auto; min-width:0; margin:0; z-index:1 }
-.chapter-line { letter-spacing:.18em; gap:10px }
+.chapter-line { letter-spacing:.13em; gap:10px; font-size:clamp(11px,.85vw,14px) }
 .chapter-line span { width:30px; background:var(--brand-accent) }
 .chapter-line span:after,.course-rail:before,.course-rail:after { display:none }
 .departure h1 {
-  font-size:clamp(70px,min(8.5vw,17.7svh),155px); line-height:.93;
-  margin:16px 0 20px -.045em; letter-spacing:-.07em; text-wrap:nowrap;
+  font-size:clamp(70px,min(8.5vw,17.7svh),155px); line-height:.97;
+  margin:14px 0 18px -.045em; letter-spacing:-.065em; text-wrap:nowrap;
 }
 .departure h1 em { display:block; color:var(--brand-accent); font-style:italic }
 .departure h1 em:after { display:none }
-.opening p { max-width:29em; font-size:clamp(14px,1.17vw,20px); line-height:1.6; color:var(--muted) }
-.departure-actions { margin-top:clamp(20px,3.7svh,40px); gap:16px clamp(20px,2vw,40px) }
+.opening p { max-width:30em; font-size:clamp(15px,1.18vw,20px); line-height:1.6; color:var(--muted) }
+.departure-actions { margin-top:clamp(20px,3.7svh,40px); gap:12px clamp(20px,2vw,32px) }
 .start-quest,.map-link { min-height:48px }
 .start-quest { border-radius:8px; gap:16px; padding:0 22px }
 .map-link { color:var(--ink) }
-.course-dock { padding:0 var(--gutter); background:transparent; flex:none }
-.course-rail { border-color:var(--edge); min-height:var(--dock); gap:0 }
-.course-stop { padding:8px 12px; justify-content:flex-start; gap:12px; border-radius:0; transition:background .22s,color .22s }
-.course-stop:not(:last-child):after { background:var(--edge); height:55% }
-.course-stop:before { inset:0; background:color-mix(in srgb,var(--world-accent) 8%,transparent); border-top:none }
-.course-stop .islet { width:clamp(66px,7.3vw,128px); aspect-ratio:1.24; animation:none }
-.stop-label strong { font-size:clamp(14px,1.25vw,23px) }
-.stop-label small { letter-spacing:.06em }
-.course-stop>svg { margin-left:auto }
-.course-stop:is(:hover,:focus-visible) .world-model { transform:translateY(-4px) }
+/* Keep the same dock footprint while the asynchronous catalog loads. */
+.course-dock { padding:0 var(--gutter); background:transparent; flex:none; min-height:var(--dock) }
+.course-dock .state-panel[aria-busy=true] {
+  min-height:var(--dock); margin:0; padding:12px 16px;
+  display:grid; grid-template-columns:auto minmax(0,max-content);
+  align-content:center; align-items:center; justify-content:center; gap:4px 10px;
+  border:0; border-top:1px solid var(--edge-strong); border-radius:0; background:transparent;
+}
+.course-dock .state-panel[aria-busy=true] .loading-mark {
+  grid-row:span 2; margin:0; width:20px; height:20px;
+  border-color:var(--edge-strong); border-top-color:var(--brand-accent);
+}
+.course-dock .state-panel[aria-busy=true] h2 { margin:0; font-size:14px; line-height:1.3 }
+.course-dock .state-panel[aria-busy=true] p { margin:0; font-size:12px; line-height:1.5 }
+.course-rail { border-color:var(--edge-strong); min-height:var(--dock); gap:8px; grid-template-columns:repeat(4,minmax(0,1fr)); padding-block:8px }
+.course-stop {
+  display:grid; grid-template-columns:clamp(58px,6.7vw,116px) minmax(0,1fr) auto;
+  padding:6px 10px; align-items:center; gap:10px; border-radius:9px;
+  border:1px solid transparent; color:var(--ink);
+  transition:background .22s,border-color .22s,color .22s;
+}
+.course-stop:not(:last-child):after { background:var(--edge); height:55%; right:-5px }
+.course-stop:before { inset:0; background:color-mix(in srgb,var(--world-accent) 8%,transparent); border:0; border-radius:inherit }
+.course-stop .islet { width:100%; aspect-ratio:1.24; animation:none }
+.stop-label { gap:3px; min-width:0 }
+.stop-label strong { font-size:clamp(15px,1.2vw,22px); letter-spacing:-.025em; line-height:1.2 }
+.stop-label small { letter-spacing:.07em; font-size:11px }
+.course-stop>svg { margin-left:0; justify-self:end }
+.course-stop:is(:hover,:focus-visible) { border-color:color-mix(in srgb,var(--world-accent) 55%,var(--edge)) }
+.course-stop:is(:hover,:focus-visible) .world-model { transform:translateY(-3px) }
+.course-stop:active { background:var(--panel-raised) }
 
 /* Fixed geometry and semantic color families, with distinct lit/shaded
    material values. SVG has genuine transparency at every edge. */
@@ -121,54 +142,91 @@
   display:grid; grid-template-rows:auto minmax(0,1fr) auto; align-items:center;
   padding:9px 0 8px; font-family:"Space Grotesk",Manrope,sans-serif;
 }
+/* The map sits on the same baseline as the opening, with equally sized
+   labels and two fixed station rows. Decorative motion never moves a link. */
 .network-caption,.network-footer {
   display:flex; justify-content:space-between; gap:10px; align-items:center;
-  letter-spacing:.13em; font-size:10px; font-weight:600; line-height:1;
-  padding:8px 10px; border-block:1px solid var(--edge);
+  letter-spacing:.095em; font-size:11px; font-weight:700; line-height:1.2;
+  padding:8px 12px; border-block:1px solid var(--edge-strong);
 }
-.network-caption span:first-child { display:inline-flex; align-items:center; gap:6px; color:var(--brand-accent) }
+.network-caption span:first-child { display:inline-flex; align-items:center; gap:7px; color:var(--brand-accent) }
 .network-caption i { width:7px; height:7px; background:var(--brand-accent); display:inline-block; border-radius:1px }
-.network-footer { font-size:9px; border-top:0; opacity:.8 }
+.network-footer { font-size:10px; border-top:0; color:var(--network-ink) }
 .network-plane {
-  width:100%; aspect-ratio:640/394; position:relative;
-  transform:translate3d(var(--camera-x,0px),var(--camera-y,0px),0);
-  transition:transform .32s var(--flow);
+  width:100%; aspect-ratio:640/376; position:relative;
 }
 .network-hero { max-width:850px; justify-self:center }
 .network-lines {
   position:absolute; inset:0; width:100%; height:100%; fill:none; overflow:visible;
+  pointer-events:none;
+  transform:translate3d(calc(var(--camera-x,0px) * .35),calc(var(--camera-y,0px) * .35),0);
+  transition:transform .28s var(--flow);
 }
-.network-grid { stroke:var(--paper-line); opacity:.4; stroke-width:.9 }
-.network-route { stroke:var(--brand-accent); stroke-width:1.5; opacity:.8; stroke-linejoin:round }
-.route-dash { stroke:var(--brand-accent); stroke-dasharray:9 620; stroke-width:3.4; stroke-linecap:round;
-  animation:route-travel 6s linear infinite; opacity:.9 }
-@keyframes route-travel { from { stroke-dashoffset:0 } to { stroke-dashoffset:-629 } }
-.route-junction { fill:var(--network-surface); stroke:var(--brand-accent); stroke-width:1.4 }
+.network-grid { stroke:var(--paper-line); opacity:.48; stroke-width:.9 }
+.network-route { stroke:var(--brand-accent); stroke-width:1.7; stroke-linejoin:round; stroke-linecap:round }
+.route-trunk { opacity:.85 }
+.route-segment {
+  stroke:var(--brand-accent); opacity:.73; stroke-width:1.6;
+  transition:stroke .22s,stroke-width .22s,opacity .22s;
+}
+.route-junction { fill:var(--network-surface); stroke:var(--brand-accent); stroke-width:1.7 }
 .network-station {
-  --station-x:7%; --station-y:0%;
-  position:absolute; left:var(--station-x); top:var(--station-y); width:39%;
-  display:grid; grid-template-rows:auto auto; align-items:center; justify-items:center;
-  z-index:1; transition:transform .38s var(--flow); outline-offset:4px;
+  --station-x:6%; --station-y:0%;
+  position:absolute; left:var(--station-x); top:var(--station-y); width:41%; height:50%;
+  display:grid; grid-template-rows:minmax(0,1fr) auto; align-items:center; justify-items:center;
+  padding:4px 0 5px; z-index:1; outline-offset:2px;
 }
-.network-station.theme-css { --station-x:57%; --station-y:0% }
-.network-station.theme-javascript { --station-x:7%; --station-y:48% }
-.network-station.theme-python { --station-x:57%; --station-y:48% }
-.network-station:nth-of-type(2) { z-index:2 }
-.station-model { display:block; width:75%; max-width:210px; transition:transform .45s var(--flow) }
+.network-station.theme-css { --station-x:53%; --station-y:0% }
+.network-station.theme-javascript { --station-x:6%; --station-y:50% }
+.network-station.theme-python { --station-x:53%; --station-y:50% }
+.station-model {
+  position:relative; display:block; width:82%; height:100%; max-width:220px; min-height:0;
+  transform:translate3d(var(--camera-x,0px),var(--camera-y,0px),0);
+  transition:transform .28s var(--flow);
+}
+.station-model .world-model { position:absolute; inset:0; width:100%; height:100%; max-height:100%; transition:transform .35s var(--flow) }
 .station-label {
-  display:flex; align-items:center; gap:9px; justify-content:flex-start; color:var(--ink);
-  padding:5px 9px; min-width:0; width:max-content; max-width:100%;
-  background:var(--panel); border:1px solid color-mix(in srgb,var(--model-color) 55%,var(--edge));
-  box-shadow:0 4px 12px #081e241c; border-radius:5px; transition:background .23s,border-color .23s;
+  display:grid; grid-template-columns:auto minmax(0,1fr) auto; align-items:center; gap:9px;
+  color:var(--ink); padding:6px 9px; min-width:0; width:min(100%,clamp(190px,14.2vw,242px)); min-height:46px;
+  background:var(--panel); border:1px solid color-mix(in srgb,var(--model-color) 55%,var(--edge-strong));
+  box-shadow:0 3px 8px #081e2416; border-radius:7px; transition:background .23s,border-color .23s,box-shadow .23s;
 }
-.station-number { color:var(--world-accent,var(--model-color)); font-size:10px; font-weight:700; }
-.station-name { font-size:clamp(13px,1.2vw,19px); line-height:1.05; font-weight:700; letter-spacing:-.04em; }
-.station-name small { display:block; font:600 9px/1.35 Manrope,sans-serif; margin-top:3px; color:var(--muted); letter-spacing:0; }
-.station-label svg { color:var(--world-accent,var(--model-color)); flex:none }
-.network-station:is(:hover,:focus-visible) { z-index:3; transform:translateY(-4px) }
-.network-station:is(:hover,:focus-visible) .station-model { transform:scale(1.045) translateY(-4px) }
-.network-station:is(:hover,:focus-visible) .station-label { background:var(--panel-raised); border-color:var(--model-color) }
-.network-map { width:min(800px,92vw,136svh); margin:16px auto; }
+.station-number { color:var(--world-accent,var(--model-color)); font-size:11px; font-weight:700; font-variant-numeric:tabular-nums }
+.station-name { font-size:clamp(14px,1.18vw,18px); line-height:1.12; font-weight:700; letter-spacing:-.025em; overflow-wrap:anywhere }
+.station-name small { display:block; font:600 11px/1.3 Manrope,sans-serif; margin-top:3px; color:var(--muted); letter-spacing:0; }
+.station-label svg { color:var(--world-accent,var(--model-color)); flex:none; transition:transform .25s var(--flow) }
+.network-station:is(:hover,:focus-visible) { z-index:3 }
+.network-station:is(:hover,:focus-visible) .station-model .world-model { transform:translateY(-3px) scale(1.035) }
+.network-station:is(:hover,:focus-visible) .station-label { background:var(--panel-raised); border-color:var(--world-accent); box-shadow:0 4px 10px #081e2420 }
+.network-station:is(:hover,:focus-visible) .station-label svg { transform:translateX(2px) }
+.network-station:active .station-label { background:color-mix(in srgb,var(--world-accent) 13%,var(--panel)) }
+.network-station:focus-visible,.course-stop:focus-visible { outline:2px solid var(--brand-accent); outline-offset:2px }
+/* Hover/focus on either navigation highlights the corresponding route.
+   No extra state or event listeners, and no continuous animation. */
+.world-network:has(a.theme-html:is(:hover,:focus-visible)) .route-html,
+.departure:has(.course-stop.theme-html:is(:hover,:focus-visible)) .route-html,
+.world-network:has(a.theme-css:is(:hover,:focus-visible)) .route-css,
+.departure:has(.course-stop.theme-css:is(:hover,:focus-visible)) .route-css,
+.world-network:has(a.theme-javascript:is(:hover,:focus-visible)) .route-javascript,
+.departure:has(.course-stop.theme-javascript:is(:hover,:focus-visible)) .route-javascript,
+.world-network:has(a.theme-python:is(:hover,:focus-visible)) .route-python,
+.departure:has(.course-stop.theme-python:is(:hover,:focus-visible)) .route-python {
+  stroke:var(--brand-accent); stroke-width:3; opacity:1;
+}
+.departure:has(.course-stop.theme-html:is(:hover,:focus-visible)) .network-station.theme-html .station-label,
+.departure:has(.course-stop.theme-css:is(:hover,:focus-visible)) .network-station.theme-css .station-label,
+.departure:has(.course-stop.theme-javascript:is(:hover,:focus-visible)) .network-station.theme-javascript .station-label,
+.departure:has(.course-stop.theme-python:is(:hover,:focus-visible)) .network-station.theme-python .station-label {
+  border-color:var(--world-accent); background:var(--panel-raised);
+}
+.departure:has(.network-station.theme-html:is(:hover,:focus-visible)) .course-stop.theme-html,
+.departure:has(.network-station.theme-css:is(:hover,:focus-visible)) .course-stop.theme-css,
+.departure:has(.network-station.theme-javascript:is(:hover,:focus-visible)) .course-stop.theme-javascript,
+.departure:has(.network-station.theme-python:is(:hover,:focus-visible)) .course-stop.theme-python {
+  border-color:color-mix(in srgb,var(--world-accent) 55%,var(--edge));
+  background:color-mix(in srgb,var(--world-accent) 6%,transparent);
+}
+.network-map { width:min(840px,92vw,136svh); margin:16px auto; }
 .network-map .station-model { max-width:245px }
 .cartography .story-title { margin-bottom:0 }
 .cartography .chart-key { margin:0 0 16px }
@@ -186,21 +244,23 @@
 @media (min-width:741px) and (max-height:700px) {
   .app-shell { --mast:64px }
   .departure { --dock:105px }
-  .frontispiece { padding-block:12px }
-  .departure h1 { margin-block:12px 16px; font-size:clamp(64px,min(8vw,16.6svh),110px) }
+  .frontispiece { padding-block:10px }
+  .departure h1 { margin-block:12px 16px; font-size:clamp(64px,min(8vw,16.9svh),110px) }
   .departure-actions { margin-top:17px }
-  .network-hero { width:min(100%,calc((100svh - var(--mast) - var(--dock) - 104px)*1.62)) }
+  .network-hero { padding-block:2px; width:min(100%,calc((100svh - var(--mast) - var(--dock) - 100px)*1.70)) }
 }
 @media (max-width:1024px) and (min-width:741px) {
   .frontispiece { grid-template-columns:minmax(0,.88fr) minmax(0,1.12fr); gap:9px }
-  .course-stop { justify-content:center; gap:3px }
-  .course-stop .islet { width:clamp(75px,11vw,100px) }
+  .course-stop { grid-template-columns:clamp(45px,6.3vw,66px) minmax(0,1fr); gap:7px; padding:6px }
+  .course-stop .islet { width:100% }
   .course-stop>svg { display:none }
+  .station-label { grid-template-columns:auto minmax(0,1fr); gap:6px; padding-inline:7px }
+  .station-label svg { display:none }
 }
 @media (max-width:740px) {
   .wordmark .emblem { width:28px; height:28px; margin-right:6px }
-  .departure { --dock:auto }
-  .frontispiece { display:flex; flex-direction:column; padding:22px var(--gutter) 14px; gap:20px }
+  .departure { --dock:149px }
+  .frontispiece { display:flex; flex-direction:column; padding:22px var(--gutter) 14px; gap:20px; justify-content:space-evenly }
   .opening { width:100%; text-align:center; order:0 }
   .chapter-line { display:flex; justify-content:center; font-size:10px }
   .chapter-line span { display:none }
@@ -211,37 +271,41 @@
   .start-quest { padding-inline:15px; min-height:44px; gap:9px }
   .map-link { min-height:44px }
   .network-hero { order:1; width:min(100%,470px); padding:0 }
-  .station-label { padding:4px 6px; gap:5px }
+  .network-station { --station-x:3%; width:44%; padding-block:3px }
+  .network-station.theme-css,.network-station.theme-python { --station-x:53% }
+  .network-station.theme-javascript { --station-x:3% }
+  .station-label { grid-template-columns:auto minmax(0,1fr); padding:5px 6px; gap:5px; min-height:44px }
   .station-name { font-size:13px }
-  .station-name small { font-size:8px }
-  .station-number { font-size:9px }
-  .station-model { width:78% }
+  .station-name small { font-size:10px }
+  .station-number { font-size:10px }
+  .station-model { width:82% }
   .station-label svg { display:none }
-  .network-plane { aspect-ratio:640/475 }
-  .network-caption { padding:6px; font-size:9px }
-  .network-footer { padding:5px 6px; font-size:8px }
+  .network-plane { aspect-ratio:auto; height:clamp(250px,74vw,350px) }
+  .network-caption { padding:7px 6px; font-size:10px }
+  .network-footer { padding:6px; font-size:10px }
   .network-map { width:min(94vw,530px); margin:10px auto }
-  .course-rail { min-height:auto; gap:5px 0; padding:8px 0 14px }
-  .course-stop { min-height:56px; padding:2px; gap:5px }
-  .course-stop .islet { width:clamp(46px,16vw,76px) }
-  .stop-label strong { font-size:clamp(12px,3.4vw,16px) }
+  .course-rail { min-height:var(--dock); grid-template-columns:repeat(2,minmax(0,1fr)); gap:6px; padding:8px 0 14px }
+  .course-stop { grid-template-columns:clamp(40px,12vw,60px) minmax(0,1fr); min-height:60px; padding:4px; gap:6px; text-align:left; border-color:var(--edge) }
+  .course-stop .islet { width:100% }
+  .course-stop>svg { display:none }
+  .stop-label small { font-size:10px }
+  .stop-label strong { font-size:clamp(12px,3.4vw,16px); white-space:normal }
   .world-portrait .islet { width:100% }
 }
 @media (max-width:360px) {
   .app-shell { --gutter:12px }
-  .station-name { font-size:11px }
-  .station-name small { font-size:7px }
+  .station-label { min-height:56px }
+  .station-name { font-size:12px }
+  .station-name small { font-size:10px }
   .network-caption,.network-footer { letter-spacing:.07em }
 }
-.app-shell[data-paused=true] .network-plane {
-  transform:none; transition:none;
-}
+.app-shell[data-paused=true] :is(.network-lines,.station-model,.station-model .world-model,.course-stop .world-model) { transform:none; transition:none }
 @media (prefers-reduced-motion:reduce) {
   html { scroll-behavior:auto }
   .app-shell *, .app-shell *::before,.app-shell *::after {
     animation:none !important; transition:none !important;
   }
-  .network-plane { transform:none }
+  :is(.network-lines,.station-model,.station-model .world-model,.course-stop .world-model) { transform:none !important }
 }
 
 /* The editor keeps its exact geometry and syntax mirror; paper-mode ink
@@ -295,11 +359,20 @@
 }
 .skip-link:not(:focus) { clip-path:inset(50%); }
 @media (prefers-reduced-motion:no-preference) {
-  .network-hero .station-model { animation:model-arrival .58s var(--flow) backwards }
-  .network-hero .theme-css .station-model { animation-delay:.08s }
-  .network-hero .theme-javascript .station-model { animation-delay:.16s }
-  .network-hero .theme-python .station-model { animation-delay:.24s }
-  @keyframes model-arrival { from { opacity:0; transform:translateY(11px) } }
+  /* One short entrance; all hit areas and dimensions are present immediately. */
+  .world-network { animation:atlas-ink-in .38s var(--flow) both }
+  .route-segment { animation:route-draw .72s var(--flow) both; stroke-dasharray:100; stroke-dashoffset:0 }
+  .route-css,.route-javascript { animation-delay:.08s }
+  .route-python { animation-delay:.14s }
+  .world-network .station-model .world-model { animation:model-arrival .48s var(--flow) backwards }
+  .world-network .theme-css .station-model .world-model { animation-delay:.07s }
+  .world-network .theme-javascript .station-model .world-model { animation-delay:.14s }
+  .world-network .theme-python .station-model .world-model { animation-delay:.21s }
+  .station-label { animation:atlas-ink-in .45s .08s var(--flow) backwards }
+  .course-rail { animation:atlas-ink-in .48s .1s var(--flow) backwards }
+  @keyframes atlas-ink-in { from { opacity:.2 } }
+  @keyframes route-draw { from { stroke-dashoffset:100 } }
+  @keyframes model-arrival { from { opacity:.15; transform:translateY(7px) } }
 }
 @media (min-width:1025px) and (max-height:700px) {
   .mission-page .mission-workspace:not(.starter-workspace) .code-zone { padding:13px; }

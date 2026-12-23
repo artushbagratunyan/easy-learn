@@ -4,18 +4,17 @@ import WorldModel from "./WorldModel.jsx";
 import { Icon } from "./Signs.jsx";
 
 const stations = [
-  { slug: "html", name: "HTML", detail: "Структура", number: "01" },
-  { slug: "css", name: "CSS", detail: "Стиль", number: "02" },
-  { slug: "javascript", name: "JavaScript", detail: "Логика", number: "03" },
-  { slug: "python", name: "Python", detail: "Программы", number: "04" }
+  { slug: "html", name: "HTML Island", detail: "Структура", number: "01" },
+  { slug: "css", name: "CSS Kingdom", detail: "Стиль", number: "02" },
+  { slug: "javascript", name: "JavaScript City", detail: "Логика", number: "03" },
+  { slug: "python", name: "Python Universe", detail: "Программы", number: "04" }
 ];
 
-// Pointer movement changes only one transform (no React renders or layout
-// on each input). The media query and pause switch share the existing controls.
-function useCamera(enabled) {
+// Move the decorative artwork, not the links or their hit areas. One rAF
+// coalesces pointer input without React renders. Touch stays completely still.
+function useCamera() {
   const ref = useRef(null);
   useEffect(() => {
-    if (!enabled) return;
     const stage = ref.current;
     const query = matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)");
     let frame = 0;
@@ -31,26 +30,30 @@ function useCamera(enabled) {
     }
     const reset = () => queue(0, 0);
     function move(event) {
-      if (!query.matches || stage.closest('[data-paused="true"]')) return reset();
+      if (event.pointerType !== "mouse" || !query.matches || stage.closest('[data-paused="true"]')) return reset();
       const bounds = stage.getBoundingClientRect();
-      queue(((event.clientX - bounds.left) / bounds.width - .5) * 14,
-        ((event.clientY - bounds.top) / bounds.height - .5) * 10);
+      queue(((event.clientX - bounds.left) / bounds.width - .5) * 9,
+        ((event.clientY - bounds.top) / bounds.height - .5) * 7);
     }
     stage.addEventListener("pointermove", move, { passive: true });
     stage.addEventListener("pointerleave", reset);
+    stage.addEventListener("pointercancel", reset);
+    window.addEventListener("blur", reset);
     query.addEventListener("change", reset);
     return () => {
       stage.removeEventListener("pointermove", move);
       stage.removeEventListener("pointerleave", reset);
+      stage.removeEventListener("pointercancel", reset);
+      window.removeEventListener("blur", reset);
       query.removeEventListener("change", reset);
       cancelAnimationFrame(frame);
     };
-  }, [enabled]);
+  }, []);
   return ref;
 }
 
 export default function WorldNetwork({ tracks, compact = false }) {
-  const stage = useCamera(compact);
+  const stage = useCamera();
   const published = new Map(tracks.map(track => [track.slug, track]));
   return <div className={'world-network' + (compact ? ' network-hero' : ' network-map')} ref={stage}>
     <div className="network-caption"><span><i/> ATLAS / 04</span><span>КАРТА ЗНАНИЙ</span></div>
@@ -62,8 +65,11 @@ export default function WorldNetwork({ tracks, compact = false }) {
           <path d="M32 152v116m298 34v116m278-258v116"/>
         </g>
         <g className="network-route">
-          <path d="M150 118v43l170 85 165-83v-45M320 246v30l-135 68m135-68 165 82"/>
-          <path d="M150 118v43l170 85 165-83v-45M320 246v30l-135 68m135-68 165 82" className="route-dash"/>
+          <path d="M320 246v30" className="route-trunk"/>
+          <path d="M320 246 170 171v-53" pathLength="100" className="route-segment route-html"/>
+          <path d="M320 246 490 161v-43" pathLength="100" className="route-segment route-css"/>
+          <path d="M320 276 170 351" pathLength="100" className="route-segment route-javascript"/>
+          <path d="M320 276 490 361" pathLength="100" className="route-segment route-python"/>
           <path d="m320 235 12 6v12l-12 6-12-6v-12z" className="route-junction"/>
         </g>
       </svg>
