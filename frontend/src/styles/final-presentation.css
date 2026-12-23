@@ -21,8 +21,6 @@
 .wordmark { color:var(--ink); gap:0; white-space:nowrap }
 .wordmark span { color:var(--brand-accent) }
 .wordmark .emblem { width:34px; height:34px; margin-right:8px; color:var(--ink) }
-.emblem-route { stroke:var(--brand-accent) }
-.emblem-route-end { fill:var(--brand-accent) }
 .wordmark:hover .emblem { transform:translateY(-2px) }
 .instrument:hover { background:color-mix(in srgb,var(--brand-accent) 12%,transparent) }
 .journey-nav .active::after { background:var(--brand-accent); border-radius:1px }

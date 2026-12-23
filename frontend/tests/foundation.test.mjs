@@ -38,7 +38,11 @@ function render(path) {
 test("home and world list expose real navigation and first exercise", () => {
   const home = render("/");
   assert.match(home, /Миры <em>кода<\/em>/);
-  assert.match(home, /class="emblem-route"/);
+  assert.match(home, /class="emblem" src="\/favicon\.svg"/);
+  for (const mark of ["html5", "css3", "javascript", "python"]) {
+    assert.equal((home.match(new RegExp('href="/adventure/marks/' + mark + '\\.svg"', 'g')) || []).length, 2,
+      'branded model rendered on the map and in the dock: ' + mark);
+  }
   assert.doesNotMatch(home, /adventure\/portal\.webp/);
   assert.ok(home.includes('href="/missions/html-01"'));
   for (const path of ["/", "/worlds"]) {

@@ -19,13 +19,8 @@ export function Icon({ name, size = 20 }) {
 }
 
 export function Emblem() {
-  return <svg className="emblem" aria-hidden="true" viewBox="0 0 40 40" fill="none">
-    {/* Open brackets form a rising path; the four steps suggest four worlds. */}
-    <path d="M16 5H10L3 12v16l7 7h6v-6h-4l-3-3V14l3-3h4z" fill="currentColor"/>
-    <path d="M24 5h6l7 7v16l-7 7h-6v-6h4l3-3V14l-3-3h-4z" fill="currentColor"/>
-    <path className="emblem-route" d="M13 25h6v-6h7v-6" strokeWidth="4" strokeLinecap="square" strokeLinejoin="miter"/>
-    <path className="emblem-route-end" d="M24 11h6v6h-6z"/>
-  </svg>;
+  // The same compact EL mark is used in the wordmark and the browser tab.
+  return <img className="emblem" src="/favicon.svg" alt="" aria-hidden="true" width="40" height="40" />;
 }
 
 export const artName = slug => slug === 'javascript' ? 'js' : slug;

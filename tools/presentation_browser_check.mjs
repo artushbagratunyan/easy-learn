@@ -64,6 +64,22 @@ const screenshots = async (label) => {
 try {
   await page.goto(base);
   await readyHome();
+  // Brand artwork is local, available, and present in both sets of world models.
+  const logo = page.locator('.wordmark .emblem');
+  await page.waitForFunction(() => {
+    const img = document.querySelector('.wordmark .emblem');
+    return img?.complete && img.naturalWidth > 0;
+  });
+  assert.equal(await logo.getAttribute('src'), '/favicon.svg');
+  for (const mark of ['html5','css3','javascript','python']) {
+    const src = '/adventure/marks/' + mark + '.svg';
+    assert.equal(await page.locator('.network-hero image[href="' + src + '"]').count(), 1);
+    assert.equal(await page.locator('.course-rail image[href="' + src + '"]').count(), 1);
+    const response = await page.request.get(base + src);
+    assert.ok(response.ok(), src);
+    assert.match(response.headers()['content-type'], /image\/svg\+xml/);
+  }
+  results.push('local logo and all four language marks: PASS');
   await theme('dark');
   // Pointer response, reset and theme persistence are actual UI behavior.
   const network = page.locator('.network-hero');
