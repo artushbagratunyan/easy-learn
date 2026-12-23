@@ -13,6 +13,8 @@ const errors = [], results = [];
 const base = process.env.PRESENTATION_BASE || 'http://127.0.0.1:5173';
 const page = await browser.newPage({ viewport: { width: 1366, height: 594 } });
 page.on('pageerror', error => errors.push(error.message));
+let attemptPosts = 0;
+page.on('request', req => { if (req.method() === 'POST' && /\/api\/challenges\/[^/]+\/attempts\/$/.test(new URL(req.url()).pathname)) attemptPosts++; });
 page.setDefaultTimeout(15000);
 
 const home = async () => {
@@ -147,12 +149,41 @@ try {
     await input.waitFor();
     const check = page.getByRole('button', { name: 'Проверить решение', exact: true });
     await check.waitFor();
+    await theme(id === 'html-01' || id === 'javascript-01' ? 'light' : 'dark');
+    const hint = page.locator('.editor-actions .hint-trigger');
+    assert.equal(await hint.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('.mission-hints li').count(), 0);
     await check.click();
     await page.locator('.check-feedback').waitFor();
-    results.push(id + ': starter rejected');
+    assert.equal(await page.locator('.mission-confetti, .mission-validated, .mission-hints li').count(), 0);
+    results.push(id + ': starter rejected without automatic hints or celebration');
+    const beforeHints = attemptPosts;
+    await hint.click();
+    assert.equal(await hint.getAttribute('aria-expanded'), 'true');
+    assert.equal(await page.locator('.mission-hints li').count(), 1);
+    const nextHint = page.getByRole('button', { name:'Следующая подсказка' });
+    if (await nextHint.isVisible()) {
+      await nextHint.click();
+      assert.equal(await page.locator('.mission-hints li').count(), 2);
+    }
+    const revealed = await page.locator('.mission-hints li').count();
+    if (id === 'html-01') await page.screenshot({path:out+'/html-hints.png',fullPage:true});
+    await hint.click();
+    assert.equal(await page.locator('.mission-hints li').count(), 0);
+    await hint.click();
+    assert.equal(await page.locator('.mission-hints li').count(), revealed);
+    assert.equal(attemptPosts, beforeHints, 'opening hints must not submit code');
     await input.fill(solution);
     await check.click();
     await page.locator('.check-success').waitFor();
+    assert.equal(await page.locator('.mission-validated').count(), 2);
+    assert.equal(await hint.getAttribute('aria-expanded'), 'false');
+    assert.equal(await page.locator('.mission-confetti i').count(), 28);
+    assert.equal(await page.locator('.mission-confetti').isVisible(), true);
+    if (id === 'html-01' || id === 'css-01') {
+      await page.waitForTimeout(360);
+      await page.screenshot({path:out+'/'+id+'-celebration.png',fullPage:true});
+    }
     await page.getByText('Эта версия миссии завершена.', { exact: false }).waitFor();
     if (id === 'css-01') {
       assert.equal(await page.locator('.portal-sample').evaluate(el => getComputedStyle(el).backgroundColor), 'rgb(139, 92, 246)');
@@ -160,10 +191,17 @@ try {
     }
     if (id === 'javascript-01') assert.match(await page.locator('.console-preview pre').innerText(), /Привет, JavaScript!/);
     if (id === 'python-01') assert.match(await page.locator('.console-preview pre').innerText(), /Привет, Python!/);
+    await page.locator('.mission-confetti').waitFor({state:'detached',timeout:3500});
+    assert.equal(await page.locator('.mission-validated').count(), 2);
     await screenshots(id + '-success');
+    if (id === 'html-01') {
+      await input.fill(solution + ' ');
+      assert.equal(await page.locator('.mission-confetti, .mission-validated').count(), 0);
+    }
     await page.reload();
     await page.getByText('Эта версия миссии завершена.', { exact: false }).waitFor();
-    results.push(id + ': success, real navigation, completion persisted');
+    assert.equal(await page.locator('.mission-confetti, .mission-validated').count(), 0, 'reload does not replay celebration');
+    results.push(id + ': progressive hints, accepted result, one-shot confetti, completion persisted');
   }
 
   for (const [width,height] of [[1920,1080],[1366,594],[1366,768],[768,1024],[390,844],[320,640]]) {
@@ -226,8 +264,15 @@ try {
   assert.equal(await reduced.locator('.route-segment').first().evaluate(el => getComputedStyle(el).animationName), 'none');
   await reduced.locator('.network-hero').hover();
   assert.equal(await reduced.locator('.network-lines').evaluate(el => getComputedStyle(el).transform), 'none');
+  await reduced.getByRole('link',{name:'Начать с HTML'}).click();
+  await reduced.getByRole('button',{name:'Начать гостевую сессию'}).click();
+  await reduced.getByRole('textbox').fill(solutions['html-01']);
+  await reduced.getByRole('button',{name:'Проверить решение',exact:true}).click();
+  await reduced.locator('.check-success').waitFor();
+  assert.equal(await reduced.locator('.mission-confetti').isVisible(), false);
+  assert.equal(await reduced.locator('.mission-validated').count(), 2);
   await reduced.close();
-  results.push('prefers-reduced-motion: PASS');
+  results.push('prefers-reduced-motion: no confetti, persistent green success feedback');
   assert.deepEqual(errors, []);
   await writeFile(out+'/browser-results.json', JSON.stringify({ results, errors },null,2));
   console.log(results.join('\n'));

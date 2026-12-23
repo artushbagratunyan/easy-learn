@@ -1,0 +1,100 @@
+/* Visible, keyboard-accessible hints next to the actual code check. */
+.mission-page .editor-actions .hint-trigger {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 7px;
+  color: var(--accent);
+  border-color: color-mix(in srgb, var(--accent) 60%, var(--edge));
+  white-space: nowrap;
+}
+.mission-page .hint-trigger svg { flex: none; }
+.mission-page .hint-trigger[aria-expanded="true"] {
+  background: color-mix(in srgb, var(--accent) 11%, var(--panel));
+}
+.mission-page .mission-hints.hint-panel {
+  display: grid;
+  grid-template-columns: minmax(0,1fr);
+  gap: 10px;
+  margin-top: 12px;
+  padding: 12px;
+  border: 1px solid var(--edge-strong);
+  border-left: 3px solid var(--accent);
+  border-radius: 8px;
+  background: var(--panel-raised);
+}
+.mission-page .mission-hints.hint-panel[hidden] { display: none; }
+.mission-page .hint-panel-heading { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.mission-page .hint-panel-heading h3 { margin: 0; font-size: 14px; color: var(--ink); }
+.mission-page .hint-panel-heading span, .mission-page .hint-end { color: var(--muted); font-size: 12px; }
+.mission-page .hint-panel ol { margin: 0; padding-inline-start: 21px; order: 0; }
+.mission-page .hint-panel li { margin: 5px 0; }
+.mission-page .hint-panel .content-text p { margin: 0; font-size: 14px; line-height: 1.55; color: var(--text); }
+.mission-page .hint-panel .hint-next { align-self: start; justify-self: start; margin: 0; min-height: 36px; }
+.mission-page .hint-panel .hint-end { margin: 0; }
+
+/* Green state persists only while the displayed code has a current accepted
+   result. The decorative burst is finite and doesn't move any click target. */
+.mission-page .mission-workspace .mission-validated {
+  border-color: var(--green);
+  box-shadow: 0 0 0 1px color-mix(in srgb, var(--green) 25%, transparent),
+    0 0 22px color-mix(in srgb, var(--green) 23%, transparent);
+}
+.mission-page .mission-workspace .mission-scene-success {
+  border-width: 1px;
+  border-color: var(--green);
+  box-shadow: 0 0 20px color-mix(in srgb, var(--green) 35%, transparent);
+}
+.mission-page .mission-workspace .mission-scene-success::after {
+  background: radial-gradient(ellipse at 50% 32%, color-mix(in srgb, var(--green) 25%, transparent), transparent 65%),
+    linear-gradient(0deg,#081020c9,transparent 70%);
+}
+.app-shell .mission-page .mission-scene-success .island-beacon {
+  top: 10px; right: 10px; left: auto;
+  width: 40px; height: 40px; border-radius: 50%;
+  color: #fff; background: #168449; font-size: 25px; font-weight: 800;
+  box-shadow: 0 0 18px color-mix(in srgb, var(--green) 65%, transparent);
+}
+.mission-page .code-zone .check-success {
+  display: flex; align-items: center; gap: 10px;
+  border: 1px solid color-mix(in srgb,var(--green) 70%,var(--edge));
+  background: color-mix(in srgb,var(--green) 12%,var(--panel));
+  color: var(--green) !important; line-height: 1.5;
+}
+.mission-page .success-checkmark {
+  flex: 0 0 27px; width: 27px; height: 27px; border-radius: 50%;
+  display: grid; place-items: center; color: #fff; background: #168449;
+  font-size: 17px; font-weight: 800;
+}
+.mission-confetti {
+  position: absolute; inset: 0; z-index: 3;
+  overflow: hidden; pointer-events: none;
+}
+.mission-confetti i {
+  position: absolute; left: 50%; top: 46%; width: 7px; height: 11px;
+  border-radius: 1px; background: var(--burst-color); opacity: 0;
+  animation: mission-confetti-burst 1.45s cubic-bezier(.16,.78,.35,1) var(--burst-delay) both;
+}
+.mission-confetti i:nth-child(3n) { width: 8px; height: 8px; border-radius: 50%; }
+@keyframes mission-confetti-burst {
+  0% { opacity: 0; transform: translate3d(0,0,0) rotate(0) scale(.5); }
+  8% { opacity: 1; }
+  35% { opacity: 1; transform: translate3d(calc(var(--burst-x) * .72),var(--burst-rise),0) rotate(calc(var(--burst-spin) * .42)) scale(1); }
+  76% { opacity: .95; }
+  100% { opacity: 0; transform: translate3d(var(--burst-x),var(--burst-fall),0) rotate(var(--burst-spin)) scale(.8); }
+}
+.app-shell[data-paused=true] .mission-confetti { display: none; }
+@media (prefers-reduced-motion: reduce) {
+  .mission-confetti { display: none; }
+}
+
+/* Keep the primary action on one line in the narrower three-column missions. */
+.mission-page .editor-actions > .button-primary { min-width: max-content; white-space: nowrap; }
+.reset-label-short { display: none; }
+.mission-workspace:not(.starter-workspace) .reset-label-full { display: none; }
+.mission-workspace:not(.starter-workspace) .reset-label-short { display: inline; }
+@media (max-width:600px) {
+  .mission-page .editor-actions > .button-primary { min-width: 100%; white-space: normal; }
+  .mission-page .reset-label-full { display: none; }
+  .mission-page .reset-label-short { display: inline; }
+}
