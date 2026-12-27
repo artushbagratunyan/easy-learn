@@ -1,7 +1,7 @@
 // Live API checks: no fabricated success, progress or fallback fixtures.
 import assert from 'node:assert/strict';
 import { chromium, firefox } from '../frontend/node_modules/playwright/index.mjs';
-import { existsSync, readdirSync } from 'node:fs';
+import { existsSync } from 'node:fs';
 import { mkdir, writeFile } from 'node:fs/promises';
 import path from 'node:path';
 
@@ -19,9 +19,8 @@ const solutions = {
 // Desktop sandbox LOCALAPPDATA may differ from the user's installed browser cache.
 const cache = process.platform === 'win32' && process.env.USERPROFILE
   ? path.join(process.env.USERPROFILE, 'AppData', 'Local', 'ms-playwright') : null;
-const cachedFirefox = cache && existsSync(cache) ? readdirSync(cache)
-  .filter(name => /^firefox-\d+$/.test(name)).sort((a, b) => Number(b.slice(8)) - Number(a.slice(8)))
-  .map(name => path.join(cache, name, 'firefox', 'firefox.exe')).find(existsSync) : undefined;
+const expectedFirefoxBuild = path.basename(path.dirname(path.dirname(firefox.executablePath())));
+const cachedFirefox = cache ? path.join(cache, expectedFirefoxBuild, 'firefox', 'firefox.exe') : undefined;
 const firefoxPath = process.env.FINAL_SPRINT_FIREFOX_PATH || (existsSync(firefox.executablePath()) ? undefined : cachedFirefox);
 const engines = [
   ['chromium', chromium, { executablePath: process.env.WAVE21_CHROMIUM_PATH || undefined }],

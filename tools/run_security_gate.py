@@ -88,10 +88,15 @@ def main():
                 env['PRESENTATION_SCREENSHOTS'] = str(ROOT / '.wave30-qa/final-sprint/presentation')
                 subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
                 subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
+                browser_failures = []
                 for browser_name in ('chromium', 'firefox', 'edge'):
                     subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
                     env['FINAL_SPRINT_BROWSER'] = browser_name
-                    subprocess.run(['node', 'tools/final_sprint_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
+                    result = subprocess.run(['node', 'tools/final_sprint_browser_check.mjs'], cwd=ROOT, env=env, timeout=240)
+                    if result.returncode:
+                        browser_failures.append(browser_name)
+                if browser_failures:
+                    raise RuntimeError('Final sprint browser checks failed: ' + ', '.join(browser_failures))
             marker = b'wave31-learner-code-sentinel'
             for file in Path(temp).iterdir():
                 if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
