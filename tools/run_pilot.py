@@ -75,7 +75,22 @@ def prepare():
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--lan-host', type=private_host, help='Bind Vite only to this private adapter IPv4.')
+    parser.add_argument('--stop', action='store_true', help='Ask the dedicated launcher to stop its own children.')
     args = parser.parse_args()
+    if args.stop:
+        if args.lan_host:
+            parser.error('--stop cannot be combined with --lan-host')
+        if RUNTIME.resolve() != RUNTIME:
+            raise RuntimeError('Invalid pilot runtime path.')
+        if not RUNTIME.is_dir():
+            print('No dedicated pilot runtime exists.')
+            return
+        request = RUNTIME / 'stop.request'
+        if request.is_symlink() or request.is_junction() or (request.exists() and request.stat().st_nlink > 1):
+            raise RuntimeError('Invalid pilot stop request path.')
+        request.write_text('stop\n', encoding='ascii')
+        print('Stop requested for the dedicated pilot launcher; no unrelated PIDs are touched.')
+        return
     if sys.version_info < (3, 14):
         parser.error('Python 3.14 is required.')
     node = shutil.which('node')
@@ -86,6 +101,11 @@ def main():
     for address, port in (('127.0.0.1', 8000), (host, 5173)):
         with socket.socket() as probe:
             probe.bind((address, port))  # Refuse other apps before migrations or writes.
+    stop_request = RUNTIME / 'stop.request'
+    if stop_request.exists():
+        if stop_request.resolve() != stop_request or stop_request.stat().st_nlink > 1:
+            raise RuntimeError('Invalid pilot stop request path.')
+        stop_request.unlink()  # Stale request, only after proving no old server owns the ports.
     env = prepare()
     children, handles = [], []
     base = f'http://{host}:5173'
@@ -125,6 +145,12 @@ def main():
         print(f'Dedicated DB: {RUNTIME / "pilot.sqlite3"}', flush=True)
         print('6 missions. Human acceptance remains NOT RUN until your report. Ctrl+C stops owned servers.', flush=True)
         while True:
+            if stop_request.exists():
+                if stop_request.resolve() != stop_request or not stop_request.is_file():
+                    raise RuntimeError('Invalid pilot stop request path.')
+                stop_request.unlink()
+                print('Stopping owned pilot servers...', flush=True)
+                break
             if any(child.poll() is not None for child in children):
                 raise RuntimeError('An owned pilot server exited during acceptance.')
             time.sleep(1)
