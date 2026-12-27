@@ -1,0 +1,151 @@
+"""Serve the six-mission pilot with a dedicated DB and an optional private LAN IP.
+
+Ctrl+C stops only this launcher's own Django/Vite children. No firewall changes.
+"""
+import argparse
+import ipaddress
+import json
+import os
+from pathlib import Path
+import re
+import shutil
+import socket
+import subprocess
+import sys
+import time
+import urllib.request
+
+from generate_django_secret import write_secret
+
+ROOT = Path(__file__).resolve().parents[1]
+RUNTIME = ROOT / '.wave30-qa' / 'final02' / 'human'
+MISSIONS = {'html-01': 2, 'html-02': 1, 'html-03': 1,
+            'css-01': 1, 'javascript-01': 1, 'python-01': 1}
+
+
+def private_host(value):
+    address = ipaddress.IPv4Address(value)
+    if not any(address in ipaddress.IPv4Network(network)
+               for network in ('10.0.0.0/8', '172.16.0.0/12', '192.168.0.0/16')):
+        raise argparse.ArgumentTypeError('Use the IPv4 address of a trusted private LAN adapter.')
+    return str(address)
+
+
+def source_sha():
+    git = ['git', '-c', f'safe.directory={ROOT.as_posix()}']
+    dirty = subprocess.check_output([*git, 'status', '--porcelain', '--untracked-files=normal',
+                                     '--', 'backend', 'frontend', 'tools'], cwd=ROOT, text=True)
+    if dirty.strip():
+        raise RuntimeError('Commit runtime/tool changes before acceptance so SHA identifies the running source.')
+    return subprocess.check_output([*git, 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
+
+
+def prepare():
+    if RUNTIME.resolve() != RUNTIME:
+        raise RuntimeError('Pilot directories must stay inside the dedicated runtime path.')
+    RUNTIME.mkdir(parents=True, exist_ok=True)
+    private = RUNTIME / '.private'
+    private.mkdir(mode=0o700, exist_ok=True)
+    key_file = private / '.env.pilot'
+    database = RUNTIME / 'pilot.sqlite3'
+    for location in (RUNTIME, private, key_file, database):
+        if location.is_symlink() or location.is_junction():
+            raise RuntimeError('Pilot paths must not be links or junctions.')
+    if database.exists() and database.stat().st_nlink > 1:
+        raise RuntimeError('The pilot DB must be a dedicated file.')
+    if key_file.exists() and key_file.stat().st_nlink > 1:
+        raise RuntimeError('The pilot key must be a dedicated file.')
+    try:
+        write_secret(key_file)
+    except FileExistsError:
+        pass
+    key = key_file.read_text(encoding='ascii').strip()
+    if not re.fullmatch(r'[A-Za-z0-9_-]{86}', key):
+        raise RuntimeError('Invalid pilot key; restore the dedicated pilot backup.')
+    env = {name: value for name, value in os.environ.items()
+           if not name.startswith(('DJANGO_', 'VITE_'))}
+    env.update(DJANGO_DEBUG='1', DJANGO_DB_PATH=str(database), DJANGO_SECRET_KEY=key,
+               DJANGO_SECRET_KEY_FALLBACKS='[]', DJANGO_ALLOWED_HOSTS='127.0.0.1,localhost')
+    for command in ('migrate', 'seed_learning_catalog', 'publish_wave31', 'publish_intro_missions'):
+        subprocess.run([sys.executable, 'manage.py', command], cwd=ROOT / 'backend', env=env,
+                       check=True, stdout=subprocess.DEVNULL)
+    return env
+
+
+def main():
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--lan-host', type=private_host, help='Bind Vite only to this private adapter IPv4.')
+    args = parser.parse_args()
+    if sys.version_info < (3, 14):
+        parser.error('Python 3.14 is required.')
+    node = shutil.which('node')
+    if not node or not (ROOT / 'frontend/node_modules/vite/bin/vite.js').is_file():
+        parser.error('Install the locked frontend dependencies with npm ci first.')
+    host = args.lan_host or '127.0.0.1'
+    sha = source_sha()
+    for address, port in (('127.0.0.1', 8000), (host, 5173)):
+        with socket.socket() as probe:
+            probe.bind((address, port))  # Refuse other apps before migrations or writes.
+    env = prepare()
+    children, handles = [], []
+    base = f'http://{host}:5173'
+    try:
+        commands = [
+            ([sys.executable, 'manage.py', 'runserver', '127.0.0.1:8000', '--noreload'], ROOT / 'backend'),
+            ([node, str(ROOT / 'frontend/node_modules/vite/bin/vite.js'), '--host', host,
+              '--port', '5173', '--strictPort'], ROOT / 'frontend'),
+        ]
+        for index, (command, cwd) in enumerate(commands):
+            log = (RUNTIME / f'server-{index}.log').open('w', encoding='utf-8')
+            handles.append(log)
+            children.append(subprocess.Popen(command, cwd=cwd, env=env, stdin=subprocess.DEVNULL,
+                            stdout=log, stderr=subprocess.STDOUT,
+                            creationflags=getattr(subprocess, 'CREATE_NO_WINDOW', 0)))
+        deadline = time.monotonic() + 45
+        opener = urllib.request.build_opener(urllib.request.ProxyHandler({}))
+        while True:
+            if any(child.poll() is not None for child in children):
+                raise RuntimeError(f'An owned pilot server exited; see {RUNTIME}.')
+            try:
+                with opener.open(base + '/api/health/', timeout=2) as response:
+                    if json.load(response) == {'status': 'ok'}:
+                        break
+            except OSError:
+                pass
+            if time.monotonic() >= deadline:
+                raise RuntimeError('Pilot health readiness timed out.')
+            time.sleep(.25)
+        for mission_id, version in MISSIONS.items():
+            with opener.open(base + f'/api/challenges/{mission_id}/', timeout=5) as response:
+                mission = json.load(response)
+                if (mission.get('id'), mission.get('content_version')) != (mission_id, version):
+                    raise RuntimeError(f'Unexpected pilot content: {mission_id}.')
+        print(f'PILOT READY: {base}/', flush=True)
+        print(f'Source SHA: {sha}', flush=True)
+        print(f'Dedicated DB: {RUNTIME / "pilot.sqlite3"}', flush=True)
+        print('6 missions. Human acceptance remains NOT RUN until your report. Ctrl+C stops owned servers.', flush=True)
+        while True:
+            if any(child.poll() is not None for child in children):
+                raise RuntimeError('An owned pilot server exited during acceptance.')
+            time.sleep(1)
+    except KeyboardInterrupt:
+        print('Stopping owned pilot servers...', flush=True)
+    finally:
+        for child in children:
+            if child.poll() is None:
+                child.terminate()
+        for child in children:
+            try:
+                child.wait(timeout=10)
+            except subprocess.TimeoutExpired:
+                child.kill()
+                child.wait(timeout=10)
+        for log in handles:
+            log.close()
+
+
+if __name__ == '__main__':
+    try:
+        main()
+    except (OSError, ValueError, RuntimeError, subprocess.CalledProcessError) as error:
+        sys.exit(f'Pilot: {error}')
