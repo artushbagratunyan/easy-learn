@@ -60,7 +60,7 @@ jobs:
   browser-security:
     name: Chromium security and Wave 2.1 regression
     runs-on: ubuntu-latest
-    timeout-minutes: 15
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
@@ -77,4 +77,4 @@ jobs:
         working-directory: frontend
       - run: npx --no-install playwright install --with-deps chromium
         working-directory: frontend
-      - run: python tools/run_security_gate.py --wave21
+      - run: python tools/run_security_gate.py --final-sprint
