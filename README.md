@@ -4,6 +4,16 @@
 
 ## Состояние проекта
 
+**FINAL-02 — приёмка пилота и проект контента.** PR #40 слит в dev по
+отдельному разрешению COUnT; runtime остаётся 6/29. Локальный показ:
+`.\.venv\Scripts\python.exe tools/run_pilot.py` (Ctrl+C останавливает его серверы).
+Физический Android и независимая понятность не подтверждаются автоматикой.
+[Приёмка/команды/форма дефектов](docs/final-sprint/05-pilot-acceptance.md) ·
+[проект 29 миссий](docs/final-sprint/06-content-contract.md) ·
+[HTML-04 для утверждения](docs/final-sprint/07-html-04-specification.md) ·
+[два объёма поставки](docs/final-sprint/08-release-scope.md).
+Новые учебные цели и HTML-04 не утверждены и не опубликованы.
+
 **Актуальный срез FINAL-01 (27.12.2026).** На исходном `8bc43c3` ветки
 `main`, `dev` и `feature/presentation-v1` совпадают. Есть шесть проверяемых
 runtime-миссий: HTML-01/02/03 и вводные CSS-01/JavaScript-01/Python-01.
