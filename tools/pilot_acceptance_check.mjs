@@ -25,7 +25,7 @@ try {
   page.on('pageerror', error => errors.push(error.message));
   let posts = 0;
   page.on('request', request => { if (request.method() === 'POST' && /\/attempts\/$/.test(new URL(request.url()).pathname)) posts++; });
-  const normalize = text => text.replace(/\s+/g, ' ').trim();
+  const normalize = text => text.replace(/`/g, '').replace(/\s+/g, ' ').trim();
   const openFromWorld = async id => {
     const slug = id.slice(0, -3);
     await page.goto(base);
