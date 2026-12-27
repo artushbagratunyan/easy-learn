@@ -8,7 +8,19 @@
 
 ## 1. Идея проекта / Product idea
 
-### Wave 3.0 — актуальная граница реализации (09.12.2026)
+### Текущая реализация — FINAL-01, 27.12.2026
+
+Реализованы гостевая DB session, Attempt/Completion/replay и server-authoritative
+versioned progress. Каталог после seed + publish_wave31 + publish_intro_missions
+содержит HTML-01/v2, HTML-02/03/v1 и CSS/JavaScript/Python-01/v1.
+HTML preview сохраняет пустой sandbox и строгий CSP. Intro CSS принимает только
+ограниченные свойства; JS — одну литеральную console.log, Python — AST одной
+print-команды. Это проверка данных, без исполнения произвольных программ.
+Аккаунты, награды, полноценные runners и остальные 23 миссии не реализованы.
+[Фактическая матрица](docs/final-sprint/02-mission-readiness-matrix.md) и
+[план релиза](docs/final-sprint/03-release-roadmap.md) уточняют старые этапы ниже.
+
+### Wave 3.0 — историческая граница реализации (09.12.2026)
 
 `html-01` v2 «Первые слова» заменяет старый документный маяк одним fragment
 упражнением p/div. Полный новый порядок HTML и происхождение материала:

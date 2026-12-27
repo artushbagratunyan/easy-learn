@@ -4,12 +4,25 @@
 
 ## Состояние проекта
 
+**Актуальный срез FINAL-01 (27.12.2026).** На исходном `8bc43c3` ветки
+`main`, `dev` и `feature/presentation-v1` совпадают. Есть шесть проверяемых
+runtime-миссий: HTML-01/02/03 и вводные CSS-01/JavaScript-01/Python-01.
+Это гостевой пилот; 23 из 29 миссий ещё не реализованы, аккаунтов и наград нет.
+Presentation V1 уже интегрирована. Ниже сохранены исторические статусы волн;
+актуальные факты, ограничения и следующие этапы — в
+[аудите FINAL-01](docs/final-sprint/01-repository-audit.md),
+[матрице 29 миссий](docs/final-sprint/02-mission-readiness-matrix.md),
+[roadmap](docs/final-sprint/03-release-roadmap.md) и
+[отчёте проверок](docs/final-sprint/04-validation-report.md).
+Wave 3.1 не закрыта без независимой приёмки, публичный релиз не разрешён.
+
 **Wave 3.1 — серверный прогресс, техническая поставка на ревью.**
 Гостевые сессии, Attempt/Completion, версионный unlock, валидаторы html-02/03
 и команда публикации интегрированы в `dev`. На одноразовой SQLite проверены
 публикация HTML-02/03, последовательное открытие миссий и сохранение серверного
 прогресса после перезагрузки. Это не означает публикацию в staging/production.
-Полный Chromium CI, ручная приёмка и решение COUnT о merge остаются отдельными этапами.
+Chromium CI исходного SHA подтверждён в FINAL-01; независимая ручная приёмка
+и решение COUnT о следующем merge остаются отдельными этапами.
 [Отчёт QA](docs/wave-3.1-integration-qa.md) · [Эксплуатация и retention](docs/security/wave-3.1-operations.md).
 
 **Wave 3.0 — Learning Reset: Completed, внутренний milestone (09.12.2026).**
@@ -33,7 +46,7 @@ COUnT подтвердил визуальную приёмку обновлён�
 
 Wave 1 закрыта решением COUnT как внутренний технический milestone. React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. В Wave 2 для `html-01` реализованы HTML-редактор, изолированный preview и серверная проверка. Для независимой frontend-разработки есть явный fixture-режим без проверки. Аккаунты и прогресс не реализованы. Browser security gate пройден в headless Chromium; физические устройства и оставшиеся браузеры по решению COUnT проверяются до публичного стабильного релиза. Итог — в [отчёте Wave 2](docs/wave-2-final-report.md).
 
-## Текущая организация работ — 18.12.2026
+## Историческая организация работ — 18.12.2026
 
 - **Активная интеграция — `dev`.** Wave 3.0 завершена как внутренний milestone и интегрирована в `dev`; `main` остаётся на Wave 2.1. PR `dev → main` не разрешён автоматически.
 - **Wave 3.1:** серверный Progress Engine, сохранение Attempt/Completion и прогресса после перезагрузки, публикация `html-02` и `html-03`. Контракт **согласован COUnT по предложениям Артуша**; [материалы html-02/03](docs/learning/wave-3.1/README.md) утверждены. Backend и миграции выполняет Артуш. Интеграция в `dev` подтверждена, независимая ручная приёмка ещё открыта; retention сохраняет минимальный Completion при удалении Attempt через 90 дней (nullable Attempt/SET_NULL).
@@ -65,6 +78,8 @@ $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_learning_catalog
 .\.venv\Scripts\python.exe manage.py publish_wave31
+.\.venv\Scripts\python.exe manage.py publish_intro_missions --dry-run
+.\.venv\Scripts\python.exe manage.py publish_intro_missions
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
@@ -145,6 +160,17 @@ HTML-примеры и стартовый код отображаются как
 экрана при работающих Django и API Vite на порту 5174 выполните из корня
 `node tools/wave21_browser_check.mjs`. При установленном Chrome задайте
 `WAVE21_CHROMIUM_PATH` на путь к `chrome.exe`.
+
+Полная повторяемая проверка FINAL-01: `python tools/run_security_gate.py --final-sprint`.
+Она создаёт одноразовую SQLite, запускает собственные серверы, проходит прежние
+security/HTTP gates, публикует вводные миссии и проверяет Presentation V1 и
+шесть миссий в доступных Chromium/Firefox/Edge. При необходимости задайте
+`WAVE2_CHROMIUM_PATH` и `WAVE21_CHROMIUM_PATH`. Недоступные дополнительные
+браузеры получают BLOCKED, проверки физического устройства этим не заменяются.
+Для Edge в другом каталоге задайте `FINAL_SPRINT_EDGE_PATH` на `msedge.exe`;
+для Firefox доступен `FINAL_SPRINT_FIREFOX_PATH`. Найденный и прошедший сценарий
+браузер получает PASS, отсутствующий или не запустившийся — BLOCKED.
+Локальные результаты и screenshots: `.wave30-qa/final-sprint/` (не коммитятся).
 
 ## Проверка телефона и планшета в LAN
 

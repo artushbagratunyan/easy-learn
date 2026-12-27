@@ -13,12 +13,44 @@ import urllib.request
 ROOT = Path(__file__).resolve().parents[1]
 
 
+def reset_rates_command(python):
+    return [python, 'manage.py', 'shell', '-c', 'from apps.learning.models import CheckRateWindow; CheckRateWindow.objects.all().delete()']
+
+
+def wait_for_health(port, children):
+    deadline = time.monotonic() + 45
+    while True:
+        if any(child.poll() is not None for child in children):
+            raise RuntimeError('An owned gate server exited before readiness.')
+        try:
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health/', timeout=2) as response:
+                if response.status == 200:
+                    return
+        except OSError:
+            pass
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f'Gate server on port {port} did not become ready.')
+        time.sleep(0.2)
+
+
+def restart_owned_backend(children, commands, handles, env):
+    # CatalogThrottle has a process-local cache separate from SQLite check rates.
+    # Isolate independent suites without changing either production limiter.
+    children[0].terminate()
+    children[0].wait(timeout=10)
+    command, cwd = commands[0]
+    children[0] = subprocess.Popen(command, cwd=cwd, env=env, stdout=handles[0],
+                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    wait_for_health(8000, children)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python', default=sys.executable)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--wave21', action='store_true')
     modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
+    modes.add_argument('--final-sprint', action='store_true', help='Include presentation, six-mission and available-browser checks.')
     args = parser.parse_args()
     python = str(Path(args.python).resolve())
     for port in (8000, 5174, 5175):
@@ -45,28 +77,16 @@ def main():
                 children.append(subprocess.Popen(command, cwd=cwd, env=env, stdout=log,
                                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL))
             for port in (8000, 5174, 5175):
-                deadline = time.monotonic() + 45
-                while True:
-                    if any(child.poll() is not None for child in children):
-                        raise RuntimeError('An owned gate server exited before readiness.')
-                    try:
-                        with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health/', timeout=2) as response:
-                            if response.status == 200:
-                                break
-                    except OSError:
-                        pass
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError(f'Gate server on port {port} did not become ready.')
-                    time.sleep(0.2)
+                wait_for_health(port, children)
             if not args.http_only:
                 subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
-            if args.wave21:
+            if args.wave21 or args.final_sprint:
                 subprocess.run(['node', 'tools/wave21_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
                 subprocess.run(['node', 'tools/wave30_ux_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
                 subprocess.run(['node', 'tools/wave31_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             # Each independent live HTTP suite starts with a fresh rate window.
             # This is the disposable test DB, after all browser checks have finished.
-            reset_rates = [python, 'manage.py', 'shell', '-c', 'from apps.learning.models import CheckRateWindow; CheckRateWindow.objects.all().delete()']
+            reset_rates = reset_rates_command(python)
             subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
             # HTTP concurrency exhausts the peer's check window; run after UI gates.
             env['WAVE_HTTP_BASE'] = 'http://127.0.0.1:5174'
@@ -74,6 +94,28 @@ def main():
             subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
             env['WAVE31_DISPOSABLE_GATE'] = '1'
             subprocess.run([python, 'tools/check_wave31_http.py'], cwd=ROOT, env=env, check=True, timeout=180)
+            if args.final_sprint:
+                # Keep the historical three-mission gates on their original catalog.
+                # Publish intro content only after those independent suites finish.
+                subprocess.run([python, 'manage.py', 'publish_intro_missions', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+                subprocess.run([python, 'manage.py', 'publish_intro_missions'], cwd=ROOT / 'backend', env=env, check=True)
+                env['PRESENTATION_BASE'] = 'http://127.0.0.1:5174'
+                env['PRESENTATION_DISPOSABLE_GATE'] = '1'
+                env['PRESENTATION_GATE_PYTHON'] = python
+                env['PRESENTATION_SCREENSHOTS'] = str(ROOT / '.wave30-qa/final-sprint/presentation')
+                subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                restart_owned_backend(children, commands, handles, env)
+                subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
+                browser_failures = []
+                for browser_name in ('chromium', 'firefox', 'edge'):
+                    subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                    restart_owned_backend(children, commands, handles, env)
+                    env['FINAL_SPRINT_BROWSER'] = browser_name
+                    result = subprocess.run(['node', 'tools/final_sprint_browser_check.mjs'], cwd=ROOT, env=env, timeout=240)
+                    if result.returncode:
+                        browser_failures.append(browser_name)
+                if browser_failures:
+                    raise RuntimeError('Final sprint browser checks failed: ' + ', '.join(browser_failures))
             marker = b'wave31-learner-code-sentinel'
             for file in Path(temp).iterdir():
                 if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
