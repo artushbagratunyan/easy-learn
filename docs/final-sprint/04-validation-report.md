@@ -96,6 +96,11 @@ Firefox из другого Playwright cache может быть несовме�
   read-budget с независимым новым гостем. В disposable runner добавлен явный
   reset только тестового rate window перед этим сценарием и вывод occupancy.
   Сам limiter (120 progress reads/min), API и клиентский retry не изменялись.
+- Occupancy hosted run подтвердил 120/120 read-запросов. После исправления
+  Presentation V1 прошла; следующий диагностический run выявил отдельный HTTP 429
+  каталога для html-03. CatalogThrottle хранит свой 120/min budget в памяти процесса.
+  Между независимыми наборами runner теперь перезапускает только свой Django
+  process, сохраняя disposable SQLite и прогресс. Лимитеры приложения не менялись.
 
 Список открытых release blockers и следующее задание — в [roadmap](03-release-roadmap.md).
 Наличие PASS технических gates не закрывает Wave 3.1 или весь проект.

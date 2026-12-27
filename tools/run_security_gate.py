@@ -17,6 +17,33 @@ def reset_rates_command(python):
     return [python, 'manage.py', 'shell', '-c', 'from apps.learning.models import CheckRateWindow; CheckRateWindow.objects.all().delete()']
 
 
+def wait_for_health(port, children):
+    deadline = time.monotonic() + 45
+    while True:
+        if any(child.poll() is not None for child in children):
+            raise RuntimeError('An owned gate server exited before readiness.')
+        try:
+            with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health/', timeout=2) as response:
+                if response.status == 200:
+                    return
+        except OSError:
+            pass
+        if time.monotonic() >= deadline:
+            raise TimeoutError(f'Gate server on port {port} did not become ready.')
+        time.sleep(0.2)
+
+
+def restart_owned_backend(children, commands, handles, env):
+    # CatalogThrottle has a process-local cache separate from SQLite check rates.
+    # Isolate independent suites without changing either production limiter.
+    children[0].terminate()
+    children[0].wait(timeout=10)
+    command, cwd = commands[0]
+    children[0] = subprocess.Popen(command, cwd=cwd, env=env, stdout=handles[0],
+                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL)
+    wait_for_health(8000, children)
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python', default=sys.executable)
@@ -50,19 +77,7 @@ def main():
                 children.append(subprocess.Popen(command, cwd=cwd, env=env, stdout=log,
                                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL))
             for port in (8000, 5174, 5175):
-                deadline = time.monotonic() + 45
-                while True:
-                    if any(child.poll() is not None for child in children):
-                        raise RuntimeError('An owned gate server exited before readiness.')
-                    try:
-                        with urllib.request.urlopen(f'http://127.0.0.1:{port}/api/health/', timeout=2) as response:
-                            if response.status == 200:
-                                break
-                    except OSError:
-                        pass
-                    if time.monotonic() >= deadline:
-                        raise TimeoutError(f'Gate server on port {port} did not become ready.')
-                    time.sleep(0.2)
+                wait_for_health(port, children)
             if not args.http_only:
                 subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             if args.wave21 or args.final_sprint:
@@ -89,10 +104,12 @@ def main():
                 env['PRESENTATION_GATE_PYTHON'] = python
                 env['PRESENTATION_SCREENSHOTS'] = str(ROOT / '.wave30-qa/final-sprint/presentation')
                 subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                restart_owned_backend(children, commands, handles, env)
                 subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
                 browser_failures = []
                 for browser_name in ('chromium', 'firefox', 'edge'):
                     subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                    restart_owned_backend(children, commands, handles, env)
                     env['FINAL_SPRINT_BROWSER'] = browser_name
                     result = subprocess.run(['node', 'tools/final_sprint_browser_check.mjs'], cwd=ROOT, env=env, timeout=240)
                     if result.returncode:
