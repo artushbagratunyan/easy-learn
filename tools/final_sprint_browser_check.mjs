@@ -36,6 +36,9 @@ for (const [name, engine, options] of engines.filter(([name]) => name === (proce
     continue;
   }
   let browser;
+  let page;
+  let phase = 'browser startup';
+  const transportErrors = [];
   try {
     browser = await engine.launch({ headless: true, ...options });
   } catch (error) {
@@ -44,15 +47,21 @@ for (const [name, engine, options] of engines.filter(([name]) => name === (proce
   }
   try {
     const context = await browser.newContext({ viewport: { width: 1366, height: 768 }, reducedMotion: 'reduce' });
-    const page = await context.newPage();
+    page = await context.newPage();
     page.setDefaultTimeout(12000);
     const errors = [];
     page.on('pageerror', error => errors.push(error.message));
+    page.on('response', response => {
+      if (response.status() >= 400 && new URL(response.url()).pathname.startsWith('/api/')) {
+        transportErrors.push({ path: new URL(response.url()).pathname, status: response.status() });
+      }
+    });
     await page.goto(`${base}/missions/html-03`);
     await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
     await page.getByText('Миссия закрыта.', { exact: false }).waitFor();
     assert.equal(await page.getByRole('textbox').count(), 0, 'locked editor hidden');
     for (const [id, solution] of Object.entries(solutions)) {
+      phase = id;
       await page.goto(`${base}/missions/${id}`);
       const input = page.getByRole('textbox');
       await input.waitFor();
@@ -116,7 +125,8 @@ for (const [name, engine, options] of engines.filter(([name]) => name === (proce
     await context.close();
   } catch (error) {
     failures++;
-    results.push({ browser: name, version: browser.version(), status: 'FAIL', reason: error.stack });
+    const progressMessages = page ? await page.locator('.mission-progress').allTextContents().catch(() => []) : [];
+    results.push({ browser: name, version: browser.version(), status: 'FAIL', phase, transportErrors, progressMessages, reason: error.stack });
   } finally {
     await browser.close();
   }
