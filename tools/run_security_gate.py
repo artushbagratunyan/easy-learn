@@ -85,6 +85,8 @@ def main():
                 subprocess.run([python, 'manage.py', 'publish_intro_missions', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
                 subprocess.run([python, 'manage.py', 'publish_intro_missions'], cwd=ROOT / 'backend', env=env, check=True)
                 env['PRESENTATION_BASE'] = 'http://127.0.0.1:5174'
+                env['PRESENTATION_DISPOSABLE_GATE'] = '1'
+                env['PRESENTATION_GATE_PYTHON'] = python
                 env['PRESENTATION_SCREENSHOTS'] = str(ROOT / '.wave30-qa/final-sprint/presentation')
                 subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
                 subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)

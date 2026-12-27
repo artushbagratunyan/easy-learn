@@ -3,7 +3,7 @@
 27.12.2026. База: `8bc43c3a752abd1b0cd4c8f45a93945f2eee86bb`.
 Исходный hosted CI проверен отдельно от локальных результатов.
 Исправление публикации: `9b5bc22`; код расширенного gate: `e9e0458`.
-Последующие коммиты документации не меняют проверяемый runtime.
+Последующие исправления test harness не меняют runtime приложения.
 Все новые записи и миграции — в тестовых/одноразовых SQLite; Desktop checkout,
 пользовательские БД, staging и production не изменялись.
 
@@ -46,7 +46,7 @@ Django 5.2.20, DRF 3.18.3, Vite 7.3.8, Playwright из npm lock.
 | Физические телефоны/планшеты | NOT RUN | Headless viewport/touch/keyboard simulation не заменяет устройство |
 | Человеческая UX/контентная приёмка | NOT RUN | Независимый reviewer/абсолютный новичок не участвовали |
 | Production scheduler/TLS/ACL/реальные backups | NOT RUN | Нужны deployment evidence, restart/rollback и нагрузка целевого окружения |
-| Hosted CI ветки FINAL-01 | NOT RUN | Заполняется после push и Draft PR; локальная проверка не заменяет Actions |
+| Hosted CI ветки FINAL-01, первая поставка | FAIL | [Run 52149674800](https://github.com/artushbagratunyan/easy-learn/actions/runs/52149674800), SHA 31c0c28: Frontend/Backend PASS, presentation reduced-motion не дождался guest-start после быстрого viewport burst. Повтор после изоляции rate windows ожидается |
 
 ## Воспроизведение
 
@@ -91,6 +91,11 @@ Firefox из другого Playwright cache может быть несовме�
   registry (`nsIWindowsRegKey.create`), Edge закрывался до контекста: BLOCKED.
   Выполнен разрешённый повтор с временными профилями вне ограничений среды;
   защитные настройки приложения и sandbox/CSP не менялись.
+- Первый hosted gate прошёл старые browser/HTTP suites и остановился в последнем
+  reduced-motion сценарии Presentation V1. Быстрая серия переходов разделяла peer
+  read-budget с независимым новым гостем. В disposable runner добавлен явный
+  reset только тестового rate window перед этим сценарием и вывод occupancy.
+  Сам limiter (120 progress reads/min), API и клиентский retry не изменялись.
 
 Список открытых release blockers и следующее задание — в [roadmap](03-release-roadmap.md).
 Наличие PASS технических gates не закрывает Wave 3.1 или весь проект.
