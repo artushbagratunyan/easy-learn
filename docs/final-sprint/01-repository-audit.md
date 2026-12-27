@@ -74,6 +74,10 @@ Dark/Light, responsive navigation, reduced motion и конечная success-а
    regression. Новый `--final-sprint` расширяет проверку без изменения обычных режимов.
 3. Добавлена live проверка шести миссий и доступных Chromium/Firefox/Edge,
    desktop/mobile, тем и базовой accessibility. Ограничения указаны в отчёте.
+   Hosted прогон выявил общие бюджеты соседних тестов: read 120/120 и отдельный
+   process-local CatalogThrottle. Runner изолирует disposable rate windows и
+   перезапускает только свой backend между независимыми suites; лимиты приложения
+   не изменены. Окончательный код 7ea8223 имеет SUCCESS всех трёх hosted jobs.
 4. Исправлены вводящие в заблуждение текущие статусы README/архитектуры;
    исторические отчёты и авторство сохранены. Созданы матрица и release roadmap.
 

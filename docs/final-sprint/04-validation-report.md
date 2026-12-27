@@ -2,7 +2,7 @@
 
 27.12.2026. База: `8bc43c3a752abd1b0cd4c8f45a93945f2eee86bb`.
 Исходный hosted CI проверен отдельно от локальных результатов.
-Исправление публикации: `9b5bc22`; код расширенного gate: `e9e0458`.
+Исправление публикации: `9b5bc22`; окончательный код расширенного gate: `7ea8223`.
 Последующие исправления test harness не меняют runtime приложения.
 Все новые записи и миграции — в тестовых/одноразовых SQLite; Desktop checkout,
 пользовательские БД, staging и production не изменялись.
@@ -46,7 +46,9 @@ Django 5.2.20, DRF 3.18.3, Vite 7.3.8, Playwright из npm lock.
 | Физические телефоны/планшеты | NOT RUN | Headless viewport/touch/keyboard simulation не заменяет устройство |
 | Человеческая UX/контентная приёмка | NOT RUN | Независимый reviewer/абсолютный новичок не участвовали |
 | Production scheduler/TLS/ACL/реальные backups | NOT RUN | Нужны deployment evidence, restart/rollback и нагрузка целевого окружения |
-| Hosted CI ветки FINAL-01, первая поставка | FAIL | [Run 52149674800](https://github.com/artushbagratunyan/easy-learn/actions/runs/52149674800), SHA 31c0c28: Frontend/Backend PASS, presentation reduced-motion не дождался guest-start после быстрого viewport burst. Повтор после изоляции rate windows ожидается |
+| Hosted CI окончательного кода FINAL-01 | PASS | [Run 52151328355](https://github.com/artushbagratunyan/easy-learn/actions/runs/52151328355), SHA 7ea8223874fffec8dd55943cf16b8a1b0a5813e5: Frontend, Backend и весь расширенный browser/security job SUCCESS |
+| Hosted Firefox / Edge | BLOCKED | Linux job устанавливает только Chromium; дополнительные браузеры не установлены. Локальные три браузера проверены отдельно |
+| Hosted CI первой поставки (история) | FAIL | [Run 52149674800](https://github.com/artushbagratunyan/easy-learn/actions/runs/52149674800), SHA 31c0c28: Frontend/Backend PASS, presentation reduced-motion не дождался guest-start после viewport burst. Устранено в окончательном gate |
 
 ## Воспроизведение
 
@@ -69,6 +71,8 @@ Firefox из другого Playwright cache может быть несовме�
 
 Локальные логи/screenshots/JSON в `.wave30-qa/final-sprint/` исключены из Git.
 Не включаются исходники ученика, cookie, ключи, пользовательские записи или БД.
+Последующий commit фиксирует этот отчёт без изменения runtime/test harness;
+его точный HEAD и собственные checks отражаются в [Draft PR #40](https://github.com/artushbagratunyan/easy-learn/pull/40).
 
 ## Отказы в ходе проверки
 
@@ -101,6 +105,10 @@ Firefox из другого Playwright cache может быть несовме�
   каталога для html-03. CatalogThrottle хранит свой 120/min budget в памяти процесса.
   Между независимыми наборами runner теперь перезапускает только свой Django
   process, сохраняя disposable SQLite и прогресс. Лимитеры приложения не менялись.
+  Оба отказа подтверждены логами; окончательный hosted прогон прошёл полностью.
+- Hosted Actions оставляют информационную аннотацию о Node 20 в прежних action pins;
+  runner выполняет их на Node 24, jobs SUCCESS. Массовая замена action pins в этот
+  спринт не включалась.
 
 Список открытых release blockers и следующее задание — в [roadmap](03-release-roadmap.md).
 Наличие PASS технических gates не закрывает Wave 3.1 или весь проект.
