@@ -25,7 +25,7 @@ const firefoxPath = process.env.FINAL_SPRINT_FIREFOX_PATH || (existsSync(firefox
 const engines = [
   ['chromium', chromium, { executablePath: process.env.WAVE21_CHROMIUM_PATH || undefined }],
   ['firefox', firefox, { executablePath: firefoxPath }],
-  ['edge', chromium, { executablePath: 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' }],
+  ['edge', chromium, { executablePath: process.env.FINAL_SPRINT_EDGE_PATH || 'C:/Program Files (x86)/Microsoft/Edge/Application/msedge.exe' }],
 ];
 const results = [];
 let failures = 0;

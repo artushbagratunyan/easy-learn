@@ -112,3 +112,14 @@ Firefox из другого Playwright cache может быть несовме�
 
 Список открытых release blockers и следующее задание — в [roadmap](03-release-roadmap.md).
 Наличие PASS технических gates не закрывает Wave 3.1 или весь проект.
+
+## Подготовка к FINAL-02 — замечания ревью PR #40
+
+Путь Edge теперь задаётся через `FINAL_SPRINT_EDGE_PATH`; прежний стандартный
+Windows-путь остаётся fallback. Отсутствующий настроенный exe проверен отдельно:
+BLOCKED, без фиктивного PASS и без запуска сетевых сценариев.
+Dry-run проверяет снимки всех Lesson/Challenge и обеих M2M-связей на чистом
+каталоге и на существующих intro-миссиях. Записи, PK и связи остаются прежними.
+Локально повторены frontend 63/63, Django 85/85, build, audits, system/migration
+и production checks — PASS. Актуальные browser/hosted результаты и точный
+review-fix SHA отражаются в PR #40 до запроса разрешения на merge.

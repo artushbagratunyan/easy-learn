@@ -167,6 +167,9 @@ security/HTTP gates, публикует вводные миссии и пров�
 шесть миссий в доступных Chromium/Firefox/Edge. При необходимости задайте
 `WAVE2_CHROMIUM_PATH` и `WAVE21_CHROMIUM_PATH`. Недоступные дополнительные
 браузеры получают BLOCKED, проверки физического устройства этим не заменяются.
+Для Edge в другом каталоге задайте `FINAL_SPRINT_EDGE_PATH` на `msedge.exe`;
+для Firefox доступен `FINAL_SPRINT_FIREFOX_PATH`. Найденный и прошедший сценарий
+браузер получает PASS, отсутствующий или не запустившийся — BLOCKED.
 Локальные результаты и screenshots: `.wave30-qa/final-sprint/` (не коммитятся).
 
 ## Проверка телефона и планшета в LAN
