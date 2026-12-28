@@ -1,5 +1,14 @@
 # Easy Learn — последовательный план работ
 
+> **FINAL-03:** HTML-04–07 реализованы по явно утверждённым C-03 и пакету 05–07/v1.
+> После команды `publish_html_island` runtime — **10/29**, HTML Island — **7/7**.
+> Новое явное утверждение COUnT заменяет прежний отказ по 05–07.
+> [Отчёт](docs/final-sprint/10-html-island-implementation.md) имеет приоритет
+> над историческими статусами ниже. Ручная PC/physical Android приёмка текущей
+> фазы — **NOT RUN (owner-deferred)**; повторно не запрашивать, не считать PASS.
+> Существующие ветка feature/final-sprint-03 и Draft PR #42; merge запрещён.
+> FINAL-02 ранее интегрирован в dev (`7b5156a`). Цель 29/29 сохранена.
+
 > **FINAL-02:** PR #40 после исправлений ревью разрешён COUnT и слит merge-коммитом
 > `0e21d2d`. Работа идёт в `feature/final-sprint-02` от этой dev. Отдельная
 > [приёмка пилота](docs/final-sprint/05-pilot-acceptance.md),

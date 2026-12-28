@@ -4,7 +4,18 @@
 
 ## Состояние проекта
 
-**FINAL-02 — приёмка пилота и утверждённые контракты.** PR #40 слит в dev по
+**FINAL-03 — HTML Island 7/7.** Утверждённые HTML-04–07 реализованы;
+после явной публикации общий runtime — **10/29**, остальные треки ещё не завершены.
+[Отчёт и проверки](docs/final-sprint/10-html-island-implementation.md).
+Публикация после старых seed/Wave31/intro: `manage.py publish_html_island --dry-run`,
+затем `manage.py publish_html_island`. Команда транзакционна и не заменяет старые записи.
+Для отдельного полного пилота: `.\.venv\Scripts\python.exe tools/run_pilot.py --html-island`.
+Он использует новую `.wave30-qa/final03/full-html-human`, сохраняя обе прежние базы/ключи.
+Ручная PC/physical Android приёмка текущей фазы: **NOT RUN (owner-deferred)**;
+повторно не запрашивается и не считается PASS.
+Работа ведётся в существующих `feature/final-sprint-03` / Draft PR #42; merge не выполняется.
+
+**История FINAL-02 — приёмка пилота и утверждённые контракты.** PR #40 слит в dev по
 отдельному разрешению COUnT; runtime остаётся 6/29. Локальный показ:
 `.\.venv\Scripts\python.exe tools/run_pilot.py` (Ctrl+C останавливает его серверы).
 Физический Android и независимая понятность не подтверждаются автоматикой.
@@ -14,8 +25,8 @@
 [два объёма поставки](docs/final-sprint/08-release-scope.md).
 28.12.2026 COUnT подтвердил PC/физический Android PASS и явно утвердил C-01–C-04:
 вводные цели, последовательность 29, ограниченный HTML-04 preview/CC0 и вариант A.
-HTML-04 ещё не реализована/не опубликована. [Следующее задание FINAL-03](docs/final-sprint/09-final-03-task.md).
-PR #41 готовится к слиянию; разрешения на его merge/deployment/release нет.
+На момент FINAL-02 HTML-04 не была реализована. [Задание FINAL-03](docs/final-sprint/09-final-03-task.md).
+FINAL-02 впоследствии интегрирован в dev (`7b5156a`); deployment/release не разрешены.
 
 **Актуальный срез FINAL-01 (27.12.2026).** На исходном `8bc43c3` ветки
 `main`, `dev` и `feature/presentation-v1` совпадают. Есть шесть проверяемых

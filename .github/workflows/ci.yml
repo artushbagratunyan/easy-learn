@@ -77,4 +77,4 @@ jobs:
         working-directory: frontend
       - run: npx --no-install playwright install --with-deps chromium
         working-directory: frontend
-      - run: python tools/run_security_gate.py --final-sprint --pilot
+      - run: python tools/run_security_gate.py --final-sprint --pilot --html-island

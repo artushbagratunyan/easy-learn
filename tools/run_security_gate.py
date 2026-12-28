@@ -52,9 +52,14 @@ def main():
     modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
     modes.add_argument('--final-sprint', action='store_true', help='Include presentation, six-mission and available-browser checks.')
     parser.add_argument('--pilot', action='store_true', help='With --final-sprint, verify all six full learning cycles.')
+    parser.add_argument('--html04', action='store_true', help='After baseline gates, publish/test HTML-04 in the disposable DB.')
+    parser.add_argument('--html-island', action='store_true', help='Include HTML-04 and the full approved 7/7 HTML path, catalog 10/29.')
     args = parser.parse_args()
+    args.html04 = args.html04 or args.html_island
     if args.pilot and not args.final_sprint:
         parser.error('--pilot requires --final-sprint')
+    if args.html04 and not args.final_sprint:
+        parser.error('--html04 requires --final-sprint')
     python = str(Path(args.python).resolve())
     for port in (8000, 5174, 5175):
         with socket.socket() as probe:
@@ -125,10 +130,40 @@ def main():
                         browser_failures.append(browser_name)
                 if browser_failures:
                     raise RuntimeError('Final sprint browser checks failed: ' + ', '.join(browser_failures))
-            marker = b'wave31-learner-code-sentinel'
+                if args.html04:
+                    for command in ('publish_html04', 'seed_learning_catalog', 'publish_wave31', 'publish_intro_missions'):
+                        if command == 'publish_html04':
+                            subprocess.run([python, 'manage.py', command, '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+                        subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+                    html04_failures = []
+                    for browser_name in ('chromium', 'firefox', 'edge'):
+                        subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                        restart_owned_backend(children, commands, handles, env)
+                        env['FINAL_SPRINT_BROWSER'] = browser_name
+                        result = subprocess.run(['node', 'tools/html04_browser_check.mjs'], cwd=ROOT, env=env, timeout=240)
+                        if result.returncode:
+                            html04_failures.append(browser_name)
+                    if html04_failures:
+                        raise RuntimeError('HTML-04 browser checks failed: ' + ', '.join(html04_failures))
+                if args.html_island:
+                    subprocess.run([python, 'manage.py', 'publish_html_island', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+                    subprocess.run([python, 'manage.py', 'publish_html_island'], cwd=ROOT / 'backend', env=env, check=True)
+                    for command in ('seed_learning_catalog', 'publish_wave31', 'publish_html04', 'publish_intro_missions', 'publish_html_island'):
+                        subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+                    completion_failures = []
+                    for browser_name in ('chromium', 'firefox', 'edge'):
+                        subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                        restart_owned_backend(children, commands, handles, env)
+                        env['FINAL_SPRINT_BROWSER'] = browser_name
+                        result = subprocess.run(['node', 'tools/html_completion_browser_check.mjs'], cwd=ROOT, env=env, timeout=240)
+                        if result.returncode:
+                            completion_failures.append(browser_name)
+                    if completion_failures:
+                        raise RuntimeError('HTML completion browser checks failed: ' + ', '.join(completion_failures))
             for file in Path(temp).iterdir():
                 if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
-                    if marker in file.read_bytes():
+                    if any(marker in file.read_bytes() for marker in
+                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel')):
                         raise AssertionError('Learner source marker persisted in disposable database or server log.')
             print('PASS synthetic learner code absent from disposable SQLite and server logs')
         finally:
