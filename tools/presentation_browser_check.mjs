@@ -2,6 +2,7 @@ import { chromium } from '../frontend/node_modules/playwright/index.mjs';
 import assert from 'node:assert/strict';
 import { mkdir, writeFile } from 'node:fs/promises';
 import { existsSync } from 'node:fs';
+import { execFileSync } from 'node:child_process';
 
 const out = process.env.PRESENTATION_SCREENSHOTS || '.wave30-qa/presentation/screenshots';
 await mkdir(out, { recursive: true });
@@ -258,6 +259,15 @@ try {
     await slow.close();
   }
   results.push('delayed catalog: stable opening, map and dock on desktop and mobile');
+  // The rapid route/viewport matrix and this fresh-guest scenario are independent.
+  // On fast CI their shared peer can exhaust the real 120/min read budget.
+  // Only the owned disposable runner may reset its DB window, never the app limiter.
+  if (process.env.PRESENTATION_DISPOSABLE_GATE === '1') {
+    assert.ok(process.env.PRESENTATION_GATE_PYTHON && process.env.DJANGO_DB_PATH);
+    execFileSync(process.env.PRESENTATION_GATE_PYTHON, ['backend/manage.py', 'shell', '-c',
+      'from apps.learning.models import CheckRateWindow; from time import time; print("Presentation recent rate-window occupancy:", [(w.peer.split(\":\")[0], sum(t > time()-60 for t in w.timestamps)) for w in CheckRateWindow.objects.all()]); CheckRateWindow.objects.all().delete()'],
+    { stdio: 'inherit' });
+  }
   const reduced = await browser.newPage({ viewport: { width: 1366, height: 594 }, reducedMotion:'reduce' });
   await reduced.goto(base);
   await reduced.locator('.network-hero a.network-station').first().waitFor();

@@ -2,38 +2,47 @@
 
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
-## Состояние проекта
+## Состояние проекта — HTML Island milestone (28 декабря 2026)
 
-**Wave 3.1 — серверный прогресс, техническая поставка на ревью.**
-Гостевые сессии, Attempt/Completion, версионный unlock, валидаторы html-02/03
-и команда публикации интегрированы в `dev`. На одноразовой SQLite проверены
-публикация HTML-02/03, последовательное открытие миссий и сохранение серверного
-прогресса после перезагрузки. Это не означает публикацию в staging/production.
-Полный Chromium CI, ручная приёмка и решение COUnT о merge остаются отдельными этапами.
-[Отчёт QA](docs/wave-3.1-integration-qa.md) · [Эксплуатация и retention](docs/security/wave-3.1-operations.md).
+**Внутренний стабильный milestone, НЕ публичный релиз.** Полностью реализован
+первый учебный мир **HTML Island: 7/7**, с настоящей серверной проверкой
+ответов, версионным прогрессом гостя, подсказками и безопасным preview.
+Всего после публикации проверяемого контента **10/29 миссий**:
+7 HTML + по одной вводной CSS, JavaScript и Python. Остальные **19 миссий**
+всё ещё предстоит реализовать; аккаунтов, рейтинга и наград нет.
+Основная цель — 29/29 — не изменена.
 
-**Wave 3.0 — Learning Reset: Completed, внутренний milestone (09.12.2026).**
-COUnT подтвердил визуальную приёмку обновлённой html-01 без блокирующих замечаний;
-поставка в `dev` — через [PR #32](https://github.com/artushbagratunyan/easy-learn/pull/32)
-с сохранением коммитов и проверкой CI. Прохождение абсолютным новичком и
-физические устройства остаются NOT RUN. Для следующей волны был подготовлен контракт и контент.
-Первая миссия
-`html-01` v2 «Первые слова»: заменить div на p вокруг готового приветствия.
-Только один HTML-фрагмент, короткая теория и постепенные подсказки. Остальные
-шесть HTML-миссий — [спецификации](docs/learning/html-island-wave-3.md), не готовые задания.
-В составе Wave 3.0 прогресс, аккаунты и награды отсутствовали. [Итог и проверки](docs/wave-3.0-final-report.md),
-[Figma inventory](docs/design/figma-feature-inventory.md),
-[контракт Wave 3.1](docs/planning/wave-3.1-progress-contract.md).
+Проверки на финальном коде FINAL-03: **99 Django**, **69 frontend**,
+production build, dependency/security checks; Chromium, Firefox и Edge
+проверены в автоматическом браузерном gate.
+[Foundation CI (3/3 SUCCESS)](https://github.com/artushbagratunyan/easy-learn/actions/runs/52288645402).
+Сохранены CSRF/Origin, ограничения запросов, строгий HTML validation,
+изолированный iframe sandbox/CSP и server-owned Completion.
+Ручная проверка **новых** HTML-04–07 на ПК/физическом Android —
+**NOT RUN (отложено владельцем)**; это не PASS. Независимая проверка педагогики,
+полный accessibility audit и production TLS/backup/retention также не закрыты.
 
-После замечаний ручной приёмки первая миссия получила короткую наглядную теорию,
-компактный редактор, check на первом экране и заметное игровое завершение.
-[UX-доработка и повторный сценарий](docs/wave-3.0-ux-review.md).
+**Документация и история поставки:**
+[FINAL-03 отчёт](docs/final-sprint/10-html-island-implementation.md) ·
+[Матрица 29 миссий](docs/final-sprint/02-mission-readiness-matrix.md) ·
+[Security review](docs/security/final-03-html-completion-review.md) ·
+[HTML Island PR #42](https://github.com/artushbagratunyan/easy-learn/pull/42) ·
+[План до 29/29](docs/final-sprint/03-release-roadmap.md).
 
-**Wave 2.1 — Completed.** Восстановлен визуальный дизайн Figma Make: боковая навигация, карта миров, исходные иллюстрации, Dark/Light темы и трёхзонная миссия. Функции Wave 2 и серверная проверка сохранены. COUnT одобрил визуальный дизайн 02.12.2026 без замечаний, блокирующих merge; [PR #29](https://github.com/artushbagratunyan/easy-learn/pull/29) вошёл в `dev` merge-коммитом. Firefox и физические устройства остаются отложенными до публичного стабильного релиза; это завершение волны не является публичным релизом. Подробности — в [отчёте Wave 2.1](docs/wave-2.1-design-report.md).
+Для чистой локальной SQLite после `migrate` выполнить по очереди:
+`seed_learning_catalog`, `publish_wave31`, `publish_intro_missions`,
+`publish_html_island --dry-run`, `publish_html_island`.
+Команда последней публикации атомарна; проверяет существующие миссии и
+отклоняет несовпадения вместо перезаписи данных. Для ранее использовавшейся
+базы сначала выполнить резервное копирование и изучить инструкции миграции ниже.
+Полный локальный QA gate: `python tools/run_security_gate.py --final-sprint --pilot --html-island`.
 
-Wave 1 закрыта решением COUnT как внутренний технический milestone. React + Vite на JavaScript показывает путь Landing → World → Mini Course → Mission. Django + DRF/SQLite предоставляет health и пять read-only endpoints каталога по контракту 0.1. Опубликованы четыре мира, урок `html-foundations` и миссия `html-01`; остальные 28 миссий остаются планом. В Wave 2 для `html-01` реализованы HTML-редактор, изолированный preview и серверная проверка. Для независимой frontend-разработки есть явный fixture-режим без проверки. Аккаунты и прогресс не реализованы. Browser security gate пройден в headless Chromium; физические устройства и оставшиеся браузеры по решению COUnT проверяются до публичного стабильного релиза. Итог — в [отчёте Wave 2](docs/wave-2-final-report.md).
+Следующий плановый этап: **CSS Kingdom (CSS-02–07)**, после утверждения
+точных учебных и безопасностных контрактов. Деплой и GitHub Release здесь не выполнялись.
 
-## Текущая организация работ — 18.12.2026
+---
+
+## Историческая организация работ — 18.12.2026
 
 - **Активная интеграция — `dev`.** Wave 3.0 завершена как внутренний milestone и интегрирована в `dev`; `main` остаётся на Wave 2.1. PR `dev → main` не разрешён автоматически.
 - **Wave 3.1:** серверный Progress Engine, сохранение Attempt/Completion и прогресса после перезагрузки, публикация `html-02` и `html-03`. Контракт **согласован COUnT по предложениям Артуша**; [материалы html-02/03](docs/learning/wave-3.1/README.md) утверждены. Backend и миграции выполняет Артуш. Интеграция в `dev` подтверждена, независимая ручная приёмка ещё открыта; retention сохраняет минимальный Completion при удалении Attempt через 90 дней (nullable Attempt/SET_NULL).
@@ -51,7 +60,7 @@ Wave 1 закрыта решением COUnT как внутренний тех�
 ```powershell
 git clone https://github.com/artushbagratunyan/easy-learn.git
 cd easy-learn
-git switch dev
+git switch main  # проверенный HTML Island milestone; dev — интеграционная ветка
 ```
 
 В первом терминале PowerShell:
@@ -65,6 +74,10 @@ $env:DJANGO_DEBUG = '1'
 .\.venv\Scripts\python.exe manage.py migrate
 .\.venv\Scripts\python.exe manage.py seed_learning_catalog
 .\.venv\Scripts\python.exe manage.py publish_wave31
+.\.venv\Scripts\python.exe manage.py publish_intro_missions --dry-run
+.\.venv\Scripts\python.exe manage.py publish_intro_missions
+.\.venv\Scripts\python.exe manage.py publish_html_island --dry-run
+.\.venv\Scripts\python.exe manage.py publish_html_island
 .\.venv\Scripts\python.exe manage.py runserver 127.0.0.1:8000
 ```
 
@@ -145,6 +158,17 @@ HTML-примеры и стартовый код отображаются как
 экрана при работающих Django и API Vite на порту 5174 выполните из корня
 `node tools/wave21_browser_check.mjs`. При установленном Chrome задайте
 `WAVE21_CHROMIUM_PATH` на путь к `chrome.exe`.
+
+Полная повторяемая проверка FINAL-01: `python tools/run_security_gate.py --final-sprint`.
+Она создаёт одноразовую SQLite, запускает собственные серверы, проходит прежние
+security/HTTP gates, публикует вводные миссии и проверяет Presentation V1 и
+шесть миссий в доступных Chromium/Firefox/Edge. При необходимости задайте
+`WAVE2_CHROMIUM_PATH` и `WAVE21_CHROMIUM_PATH`. Недоступные дополнительные
+браузеры получают BLOCKED, проверки физического устройства этим не заменяются.
+Для Edge в другом каталоге задайте `FINAL_SPRINT_EDGE_PATH` на `msedge.exe`;
+для Firefox доступен `FINAL_SPRINT_FIREFOX_PATH`. Найденный и прошедший сценарий
+браузер получает PASS, отсутствующий или не запустившийся — BLOCKED.
+Локальные результаты и screenshots: `.wave30-qa/final-sprint/` (не коммитятся).
 
 ## Проверка телефона и планшета в LAN
 

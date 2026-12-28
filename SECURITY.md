@@ -1,5 +1,30 @@
 # Безопасность Easy Learn
 
+> **FINAL-03 / HTML-05–07:** точные рубрики и bounded HTML5 fragment/document
+> parsing; явные закрытия, namespace/unknown attrs/duplicate attrs/repair reject.
+> Для HTML-07 новый scoped typed document preview без DOMParser/innerHTML.
+> Неизменённые CSP/empty sandbox, только attribute-free body; learner a/img
+> не активируются. Сервер не fetch/execute, Completion остаётся server-owned.
+> [Review](docs/security/final-03-html-completion-review.md) и
+> [evidence](docs/final-sprint/10-html-island-implementation.md).
+> Ручная PC/physical Android приёмка **NOT RUN (owner-deferred)**.
+
+> **FINAL-03 / HTML-04:** новые a/img — только входные данные строгого scoped
+> validator. Пустой iframe sandbox и CSP (включая `img-src 'none'`) не расширены.
+> В доверенном DOM нет learner HTML/URL: схема использует только константные
+> src/href/alt после ограниченного lexer. SVG CC0 проверяется по SHA-256;
+> scripts, external references и foreignObject отсутствуют. Сервер сохраняет
+> CSRF/Origin, owner lock, version guard, replay/429/413 и лимиты исходника.
+> [Threat checks, evidence и manual gaps](docs/final-sprint/10-html-island-implementation.md).
+
+> **FINAL-01, 27.12.2026:** текущий каталог дополнен вводными CSS-01,
+> JavaScript-01 и Python-01. Их грамматики проверяются как данные, произвольный
+> код не исполняется: CSS ограничен двумя свойствами, JS — литеральным
+> console.log, Python — AST одной print-команды. Пустой HTML sandbox и CSP
+> сохраняются. [Актуальные проверки и ограничения](docs/final-sprint/04-validation-report.md).
+> Публикация intro-контента отклоняет расхождения существующих правил/зависимостей;
+> для предварительной проверки доступен `publish_intro_missions --dry-run`.
+
 Этот документ задаёт правила для сайта, где посетители будут писать HTML, CSS, JavaScript и Python. Наличие общего требования не означает, что все будущие функции уже реализованы. Wave 3.1 добавляет серверный гостевой прогресс для трёх HTML-миссий, проверку их версий и retention. JS/Python по-прежнему не исполняются; аккаунты и награды отложены. Порядок работы с новыми данными — в [Wave 3.1 operations](docs/security/wave-3.1-operations.md). История проверок хранится в [security review Wave 2](docs/security/wave-2-review.md) и последующих отчётах.
 
 ## Сообщить об уязвимости

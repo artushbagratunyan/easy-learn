@@ -4,6 +4,8 @@ from typing import Callable
 
 from .intro_checks import check_css_portal, check_js_greeting, check_python_greeting
 from .html_check import check_first_words, check_headings, check_lists
+from .html_island_check import check_media_links
+from .html_completion_check import check_card, check_landmarks, check_document
 
 
 @dataclass(frozen=True)
@@ -19,6 +21,10 @@ VALIDATORS = {
     ("html-01", 2): MissionValidator("html_structure", check_first_words),
     ("html-02", 1): MissionValidator("html_structure", check_headings),
     ("html-03", 1): MissionValidator("html_structure", check_lists),
+    ("html-04", 1): MissionValidator("html_structure", check_media_links),
+    ("html-05", 1): MissionValidator("html_structure", check_card),
+    ("html-06", 1): MissionValidator("html_structure", check_landmarks),
+    ("html-07", 1): MissionValidator("html_structure", check_document),
 }
 
 

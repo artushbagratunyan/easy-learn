@@ -1,5 +1,50 @@
 # Easy Learn — последовательный план работ
 
+> **HTML ISLAND MILESTONE — 28.12.2026 (текущий внутренний срез):**
+> FINAL-01/02/03 интегрированы в `dev`; FINAL-03 — через merge-коммит
+> `ce4a19e1a1279dfd025a46b58947947ce48208ed` (PR #42).
+> **HTML Island 7/7**, всего **10/29** проверяемых runtime-миссий
+> (HTML-01–07, CSS-01, JavaScript-01, Python-01). Для чистой тестовой БД
+> после seed/Wave31/intro выполнить `publish_html_island --dry-run`, затем
+> `publish_html_island`; серверный прогресс, старые Completion и строгая
+> изоляция учебного HTML сохранены.
+> Последний кодовой CI PR #42 — 3/3 SUCCESS; локально 99 Django/69 frontend
+> PASS. Приёмка новых HTML-04–07 на реальном ПК/Android:
+> **NOT RUN (owner-deferred)**, это не PASS и не публичный release gate.
+> Слияние в `dev` и дальнейшая синхронизация `main` — milestone, не
+> deployment, не объявление всего проекта завершённым.
+> Точные факты: [отчёт FINAL-03](docs/final-sprint/10-html-island-implementation.md)
+> и [матрица](docs/final-sprint/02-mission-readiness-matrix.md).
+> **Следующее:** CSS-02–07 после утверждения контрактов, цель 29/29 сохраняется.
+> Все следующие блоки — исторические записи предыдущих этапов, не текущие запреты
+> или статусы веток.
+
+> **FINAL-02:** PR #40 после исправлений ревью разрешён COUnT и слит merge-коммитом
+> `0e21d2d`. Работа идёт в `feature/final-sprint-02` от этой dev. Отдельная
+> [приёмка пилота](docs/final-sprint/05-pilot-acceptance.md),
+> [контракт 29 миссий](docs/final-sprint/06-content-contract.md),
+> [HTML-04](docs/final-sprint/07-html-04-specification.md) и
+> [варианты релиза](docs/final-sprint/08-release-scope.md) дополняют FINAL-01.
+> Human PC/Android приёмка и content/scope решения фиксируются отдельно;
+> согласие участвовать не считается PASS. Цель 29/29 не сокращена,
+> HTML-04 не публикуется; merge FINAL-02/deployment/release не разрешены.
+> **Final Review, 28.12.2026:** COUnT сообщил PC PASS (Windows 11 / Firefox)
+> и отдельный полный physical Android PASS (POCO X6 Pro / HyperOS 3 / Firefox).
+> C-01–C-04 явно утверждены: вводные, граф 29, HTML-04 bounded preview/CC0 и A — 29/29.
+> PR #41 подготовлен к merge после финального CI; merge не разрешён и не выполняется.
+> Далее — [конкретное задание FINAL-03](docs/final-sprint/09-final-03-task.md),
+> без начала новых миссий в текущем Final Review.
+
+> **FINAL-01, 27.12.2026:** текущая цель — завершение существующего продукта;
+> оставшуюся реализацию выполняет COUnT самостоятельно. Старое распределение
+> ниже сохранено как история, права и авторство участников не меняются.
+> Presentation V1 уже в dev; runtime содержит 6/29 миссий. Актуальные
+> [аудит](docs/final-sprint/01-repository-audit.md),
+> [матрица](docs/final-sprint/02-mission-readiness-matrix.md),
+> [последовательный план](docs/final-sprint/03-release-roadmap.md) и
+> [проверки](docs/final-sprint/04-validation-report.md) имеют приоритет над
+> историческими формулировками статуса. Следующее задание — FINAL-02.
+
 Актуализировано 18.12.2026. Активные владельцы следующих волн: **COUnT** и **Артуш**; **Айк** остаётся автором исторических учебных материалов Wave 0–3.0. Передача будущих обязанностей по контенту и UX от Айка к COUnT действует с Wave 3.1, без изменения авторства или статуса завершённых работ. Этот документ определяет владельцев, порядок реализации и критерии перехода между волнами. Владелец задачи отвечает за результат; он может просить помощь и ревью, но передача ответственности фиксируется здесь или в GitHub Issue.
 
 ## 1. Зафиксированные решения и текущая точка

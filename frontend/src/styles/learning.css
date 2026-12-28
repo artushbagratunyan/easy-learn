@@ -81,6 +81,13 @@
 .editor-actions { justify-content: flex-start; margin-top: 12px; }
 .html-preview { border: 1px solid #ffffff30; border-radius: 12px; overflow: hidden; background: #fff; }
 .html-preview iframe { display: block; width: 100%; height: 240px; border: 0; background: #fff; }
+.html-media-model { padding: 14px; color: #183943; background: #f4faf8; }
+.html-media-model h4 { margin: 0 0 10px; }
+.html-media-model figure { margin: 0; }
+.html-media-model img { display: block; width: 100%; max-width: 640px; height: auto; }
+.html-media-model figcaption { margin-block: 8px; line-height: 1.5; }
+.html-media-model small { display: block; margin-top: 12px; line-height: 1.5; }
+.html-media-model .button { color: #fff; background: #196b61; border-color: #196b61; }
 .html-preview p, .learning-panel .html-preview p { margin: 0; padding: 9px 12px; background: #281a36; color: #eee0ff; font-size: 12px; line-height: 1.5; }
 .check-feedback, .check-success, .check-error, .check-stale, .fixture-check-notice { padding: 12px 14px; border-radius: 9px; background: #ffffff0b; }
 .check-success { color: #a3e7c4 !important; }.check-error { color: #ffb39d !important; }.check-stale { color: #f5d37c !important; }

@@ -1,6 +1,36 @@
 // Explicit client support, mirrored by trusted backend registrations. Future
 // missions need their own entry and a reviewed validator before publication.
 const HTML_MISSIONS = {
+  'html-05': {
+    version: 1, checkType: 'html_structure', previewProfile: 'grouping', criteria: ['syntax', 'grouping', 'text'],
+    introduction: 'Объедини сведения об исследователе в карточку.', editor: { minRows: 7, maxRows: 16 },
+    codeTitle: 'Собери карточку', previewTitle: 'Карточка исследователя',
+    sceneInitial: 'Сведения ждут свою карточку', sceneSuccess: 'Карточка готова!',
+    successText: 'Ты сгруппировал заголовок и два абзаца в одном div.',
+  },
+  'html-06': {
+    version: 1, checkType: 'html_structure', previewProfile: 'landmarks', criteria: ['syntax', 'landmarks', 'text'],
+    introduction: 'Раздели страницу маяка на смысловые области.', editor: { minRows: 9, maxRows: 18 },
+    codeTitle: 'Разметь области страницы', previewTitle: 'Семантический маяк',
+    sceneInitial: 'Маяк ждёт свои области', sceneSuccess: 'Области страницы готовы!',
+    successText: 'Ты выделил вводную часть, главное содержание и завершение.',
+  },
+  'html-07': {
+    version: 1, checkType: 'html_structure', previewProfile: 'island_document_v1',
+    criteria: ['syntax', 'document', 'landmarks', 'grouping', 'text', 'link', 'image', 'alt'],
+    introduction: 'Собери базу исследователя из знакомых HTML-блоков.', editor: { minRows: 12, maxRows: 22 },
+    codeTitle: 'Собери полный HTML-документ', previewTitle: 'База исследователя',
+    sceneInitial: 'База ждёт свою страницу', sceneSuccess: 'HTML Island завершён!',
+    successText: 'Ты собрал полный HTML5-документ и завершил семь HTML-миссий.',
+  },
+  'html-04': {
+    version: 1, checkType: 'html_structure', previewProfile: 'media_links',
+    criteria: ['syntax', 'heading', 'link', 'image', 'alt'],
+    introduction: 'Прикрепи карту и переход на страницу острова.',
+    editor: { minRows: 5, maxRows: 14 }, codeTitle: 'Добавь ссылку и карту', previewTitle: 'Твой путеводитель',
+    sceneInitial: 'Карта ждёт своего места', sceneSuccess: 'Путеводитель готов!',
+    successText: 'Ты добавил ссылку, карту и её текстовое описание.',
+  },
   "html-01": {
     version: 2, checkType: "html_structure", previewProfile: "first_words",
     criteria: ["empty", "syntax", "paragraph", "text"],
