@@ -28,6 +28,11 @@ CSS не должно получать возможности «своего» �
 попадает ни в trusted React DOM, ни в stylesheet iframe. Даже допустимое неверное
 значение рисуется из констант, а не из исходного токена. Missing/unsafe IR — placeholder.
 
+Raw code/tokens/AST/ParseError repr не логируются и не сохраняются. В ответе —
+только fixed messages из JSON `feedback_messages`, без echo неизвестного source.
+Сохраняются прежние digest/fingerprint и минимальный provenance. Не добавлять
+CSS в localStorage, client telemetry, error tracking или дампы запросов.
+
 ## 2. Угрозы и обязательные решения
 
 | Угроза | Критичность при нарушении | Контроль / проверяемый результат |

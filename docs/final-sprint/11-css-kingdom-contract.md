@@ -160,6 +160,13 @@ placeholder, а не придуманное значение браузера. �
 private feedback criteria; для starter07 при правильной базе — media.
 Изменение свойства внутри media классифицируется media, не общей base properties.
 
+Каждый JSON задаёт готовые `feedback_messages` и `game_scene` initial/success
+тексты. Сообщения fixed/escaped, не выводят raw source или внутренности парсера.
+Платформенный illustration_key css сохраняет принятую графику; сцену успеха
+включает только server Attempt/Completion, без XP/награды. В конечных доменах
+105 полных safe IR combinations: будущий compiler проверяется exhaustively,
+включая заведомо неверные, но безопасные стартовые состояния.
+
 ## 6. Server-authoritative проверка Flex/Grid/responsive
 
 Request сохраняет `{code, content_version}` и Idempotency-Key. Никакие client IR,

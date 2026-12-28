@@ -1,5 +1,14 @@
 # Easy Learn — последовательный план работ
 
+> **FINAL-04A (текущая документационная работа):** [CSS-02–07 contract и таблица
+> одного утверждения](docs/final-sprint/11-css-kingdom-contract.md),
+> [threat model](docs/security/final-04-css-threat-model.md),
+> [план FINAL-04B](docs/final-sprint/12-css-implementation-plan.md).
+> Точные рубрики/preview пока PROPOSED; runtime 10/29, CSS 1/7. CSS01/v1,
+> старые Completion и код приложения неизменны. Не реализовывать/не публиковать
+> 02–07 до утверждения COUnT. Ручные проверки текущей фазы NOT RUN
+> (owner-deferred); не запрашивать повторно. FINAL-05 не начинается.
+
 > **HTML ISLAND MILESTONE — 28.12.2026 (текущий внутренний срез):**
 > FINAL-01/02/03 интегрированы в `dev`; FINAL-03 — через merge-коммит
 > `ce4a19e1a1279dfd025a46b58947947ce48208ed` (PR #42).

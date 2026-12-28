@@ -263,5 +263,21 @@
         "criterion": "selector"
       }
     ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .treasure-grid. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "grid": "Проверь display и число равных колонок в grid-template-columns.",
+    "gap": "Одинаковое расстояние между соседями задаёт gap. Проверь значение."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Сокровища ждут свою сетку",
+    "success": "Сокровища собраны в два ряда.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
   }
 }

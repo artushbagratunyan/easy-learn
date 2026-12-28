@@ -257,5 +257,22 @@
         "criterion": "selector"
       }
     ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .island-card. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "width": "Ширину содержимого задаёт width: сверь её с заданием.",
+    "padding": "Место между текстом и рамкой задаёт padding. Проверь выданное значение.",
+    "border": "У border нужны толщина, solid и выданный шестизначный цвет."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Контуры острова ждут рамку",
+    "success": "Остров получил чёткие границы.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
   }
 }

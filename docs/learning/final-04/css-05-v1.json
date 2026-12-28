@@ -259,5 +259,21 @@
         "criterion": "selector"
       }
     ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .team. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "flex": "Включи flex-строку у общего контейнера, сохранив порядок имён в HTML.",
+    "gap": "Одинаковое расстояние между соседями задаёт gap. Проверь значение."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Команда ждёт построения",
+    "success": "Команда выстроилась в ряд.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
   }
 }

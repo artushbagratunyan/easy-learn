@@ -12,6 +12,13 @@
 всё ещё предстоит реализовать; аккаунтов, рейтинга и наград нет.
 Основная цель — 29/29 — не изменена.
 
+**FINAL-04A — CSS Kingdom contract (PROPOSED).** Подготовлен
+[один пакет утверждения CSS-02–07](docs/final-sprint/11-css-kingdom-contract.md),
+[threat model](docs/security/final-04-css-threat-model.md) и
+[план реализации](docs/final-sprint/12-css-implementation-plan.md).
+Новые CSS-миссии не реализованы/не опубликованы; runtime остаётся 10/29.
+CSS-01/v1 не меняется. Реализация FINAL-04B — после явного утверждения пакета.
+
 Проверки на финальном коде FINAL-03: **99 Django**, **69 frontend**,
 production build, dependency/security checks; Chromium, Firefox и Edge
 проверены в автоматическом браузерном gate.

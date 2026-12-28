@@ -257,5 +257,20 @@
         "criterion": "selector"
       }
     ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .map-text. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "typography": "Сверь font-size, font-weight и line-height. line-height здесь без единицы."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Записка ждёт читаемый текст",
+    "success": "Тропа читается без усилий.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
   }
 }
