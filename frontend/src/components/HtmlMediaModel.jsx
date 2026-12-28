@@ -1,8 +1,9 @@
 import { Link } from 'react-router-dom';
 import { HTML04_ASSET, html04PreviewModel } from '../services/html04Preview.js';
+import { documentPreviewModel } from '../services/htmlDocumentPreview.js';
 
-export default function HtmlMediaModel({ code }) {
-  const model = html04PreviewModel(code);
+export default function HtmlMediaModel({ code, document = false }) {
+  const model = document ? documentPreviewModel(code)?.media : html04PreviewModel(code);
   return <section className="html-media-model" aria-label="Схема изображения и ссылки">
     <h4>Схема результата: безопасная карта и адрес ссылки</h4>
     {model ? <>

@@ -1,5 +1,8 @@
 const CSP = "default-src 'none'; script-src 'none'; style-src 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; form-action 'none'; base-uri 'none'; navigate-to 'none'";
+import { documentBodyPreview } from './htmlDocumentPreview.js';
 const PROFILES = {
+  grouping: new Set(['div', 'h2', 'p']),
+  landmarks: new Set(['header', 'main', 'footer', 'h1', 'h2', 'p', 'ul', 'li']),
   first_words: new Set(["p", "div"]),
   headings: new Set(["h1", "h2", "p"]),
   lists: new Set(["h1", "h2", "p", "ul", "ol", "li"]),
@@ -11,6 +14,10 @@ const escapeText = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").r
 // This scanner never creates DOM nodes from source. Only exact, attribute-free
 // allowlisted tags can enter srcdoc; every other source token becomes text.
 export function previewDocument(source, profile) {
+  if (profile === 'island_document_v1') {
+    const body = documentBodyPreview(source);
+    return `<!doctype html><html><head><meta charset="utf-8"><meta http-equiv="Content-Security-Policy" content="${CSP}"></head><body>${body}</body></html>`;
+  }
   const allowed = PROFILES[profile] || new Set();
   const tokens = source.match(/<!--[\s\S]*?-->|<[^>]*>|[^<]+|</g) || [];
   let body = "";
