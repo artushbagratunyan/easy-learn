@@ -1,13 +1,23 @@
 # Easy Learn — последовательный план работ
 
-> **FINAL-03:** HTML-04–07 реализованы по явно утверждённым C-03 и пакету 05–07/v1.
-> После команды `publish_html_island` runtime — **10/29**, HTML Island — **7/7**.
-> Новое явное утверждение COUnT заменяет прежний отказ по 05–07.
-> [Отчёт](docs/final-sprint/10-html-island-implementation.md) имеет приоритет
-> над историческими статусами ниже. Ручная PC/physical Android приёмка текущей
-> фазы — **NOT RUN (owner-deferred)**; повторно не запрашивать, не считать PASS.
-> Существующие ветка feature/final-sprint-03 и Draft PR #42; merge запрещён.
-> FINAL-02 ранее интегрирован в dev (`7b5156a`). Цель 29/29 сохранена.
+> **HTML ISLAND MILESTONE — 28.12.2026 (текущий внутренний срез):**
+> FINAL-01/02/03 интегрированы в `dev`; FINAL-03 — через merge-коммит
+> `ce4a19e1a1279dfd025a46b58947947ce48208ed` (PR #42).
+> **HTML Island 7/7**, всего **10/29** проверяемых runtime-миссий
+> (HTML-01–07, CSS-01, JavaScript-01, Python-01). Для чистой тестовой БД
+> после seed/Wave31/intro выполнить `publish_html_island --dry-run`, затем
+> `publish_html_island`; серверный прогресс, старые Completion и строгая
+> изоляция учебного HTML сохранены.
+> Последний кодовой CI PR #42 — 3/3 SUCCESS; локально 99 Django/69 frontend
+> PASS. Приёмка новых HTML-04–07 на реальном ПК/Android:
+> **NOT RUN (owner-deferred)**, это не PASS и не публичный release gate.
+> Слияние в `dev` и дальнейшая синхронизация `main` — milestone, не
+> deployment, не объявление всего проекта завершённым.
+> Точные факты: [отчёт FINAL-03](docs/final-sprint/10-html-island-implementation.md)
+> и [матрица](docs/final-sprint/02-mission-readiness-matrix.md).
+> **Следующее:** CSS-02–07 после утверждения контрактов, цель 29/29 сохраняется.
+> Все следующие блоки — исторические записи предыдущих этапов, не текущие запреты
+> или статусы веток.
 
 > **FINAL-02:** PR #40 после исправлений ревью разрешён COUnT и слит merge-коммитом
 > `0e21d2d`. Работа идёт в `feature/final-sprint-02` от этой dev. Отдельная
