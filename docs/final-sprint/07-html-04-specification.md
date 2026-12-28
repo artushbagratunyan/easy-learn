@@ -1,9 +1,9 @@
 # HTML-04/v1 — «Путеводитель»
 
-Статус: **ПОЛНЫЙ ПРОЕКТ ДЛЯ УТВЕРЖДЕНИЯ, НЕ ОПУБЛИКОВАНО**.
+Статус: **УТВЕРЖДЁННЫЙ КОНТРАКТ C-03, 28.12.2026; НЕ ОПУБЛИКОВАНО**.
 mission_id `html-04`, content_version `1`, difficulty `basic`, order `4`,
 track `html`, lesson `html-foundations`, prerequisites `['html-03']`.
-Предлагаемый check_type — `html_structure`, отдельный validator/profile
+Принятый для реализации check_type — `html_structure`, отдельный validator/profile
 `media_links`. Сейчас html-04 отсутствует в validator registry и runtime.
 Ниже описана будущая реализация; FINAL-02 её не включает.
 
@@ -39,7 +39,7 @@ CSS, JavaScript, оболочка документа и загрузка сво�
 
 ## Визуальные примеры
 
-Одобренный для рассмотрения **документный черновик** карты:
+Утверждённая C-03 документная схема карты (runtime asset ещё не опубликован):
 
 ![Карта острова: тропа от берега к маяку.](assets/html-04-island-map.svg)
 
@@ -155,7 +155,7 @@ whitespace; регистр/пунктуация слов сохраняются.
 
 ## Предлагаемый preview без ослабления нынешней границы
 
-Выбран проект безопасного **схематического preview**, требующий утверждения:
+C-03 утверждает безопасный **схематический preview** для последующей реализации:
 learner img/a не добавляются в trusted DOM и не начинают навигацию/загрузку.
 Существующий HTML iframe остаётся `sandbox=""`, CSP с `img-src 'none'` и
 `default-src 'none'` не меняется. Новый ограниченный parser выдаёт типизированную
@@ -208,11 +208,13 @@ Android keyboard проверяются человеком; reduced motion не 
 документного проекта из базовых SVG-примитивов. Не копирует Figma/чужие карты,
 не содержит сторонних raster/font assets, scripts или внешних references.
 Системный sans-serif используется без включения font bytes.
-Предлагаемая лицензия схемы — CC0-1.0, **решение владельца PENDING**, текущая
-публикация не разрешена. Исторические artwork/авторы/лицензии сайта не меняются.
-В FINAL-03 после утверждения: зафиксировать SHA-256 этих точных bytes в manifest,
+Лицензия этой конкретной схемы — **CC0-1.0**, явно утверждена COUnT в C-03
+28.12.2026; sidecar `assets/html-04-island-map.svg.license`. Это решение не
+публикует runtime-миссию. Исторические artwork/авторы/лицензии сайта не меняются.
+В FINAL-03 при реализации: зафиксировать SHA-256 этих точных bytes в manifest,
 перенести asset по каноническому пути, проверить MIME и запрет неожиданной подмены.
-До принятия лицензии/asset manifest/runtime renderer HTML-04 остаётся BLOCKED.
+Лицензия/схема приняты; до реализации manifest, validator, renderer и их проверок
+runtime HTML-04 остаётся BLOCKED.
 
 SHA-256 документного SVG (UTF-8, LF):
 `0e7633e8a01cdab826e1c8272d301c9a7da532c674c84f1369490cf2af117aa4`.
@@ -220,8 +222,9 @@ SHA-256 документного SVG (UTF-8, LF):
 
 ## Критерий готовности к реализации FINAL-03
 
-COUnT утверждает цель/рубрику, точный alt/src/href, diagram asset и лицензию,
-схематический renderer либо отдельную стратегию настоящего preview. После этого
-пишутся validator/profile и positive/negative/security tests, затем publication
+COUnT уже утвердил цель/рубрику, точный alt/src/href, diagram asset/CC0 и
+схематический renderer без расширения CSP. Повторное согласование этих решений
+не требуется. В отдельном FINAL-03 пишутся validator/profile и
+positive/negative/security tests, затем publication
 только в disposable DB и human review. FINAL-02 не публикует HTML-04 и не
 расширяет действующие check capabilities.

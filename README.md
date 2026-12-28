@@ -4,15 +4,18 @@
 
 ## Состояние проекта
 
-**FINAL-02 — приёмка пилота и проект контента.** PR #40 слит в dev по
+**FINAL-02 — приёмка пилота и утверждённые контракты.** PR #40 слит в dev по
 отдельному разрешению COUnT; runtime остаётся 6/29. Локальный показ:
 `.\.venv\Scripts\python.exe tools/run_pilot.py` (Ctrl+C останавливает его серверы).
 Физический Android и независимая понятность не подтверждаются автоматикой.
 [Приёмка/команды/форма дефектов](docs/final-sprint/05-pilot-acceptance.md) ·
-[проект 29 миссий](docs/final-sprint/06-content-contract.md) ·
-[HTML-04 для утверждения](docs/final-sprint/07-html-04-specification.md) ·
+[контракт 29 миссий](docs/final-sprint/06-content-contract.md) ·
+[утверждённый HTML-04](docs/final-sprint/07-html-04-specification.md) ·
 [два объёма поставки](docs/final-sprint/08-release-scope.md).
-Новые учебные цели и HTML-04 не утверждены и не опубликованы.
+28.12.2026 COUnT подтвердил PC/физический Android PASS и явно утвердил C-01–C-04:
+вводные цели, последовательность 29, ограниченный HTML-04 preview/CC0 и вариант A.
+HTML-04 ещё не реализована/не опубликована. [Следующее задание FINAL-03](docs/final-sprint/09-final-03-task.md).
+PR #41 готовится к слиянию; разрешения на его merge/deployment/release нет.
 
 **Актуальный срез FINAL-01 (27.12.2026).** На исходном `8bc43c3` ветки
 `main`, `dev` и `feature/presentation-v1` совпадают. Есть шесть проверяемых
