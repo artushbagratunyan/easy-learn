@@ -1,5 +1,13 @@
 # Easy Learn — последовательный план работ
 
+> **FINAL-03:** HTML-04/v1 реализована по утверждённому C-03. После команды
+> `publish_html04` runtime — 7/29, HTML Island — 4/7. HTML-05–07 **не утверждены**
+> (ответ COUnT: «Пока не утверждаю; завершить HTML-04») и не реализованы.
+> [Отчёт](docs/final-sprint/10-html-island-implementation.md) имеет приоритет
+> над историческими статусами ниже. Новая ручная PC/Android приёмка — NOT RUN.
+> Существующие ветка feature/final-sprint-03 и Draft PR #42; merge запрещён.
+> FINAL-02 ранее интегрирован в dev (`7b5156a`). Цель 29/29 сохранена.
+
 > **FINAL-02:** PR #40 после исправлений ревью разрешён COUnT и слит merge-коммитом
 > `0e21d2d`. Работа идёт в `feature/final-sprint-02` от этой dev. Отдельная
 > [приёмка пилота](docs/final-sprint/05-pilot-acceptance.md),

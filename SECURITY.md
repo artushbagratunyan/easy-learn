@@ -1,5 +1,13 @@
 # Безопасность Easy Learn
 
+> **FINAL-03 / HTML-04:** новые a/img — только входные данные строгого scoped
+> validator. Пустой iframe sandbox и CSP (включая `img-src 'none'`) не расширены.
+> В доверенном DOM нет learner HTML/URL: схема использует только константные
+> src/href/alt после ограниченного lexer. SVG CC0 проверяется по SHA-256;
+> scripts, external references и foreignObject отсутствуют. Сервер сохраняет
+> CSRF/Origin, owner lock, version guard, replay/429/413 и лимиты исходника.
+> [Threat checks, evidence и manual gaps](docs/final-sprint/10-html-island-implementation.md).
+
 > **FINAL-01, 27.12.2026:** текущий каталог дополнен вводными CSS-01,
 > JavaScript-01 и Python-01. Их грамматики проверяются как данные, произвольный
 > код не исполняется: CSS ограничен двумя свойствами, JS — литеральным

@@ -1,5 +1,13 @@
 # Easy Learn — архитектура и логика проекта / Project Architecture
 
+> **FINAL-03 / HTML-04:** scoped HTML5 data validator (`html_island_check.py`),
+> version 1, prerequisite html-03. `publish_html04 --dry-run` проверяет весь
+> HTML baseline без записи; публикация транзакционна и сохраняет прежние ID.
+> Учебный iframe остаётся с пустым sandbox и CSP `img-src 'none'`. Отдельная
+> схема принимает только разобранную точную модель: показывает developer-owned
+> SVG и постоянный React Link, никогда learner src/href или raw HTML.
+> [Реализация и ограничения](docs/final-sprint/10-html-island-implementation.md).
+
 > Стартовый план продукта. Это проектная основа, а не обещание, что все перечисленные функции войдут в первую версию.
 
 > **Согласовано 28.11.2026:** дизайн Figma Make — визуальный и UX-референс, не техническая база. Технологии: React + Vite на обычном JavaScript (без TypeScript), Django + DRF, SQLite для первого этапа. Next.js и PostgreSQL не входят в начальный каркас. Решение о смене базы принимается по результатам проверки нагрузки перед публичным запуском.
