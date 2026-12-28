@@ -127,6 +127,7 @@ class Html04AttemptTests(TestCase):
         original_ids = list(MissionCompletion.objects.order_by('mission_id').values_list('id', flat=True))
         self.assertEqual(self.attempt('html-04', REFERENCE, version=2).status_code, 409)
         self.assertEqual(self.post('/api/challenges/html-04/attempts/', {'code': REFERENCE, 'content_version': 1, 'passed': True}).status_code, 400)
+        self.assertEqual(self.post('/api/challenges/html-04/attempts/', {'code': REFERENCE, 'content_version': 1, 'owner': 'forged'}).status_code, 400)
         self.assertEqual(self.post('/api/challenges/html-04/attempts/', {'code': REFERENCE, 'content_version': 1}, origin='http://evil.invalid').status_code, 403)
         anonymous = Client(enforce_csrf_checks=True)
         self.assertEqual(anonymous.post('/api/challenges/html-04/attempts/', '{}', content_type='application/json').status_code, 403)
@@ -142,6 +143,11 @@ class Html04AttemptTests(TestCase):
         self.assertEqual(list(MissionCompletion.objects.exclude(mission_id='html-04').order_by('mission_id').values_list('id', flat=True)), original_ids)
         state = self.client.get('/api/progress/').json()
         self.assertEqual(next(m for m in state['missions'] if m['mission_id']=='html-04')['state'], 'completed')
+        other = Client(enforce_csrf_checks=True)
+        token = other.get('/api/csrf/').json()['csrf_token']
+        self.assertEqual(other.post('/api/guest-session/', '{}', content_type='application/json', HTTP_X_CSRFTOKEN=token).status_code, 201)
+        self.assertEqual(other.post('/api/challenges/html-04/attempts/', json.dumps({'code': REFERENCE, 'content_version': 1}),
+                         content_type='application/json', HTTP_X_CSRFTOKEN=token, HTTP_IDEMPOTENCY_KEY=str(key)).status_code, 403)
 
     def test_rate_limit_and_source_body_bounds_do_not_bind_an_attempt(self):
         self.unlock()

@@ -1,4 +1,4 @@
-"""Serve the six-mission pilot with a dedicated DB and an optional private LAN IP.
+"""Serve the pilot with a dedicated DB and an optional private LAN IP.
 
 Ctrl+C stops only this launcher's own Django/Vite children. No firewall changes.
 """
@@ -34,13 +34,13 @@ def private_host(value):
 def source_sha():
     git = ['git', '-c', f'safe.directory={ROOT.as_posix()}']
     dirty = subprocess.check_output([*git, 'status', '--porcelain', '--untracked-files=normal',
-                                     '--', 'backend', 'frontend', 'tools'], cwd=ROOT, text=True)
+                                     '--', 'backend', 'frontend', 'tools', 'docs/learning'], cwd=ROOT, text=True)
     if dirty.strip():
         raise RuntimeError('Commit runtime/tool changes before acceptance so SHA identifies the running source.')
     return subprocess.check_output([*git, 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
-def prepare():
+def prepare(html04=False):
     if RUNTIME.resolve() != RUNTIME:
         raise RuntimeError('Pilot directories must stay inside the dedicated runtime path.')
     RUNTIME.mkdir(parents=True, exist_ok=True)
@@ -69,14 +69,21 @@ def prepare():
     for command in ('migrate', 'seed_learning_catalog', 'publish_wave31', 'publish_intro_missions'):
         subprocess.run([sys.executable, 'manage.py', command], cwd=ROOT / 'backend', env=env,
                        check=True, stdout=subprocess.DEVNULL)
+    if html04:
+        subprocess.run([sys.executable, 'manage.py', 'publish_html04'], cwd=ROOT / 'backend',
+                       env=env, check=True, stdout=subprocess.DEVNULL)
     return env
 
 
 def main():
+    global RUNTIME
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument('--html04', action='store_true', help='Seven missions in a separate FINAL-03 DB; preserve FINAL-02 data.')
     parser.add_argument('--lan-host', type=private_host, help='Bind Vite only to this private adapter IPv4.')
     parser.add_argument('--stop', action='store_true', help='Ask the dedicated launcher to stop its own children.')
     args = parser.parse_args()
+    if args.html04:
+        RUNTIME = ROOT / '.wave30-qa' / 'final03' / 'human'
     if args.stop:
         if args.lan_host:
             parser.error('--stop cannot be combined with --lan-host')
@@ -106,7 +113,7 @@ def main():
         if stop_request.resolve() != stop_request or stop_request.stat().st_nlink > 1:
             raise RuntimeError('Invalid pilot stop request path.')
         stop_request.unlink()  # Stale request, only after proving no old server owns the ports.
-    env = prepare()
+    env = prepare(args.html04)
     children, handles = [], []
     base = f'http://{host}:5173'
     try:
@@ -135,7 +142,8 @@ def main():
             if time.monotonic() >= deadline:
                 raise RuntimeError('Pilot health readiness timed out.')
             time.sleep(.25)
-        for mission_id, version in MISSIONS.items():
+        missions = {**MISSIONS, **({'html-04': 1} if args.html04 else {})}
+        for mission_id, version in missions.items():
             with opener.open(base + f'/api/challenges/{mission_id}/', timeout=5) as response:
                 mission = json.load(response)
                 if (mission.get('id'), mission.get('content_version')) != (mission_id, version):
@@ -143,7 +151,7 @@ def main():
         print(f'PILOT READY: {base}/', flush=True)
         print(f'Source SHA: {sha}', flush=True)
         print(f'Dedicated DB: {RUNTIME / "pilot.sqlite3"}', flush=True)
-        print('6 missions. Human acceptance remains NOT RUN until your report. Ctrl+C stops owned servers.', flush=True)
+        print(f'{len(missions)} missions. Human acceptance remains NOT RUN until your report. Ctrl+C stops owned servers.', flush=True)
         while True:
             if stop_request.exists():
                 if stop_request.resolve() != stop_request or not stop_request.is_file():
