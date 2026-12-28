@@ -1,4 +1,151 @@
-# FINAL-03 — HTML-04 implementation and acceptance
+# FINAL-03 — HTML Island 7/7: implementation and technical acceptance
+
+## Current scope and owner decisions
+
+Continuation starts at `de390ca13f24faf2ca3ea2890f8824762b711496` on the existing
+`feature/final-sprint-03`, Draft [PR #42](https://github.com/artushbagratunyan/easy-learn/pull/42).
+COUnT explicitly approved the complete exact [HTML-05/06/07 v1 package](../learning/final-03/html-05-07-approval.md).
+[Recorded decision](https://github.com/artushbagratunyan/easy-learn/pull/42#issuecomment-8148720762)
+and direct instruction supersede the earlier deferral of implementation.
+Manual PC and physical Android checks are deliberately **NOT RUN (owner-deferred)**.
+Do not ask for them again in this phase; this status is never PASS. Earlier
+six-mission human PASS does not cover the new missions.
+
+Validated implementation/tooling SHA: `d35a89e19b74a9d2edb5207d83db85af861f4f50`.
+The following delivery commit changes documentation only; its exact SHA and
+hosted CI result are provided in the final handoff / current PR head.
+
+**Implemented HTML Island: 7/7. Published disposable catalog: 10/29.**
+The remaining 19 missions, accounts, claim, rewards and arbitrary runners are
+outside this delivery. The approved full 29/29 release target remains unchanged.
+No new PR, branch, merge, release, deployment or PR-organization changes.
+
+## Delivered contracts and architecture
+
+| Mission/version | Exact delivered contract | Validation and preview |
+| --- | --- | --- |
+| HTML-04/v1 | Existing accepted C-03 map/link | Preserved scoped validator, fixed CC0 asset and schematic |
+| HTML-05/v1 | One div with h2 and two p, exact explorer card | Bounded strict fragment; grouping/text feedback; attribute-free div/h2/p iframe profile |
+| HTML-06/v1 | header/main/footer with exact headings, three trails and goodbye | Bounded strict fragment; landmarks/text feedback; scoped semantic profile |
+| HTML-07/v1 | Exact complete document: HTML5 doctype, html lang ru, head meta/title, body with areas/card/list/link/map | Separate strict document validator and typed document preview; syntax/document/landmarks/grouping/text/link/image/alt feedback |
+
+All payloads include theory, starter, precise instructions, three progressive
+hints, public criteria and lesson chapter. Public responses do not expose a
+separate reference answer, private rubric or client-awarded Completion.
+Reference corpus is developer-only test data. HTML-01–04 grading/versions are
+unchanged. HTML-07 prerequisites remain all six prior HTML missions.
+
+`publish_html_island --dry-run` validates the unchanged HTML-01–04 baseline,
+all three approved payloads and existing relationships; rolls back all writes.
+Real publication adds 05/06/07 and chapters atomically, rejects drift instead
+of overwriting owner data, and preserves old PKs, progress and replay records.
+Seed/Wave31/HTML04/intro/full publication can be repeated without truncating
+chapters or replacing records. No schema migration is needed.
+
+The React/Vite JavaScript + Django/DRF architecture and guest Attempt APIs are
+unchanged. See [security review](../security/final-03-html-completion-review.md).
+There is no DOMParser/innerHTML for the document source: a bounded lexer creates
+a typed tree, then synthesizes only attribute-free body elements in the original
+empty sandbox with the unchanged CSP. Head/title/doctype from learner source are
+never executed. Learner a is reduced to text and img is omitted from iframe;
+the map and world Link are separate fixed constants under the C-03 manifest.
+An invalid/unsupported document shows an honest preview placeholder. Preview
+is illustrative and cannot mark a mission complete.
+
+## Automated verification
+
+- Full Django suite: **99/99 PASS**. New scoped corpus: **111 cases** for 05–07,
+  plus the existing **53 cases** for 04. Explicit wrapper/doctype/namespace,
+  attribute order/case, entities/NFC/whitespace, nesting/count/byte bounds,
+  duplicate attrs, forbidden active HTML and exact rubric checks included.
+- New publication/progress tests: full rollback/dry-run/idempotence, baseline
+  refusal, missing validator, exact public API payload, preservation of old
+  Attempt/Completion IDs/data, real 01→07 unlock, stale409, forged owner400,
+  same key/body replay200 versus changed body409, CSRF/foreign Origin403,
+  source413, seven HTML completions and ten catalog entries. New suite rerun
+  **7/7 PASS** after adding the final three corpus variants.
+- Frontend: **69/69 PASS**, production build PASS. Three new tests cover all
+  new public capabilities/versions, immutable Attempt bodies, typed document
+  safety, all corpus preview outputs, inert URL/namespace/attribute handling
+  and decoded text escaping. Targeted suite rerun **3/3 PASS** on 111 cases.
+- Django check/migration drift PASS; production settings harness and disposable
+  legacy-upgrade/publication checks PASS. Existing HSTS includeSubDomains/preload
+  policy remains deferred to the actual deployment/domain review.
+- npm audit: **0 known vulnerabilities**; pip check PASS; Python PyPI/OSV audit
+  reported no known vulnerabilities in the locked installed dependencies.
+  Locks and dependency versions unchanged; snapshot, not a blanket guarantee.
+- Complete browser/security gate: **PASS**, exit 0, including all baseline and
+  new phases. **Chrome 159.0.8154.113 / Firefox 159.0 / Edge 159.0.4402.78 — PASS**.
+  Each new browser report confirms 111 cases, seven HTML completions and ten
+  runtime entries; old completion state preserved. Parent access rejected;
+  no active learner URLs, external requests, popups or downloads. Submitted
+  document sentinel absent from disposable DB/WAL/server logs.
+  Desktop and narrow-screen screenshots inspected; Firefox visibly renders
+  the typed body. Chromium full-page captures can leave offscreen iframe
+  compositing blank; frame DOM/content/isolation are independently asserted.
+- Hosted CI: verify separately on exact pushed delivery HEAD; local PASS does
+  not assert hosted PASS. Exact HEAD and CI URL are provided in the final handoff.
+
+## Browser/security gate and environments
+
+Command from root:
+
+```powershell
+.\.venv\Scripts\python.exe tools/run_security_gate.py --final-sprint --pilot --html-island
+```
+
+Stages preserve the original three-mission, six-mission, presentation and HTTP
+concurrency/retention/synthetic backup-restore suites, then the seven-catalog
+HTML-04 suite, then publish all HTML and run the ten-catalog suite. Every stage
+uses an owned disposable DB/process window. Rate resets apply only to that
+synthetic state; production limits, CSP, CSRF/Origin checks are not weakened.
+
+New browser scenario covers locked07, actual 01→07 passage, rejected starters,
+three hints each, 111 preview adversarial/positive cases, source privacy,
+server-only success, lost response with exact retry body/key, replay and stale
+version, old completion preservation, reload and fixed map/world route.
+Long HTML-07 editor is exercised with keyboard, both themes, 1366×768,
+390×844, 320×640 and 390×460 (keyboard-height simulation), no page overflow.
+Iframe parent access, active learner URLs and unexpected network/popups/downloads
+are checked. Emulation does not prove physical keyboard/device ergonomics.
+
+Evidence is local ignored `.wave30-qa/final03/completion-gate.log`,
+`completion-django.log`, `completion-frontend.log` and `completion/*` JSON/PNGs.
+No real learner source/DB/key is committed. The submitted synthetic document
+sentinel is checked against disposable SQLite/WAL/server logs.
+
+## Data and manual disposition
+
+Both previous pilot DB/key directories remain intact: FINAL-02 `final02/human`
+and the HTML-04 `final03/human`. The old launcher was stopped by its own scoped
+stop request to free the test port; no unrelated process was terminated.
+No migration/reseed/cleanup of either human database is performed.
+An explicit future `tools/run_pilot.py --html-island` chooses a **new**
+`.wave30-qa/final03/full-html-human` runtime and checks all ten versions.
+It is prepared for later use; human/device QA is **NOT RUN (owner-deferred)**.
+This is not an invitation or requirement to repeat the manual pass now.
+
+Full accessibility and beginner pedagogy review, independent review, real TLS,
+production ACL/scheduler/backups/restore and release readiness remain separate
+risks/gates. Owner-deferred manual QA does not close these or authorize release.
+
+## Next scoped stage
+
+Prepare the CSS Kingdom contract before implementation: preserve CSS-01 and its
+Completion; define CSS-02–07 exact theory/starters/hints/reference/rubrics for
+selectors, box model, layout, responsive composition and final integration.
+Specify isolated CSS preview and adversarial URL/import/style-boundary tests;
+reuse server Attempt/version/unlock contracts. Obtain approval of that exact
+content/security contract. Do not start CSS implementation, arbitrary code
+execution, new worlds, account/claim/rewards or deployment in this task.
+
+---
+
+The earlier partial-delivery report below is historical evidence only. Its
+unapproved/missing 05–07 statements and manual-test requests are superseded by
+the current owner decision and delivery status above.
+
+# Historical delivery: HTML-04 only
 
 ## Scope and decisions
 

@@ -1,5 +1,14 @@
 # Безопасность Easy Learn
 
+> **FINAL-03 / HTML-05–07:** точные рубрики и bounded HTML5 fragment/document
+> parsing; явные закрытия, namespace/unknown attrs/duplicate attrs/repair reject.
+> Для HTML-07 новый scoped typed document preview без DOMParser/innerHTML.
+> Неизменённые CSP/empty sandbox, только attribute-free body; learner a/img
+> не активируются. Сервер не fetch/execute, Completion остаётся server-owned.
+> [Review](docs/security/final-03-html-completion-review.md) и
+> [evidence](docs/final-sprint/10-html-island-implementation.md).
+> Ручная PC/physical Android приёмка **NOT RUN (owner-deferred)**.
+
 > **FINAL-03 / HTML-04:** новые a/img — только входные данные строгого scoped
 > validator. Пустой iframe sandbox и CSP (включая `img-src 'none'`) не расширены.
 > В доверенном DOM нет learner HTML/URL: схема использует только константные

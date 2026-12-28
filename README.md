@@ -4,12 +4,15 @@
 
 ## Состояние проекта
 
-**FINAL-03 — HTML-04/v1, частичное завершение HTML Island.** Реализованы
-4/7 HTML-миссий и 7/29 миссий всего после явной публикации. HTML-05–07
-не утверждены владельцем и не реализованы. [Отчёт и проверки](docs/final-sprint/10-html-island-implementation.md).
-Для отдельного семимиссионного пилота: `.\.venv\Scripts\python.exe tools/run_pilot.py --html04`.
-Он использует новую `.wave30-qa/final03/human`, сохраняя базу/ключ FINAL-02.
-Новая ручная PC/Android приёмка HTML-04: **NOT RUN**.
+**FINAL-03 — HTML Island 7/7.** Утверждённые HTML-04–07 реализованы;
+после явной публикации общий runtime — **10/29**, остальные треки ещё не завершены.
+[Отчёт и проверки](docs/final-sprint/10-html-island-implementation.md).
+Публикация после старых seed/Wave31/intro: `manage.py publish_html_island --dry-run`,
+затем `manage.py publish_html_island`. Команда транзакционна и не заменяет старые записи.
+Для отдельного полного пилота: `.\.venv\Scripts\python.exe tools/run_pilot.py --html-island`.
+Он использует новую `.wave30-qa/final03/full-html-human`, сохраняя обе прежние базы/ключи.
+Ручная PC/physical Android приёмка текущей фазы: **NOT RUN (owner-deferred)**;
+повторно не запрашивается и не считается PASS.
 Работа ведётся в существующих `feature/final-sprint-03` / Draft PR #42; merge не выполняется.
 
 **История FINAL-02 — приёмка пилота и утверждённые контракты.** PR #40 слит в dev по

@@ -1,5 +1,14 @@
 # Easy Learn — архитектура и логика проекта / Project Architecture
 
+> **FINAL-03 / HTML-05–07:** отдельные strict fragment validators для карточки
+> и landmarks; отдельный strict document validator для HTML-07. Typed tokenizer
+> на клиенте строит ограниченное дерево, затем синтезирует только attribute-free
+> body внутри прежнего iframe. Head/title/URL из исходника не выполняются;
+> a превращается в текст, img опускается; карта и переход остаются фиксированной
+> схемой C-03. `publish_html_island --dry-run`/publication добавляет три главы
+> атомарно; прежние seed/publish сохраняют полный урок, PK/Completion не заменяются.
+> Итог — HTML 7/7, всего 10/29; ручная приёмка NOT RUN (owner-deferred).
+
 > **FINAL-03 / HTML-04:** scoped HTML5 data validator (`html_island_check.py`),
 > version 1, prerequisite html-03. `publish_html04 --dry-run` проверяет весь
 > HTML baseline без записи; публикация транзакционна и сохраняет прежние ID.
