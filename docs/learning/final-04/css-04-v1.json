@@ -1,0 +1,261 @@
+{
+  "schema_version": "easy-learn/css-content-security-contract/1",
+  "approval_status": "PROPOSED_AWAITING_OWNER_APPROVAL",
+  "runtime_status": "NOT_IMPLEMENTED_NOT_PUBLISHED",
+  "mission": {
+    "id": "css-04",
+    "track": "css",
+    "lesson": "css-foundations",
+    "title": "Типографика карты",
+    "objective": "Настроить размер, насыщенность и межстрочный интервал читаемого текста.",
+    "description": "Одна задача CSS Kingdom на фиксированном игровом шаблоне.",
+    "instructions": "Сделай обе записки .map-text читаемыми: font-size 18px, font-weight 600 и line-height 1.5. Сохрани одно общее правило и готовый HTML.",
+    "explanation": "font-size задаёт размер букв. font-weight меняет насыщенность: 400 — обычное начертание, 600 — более плотное. line-height: 1.5 без единицы означает высоту строки в полтора размера шрифта; при 20px она составит 30px. Один класс может оформить оба абзаца карты. Шрифт выбирает платформа; внешние шрифты не нужны.",
+    "starter_code": ".map-text {\n  font-size: 16px;\n  font-weight: 400;\n  line-height: 1;\n}",
+    "hints": [
+      "Размер букв и расстояние между строками — разные свойства.",
+      "font-size использует px, line-height в этой задаче — число без единицы.",
+      "Насыщенность задаётся font-weight; сверяй три значения, не меняя сам текст."
+    ],
+    "expected_behavior": "Оба абзаца имеют размер 18px, насыщенность 600 и высоту строки 27px; текст переносится без обрезки.",
+    "check_type": "css_structure",
+    "public_criteria": [
+      "Используй только один указанный класс и перечисленные свойства; без HTML, новых селекторов, URL, CSS-escape и !important.",
+      "Сделай обе записки .map-text читаемыми: font-size 18px, font-weight 600 и line-height 1.5. Сохрани одно общее правило и готовый HTML.",
+      "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+    ],
+    "order": 4,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "css-03"
+    ]
+  },
+  "lessonTitle": "Первые стили",
+  "lessonContent": "Глава CSS-04. Типографика карты\n\nfont-size задаёт размер букв. font-weight меняет насыщенность: 400 — обычное начертание, 600 — более плотное. line-height: 1.5 без единицы означает высоту строки в полтора размера шрифта; при 20px она составит 30px. Один класс может оформить оба абзаца карты. Шрифт выбирает платформа; внешние шрифты не нужны.",
+  "fixed_html": {
+    "id": "css-04-fixture-v1",
+    "source": "<div class=\"map-copy\"><h2>Записка на карте</h2><p class=\"map-text\">От берега иди к маяку.</p><p class=\"map-text\">У поворота проверь карту.</p></div>",
+    "editable": false,
+    "ownership": "Оригинальный учебный шаблон Easy Learn, подготовленный для этого контракта; без стороннего задания, текста или нового asset."
+  },
+  "reference_solution": ".map-text {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+  "private_criteria": {
+    "parser_profile": "css-04-v1",
+    "required_base_selector": ".map-text",
+    "required_base_declarations": {
+      "font-size": "18px",
+      "font-weight": "600",
+      "line-height": "1.5"
+    },
+    "media": null,
+    "complete_exact_ir": true,
+    "grading": "Server AST -> canonical finite IR -> exact target equality. Browser/computed-style data from client is never evidence.",
+    "feedback_criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "typography"
+    ]
+  },
+  "grammar": {
+    "selectors": [
+      ".map-text"
+    ],
+    "rule_count": 1,
+    "top_level_media_count": 0,
+    "base_properties": {
+      "font-size": {
+        "value_grammar": "px_number",
+        "canonical_values": [
+          "16px",
+          "18px",
+          "20px"
+        ]
+      },
+      "font-weight": {
+        "value_grammar": "unitless_integer",
+        "canonical_values": [
+          "400",
+          "600",
+          "700"
+        ]
+      },
+      "line-height": {
+        "value_grammar": "unitless_decimal",
+        "canonical_values": [
+          "1",
+          "1.5",
+          "1.75"
+        ]
+      }
+    },
+    "aliases": {},
+    "media_properties": {},
+    "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+  },
+  "preview": {
+    "profile": "css-04-finite-preview-v1",
+    "kind": "fixed_html_plus_platform_enum_stylesheet",
+    "learner_css_in_dom": false,
+    "editable_html": false,
+    "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root[data-v-font-size=\"0\"] .map-text{font-size:16px;}\n.css-preview-root[data-v-font-size=\"1\"] .map-text{font-size:18px;}\n.css-preview-root[data-v-font-size=\"2\"] .map-text{font-size:20px;}\n.css-preview-root[data-v-font-weight=\"0\"] .map-text{font-weight:400;}\n.css-preview-root[data-v-font-weight=\"1\"] .map-text{font-weight:600;}\n.css-preview-root[data-v-font-weight=\"2\"] .map-text{font-weight:700;}\n.css-preview-root[data-v-line-height=\"0\"] .map-text{line-height:1;}\n.css-preview-root[data-v-line-height=\"1\"] .map-text{line-height:1.5;}\n.css-preview-root[data-v-line-height=\"2\"] .map-text{line-height:1.75;}\n",
+    "stylesheet_sha256_base64": "Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4=",
+    "wrapper_class": "css-preview-root",
+    "wrapper_theme_attribute": "data-theme: light|dark",
+    "state_attributes": {
+      "data-v-font-size": {
+        "0": "16px",
+        "1": "18px",
+        "2": "20px"
+      },
+      "data-v-font-weight": {
+        "0": "400",
+        "1": "600",
+        "2": "700"
+      },
+      "data-v-line-height": {
+        "0": "1",
+        "1": "1.5",
+        "2": "1.75"
+      }
+    },
+    "media_state_attributes": {},
+    "sandbox": "",
+    "referrer_policy": "no-referrer",
+    "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4='; style-src-elem 'sha256-Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+    "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+    "actual_width_label": true,
+    "confirms_completion": false,
+    "minimum_viewport_width_px": 240,
+    "viewport_height_px": 300,
+    "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+  },
+  "visual_assertions": {
+    "paragraph_count": 2,
+    "font_size_px": 18,
+    "font_weight": 600,
+    "line_height_px": 27,
+    "tolerance_px": 1
+  },
+  "accessibility": {
+    "fixed_text_and_order": true,
+    "contrast": "Тёмный текст #1f2937 на фиксированных карточках #ffffff/#ede9fe; темы и контраст проверяются до runtime acceptance.",
+    "controls": "Редактор -> Tab -> Проверить; iframe не перехватывает Tab. Подпись ограниченного preview, ошибки текстом, progressive hints.",
+    "mobile": "320/390px; единая прокрутка страницы, отдельная прокрутка кода по необходимости, без внутренней прокрутки панели задания; кнопка достижима при уменьшении высоты viewport.",
+    "editor_rows": [
+      5,
+      12
+    ],
+    "dark_light": true,
+    "reduced_motion": "Никаких анимаций в fixture; платформа уважает prefers-reduced-motion.",
+    "human_status": "NOT RUN (owner-deferred); не запрашивать повторно в текущей фазе."
+  },
+  "test_cases": {
+    "status": "SPECIFIED_NOT_EXECUTED_AS_RUNTIME",
+    "positive": [
+      {
+        "id": "P01-reference",
+        "code": ".map-text {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P02-whitespace-comments",
+        "code": "/* учебный пример */\n.map-text {\n  font-size :  18px; /* ok */\n  font-weight :  600; /* ok */\n  line-height :  1.5; /* ok */\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P03-property-order",
+        "code": ".map-text {\n  line-height: 1.5;\n  font-weight: 600;\n  font-size: 18px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P04-last-semicolon-optional",
+        "code": ".map-text {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P05-ascii-property-keyword-unit-case",
+        "code": ".map-text {\n  FONT-SIZE: 18PX;\n  FONT-WEIGHT: 600;\n  LINE-HEIGHT: 1.5;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P06-numeric-normalization",
+        "code": ".map-text {\n  font-size: 018px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01-starter",
+        "code": ".map-text {\n  font-size: 16px;\n  font-weight: 400;\n  line-height: 1;\n}",
+        "expected_passed": false,
+        "expected_preview": "render",
+        "criterion": "typography"
+      },
+      {
+        "id": "N02-selector",
+        "code": ".other {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N03-missing-property",
+        "code": ".map-text {\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N04-duplicate-property",
+        "code": ".map-text {\n  font-size: 18px; font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N05-unknown-property",
+        "code": ".map-text { position: fixed;\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N06-important",
+        "code": ".map-text {\n  font-size: 18px !important;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N07-extra-rule",
+        "code": ".map-text {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}\n.other { display: block; }",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "complexity"
+      },
+      {
+        "id": "N08-unclosed-block",
+        "code": ".map-text {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N09-selector-list",
+        "code": ".map-text, body {\n  font-size: 18px;\n  font-weight: 600;\n  line-height: 1.5;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      }
+    ]
+  }
+}

@@ -1,0 +1,271 @@
+{
+  "schema_version": "easy-learn/css-content-security-contract/1",
+  "approval_status": "PROPOSED_AWAITING_OWNER_APPROVAL",
+  "runtime_status": "NOT_IMPLEMENTED_NOT_PUBLISHED",
+  "mission": {
+    "id": "css-03",
+    "track": "css",
+    "lesson": "css-foundations",
+    "title": "Карточки команды",
+    "objective": "Использовать один класс и одно правило для нескольких готовых карточек.",
+    "description": "Одна задача CSS Kingdom на фиксированном игровом шаблоне.",
+    "instructions": "Оформи все три карточки команды одним правилом .team-card: background-color #ede9fe, border-radius 16px и padding 16px. HTML уже готов; не добавляй отдельные правила для имён.",
+    "explanation": "В HTML один class может стоять у нескольких элементов. Селектор с точкой выбирает все элементы этого класса: .badge относится ко всем class=\"badge\". Не нужно повторять правило для каждого участника. В готовом HTML три карточки имеют class=\"team-card\". padding уже знаком по прошлой миссии, фон и скругление — по порталу.",
+    "starter_code": ".team-card {\n  background-color: #ffffff;\n  border-radius: 0;\n  padding: 8px;\n}",
+    "hints": [
+      "Один класс в HTML связывает три карточки с одним CSS-правилом.",
+      "Точка перед именем выбирает класс; имя должно остаться team-card.",
+      "Не копируй правило трижды: проверь фон, скругление и внутренний отступ общего правила."
+    ],
+    "expected_behavior": "Все три карточки получают одинаковый светло-фиолетовый фон, углы и отступы; ни одна не остаётся неоформленной.",
+    "check_type": "css_structure",
+    "public_criteria": [
+      "Используй только один указанный класс и перечисленные свойства; без HTML, новых селекторов, URL, CSS-escape и !important.",
+      "Оформи все три карточки команды одним правилом .team-card: background-color #ede9fe, border-radius 16px и padding 16px. HTML уже готов; не добавляй отдельные правила для имён.",
+      "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+    ],
+    "order": 3,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "css-02"
+    ]
+  },
+  "lessonTitle": "Первые стили",
+  "lessonContent": "Глава CSS-03. Карточки команды\n\nВ HTML один class может стоять у нескольких элементов. Селектор с точкой выбирает все элементы этого класса: .badge относится ко всем class=\"badge\". Не нужно повторять правило для каждого участника. В готовом HTML три карточки имеют class=\"team-card\". padding уже знаком по прошлой миссии, фон и скругление — по порталу.",
+  "fixed_html": {
+    "id": "css-03-fixture-v1",
+    "source": "<div class=\"team-cards\"><div class=\"team-card\"><h2>Мира</h2><p>Картограф</p></div><div class=\"team-card\"><h2>Лев</h2><p>Проводник</p></div><div class=\"team-card\"><h2>Зара</h2><p>Хранитель маяка</p></div></div>",
+    "editable": false,
+    "ownership": "Оригинальный учебный шаблон Easy Learn, подготовленный для этого контракта; без стороннего задания, текста или нового asset."
+  },
+  "reference_solution": ".team-card {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+  "private_criteria": {
+    "parser_profile": "css-03-v1",
+    "required_base_selector": ".team-card",
+    "required_base_declarations": {
+      "background-color": "#ede9fe",
+      "border-radius": "16px",
+      "padding": "16px"
+    },
+    "media": null,
+    "complete_exact_ir": true,
+    "grading": "Server AST -> canonical finite IR -> exact target equality. Browser/computed-style data from client is never evidence.",
+    "feedback_criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "color",
+      "radius",
+      "padding"
+    ]
+  },
+  "grammar": {
+    "selectors": [
+      ".team-card"
+    ],
+    "rule_count": 1,
+    "top_level_media_count": 0,
+    "base_properties": {
+      "background-color": {
+        "value_grammar": "hex6",
+        "canonical_values": [
+          "#ffffff",
+          "#ede9fe"
+        ]
+      },
+      "border-radius": {
+        "value_grammar": "px_number_or_zero",
+        "canonical_values": [
+          "0",
+          "8px",
+          "16px"
+        ]
+      },
+      "padding": {
+        "value_grammar": "px_number",
+        "canonical_values": [
+          "8px",
+          "16px"
+        ]
+      }
+    },
+    "aliases": {
+      "background": "background-color"
+    },
+    "media_properties": {},
+    "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+  },
+  "preview": {
+    "profile": "css-03-finite-preview-v1",
+    "kind": "fixed_html_plus_platform_enum_stylesheet",
+    "learner_css_in_dom": false,
+    "editable_html": false,
+    "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .team-card{box-sizing:border-box;color:#1f2937;margin-bottom:8px}\n.css-preview-root[data-v-background-color=\"0\"] .team-card{background-color:#ffffff;}\n.css-preview-root[data-v-background-color=\"1\"] .team-card{background-color:#ede9fe;}\n.css-preview-root[data-v-border-radius=\"0\"] .team-card{border-radius:0;}\n.css-preview-root[data-v-border-radius=\"1\"] .team-card{border-radius:8px;}\n.css-preview-root[data-v-border-radius=\"2\"] .team-card{border-radius:16px;}\n.css-preview-root[data-v-padding=\"0\"] .team-card{padding:8px;}\n.css-preview-root[data-v-padding=\"1\"] .team-card{padding:16px;}\n",
+    "stylesheet_sha256_base64": "bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI=",
+    "wrapper_class": "css-preview-root",
+    "wrapper_theme_attribute": "data-theme: light|dark",
+    "state_attributes": {
+      "data-v-background-color": {
+        "0": "#ffffff",
+        "1": "#ede9fe"
+      },
+      "data-v-border-radius": {
+        "0": "0",
+        "1": "8px",
+        "2": "16px"
+      },
+      "data-v-padding": {
+        "0": "8px",
+        "1": "16px"
+      }
+    },
+    "media_state_attributes": {},
+    "sandbox": "",
+    "referrer_policy": "no-referrer",
+    "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI='; style-src-elem 'sha256-bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+    "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+    "actual_width_label": true,
+    "confirms_completion": false,
+    "minimum_viewport_width_px": 240,
+    "viewport_height_px": 360,
+    "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+  },
+  "visual_assertions": {
+    "card_count": 3,
+    "all_background_rgb": [
+      237,
+      233,
+      254
+    ],
+    "all_border_radius_px": 16,
+    "all_padding_px": 16
+  },
+  "accessibility": {
+    "fixed_text_and_order": true,
+    "contrast": "Тёмный текст #1f2937 на фиксированных карточках #ffffff/#ede9fe; темы и контраст проверяются до runtime acceptance.",
+    "controls": "Редактор -> Tab -> Проверить; iframe не перехватывает Tab. Подпись ограниченного preview, ошибки текстом, progressive hints.",
+    "mobile": "320/390px; единая прокрутка страницы, отдельная прокрутка кода по необходимости, без внутренней прокрутки панели задания; кнопка достижима при уменьшении высоты viewport.",
+    "editor_rows": [
+      5,
+      12
+    ],
+    "dark_light": true,
+    "reduced_motion": "Никаких анимаций в fixture; платформа уважает prefers-reduced-motion.",
+    "human_status": "NOT RUN (owner-deferred); не запрашивать повторно в текущей фазе."
+  },
+  "test_cases": {
+    "status": "SPECIFIED_NOT_EXECUTED_AS_RUNTIME",
+    "positive": [
+      {
+        "id": "P01-reference",
+        "code": ".team-card {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P02-whitespace-comments",
+        "code": "/* учебный пример */\n.team-card {\n  background-color :  #ede9fe; /* ok */\n  border-radius :  16px; /* ok */\n  padding :  16px; /* ok */\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P03-property-order",
+        "code": ".team-card {\n  padding: 16px;\n  border-radius: 16px;\n  background-color: #ede9fe;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P04-last-semicolon-optional",
+        "code": ".team-card {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P05-ascii-property-keyword-unit-case",
+        "code": ".team-card {\n  BACKGROUND-COLOR: #ede9fe;\n  BORDER-RADIUS: 16PX;\n  PADDING: 16PX;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P06-background-alias",
+        "code": ".team-card {\n  background: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01-starter",
+        "code": ".team-card {\n  background-color: #ffffff;\n  border-radius: 0;\n  padding: 8px;\n}",
+        "expected_passed": false,
+        "expected_preview": "render",
+        "criterion": "color"
+      },
+      {
+        "id": "N02-selector",
+        "code": ".other {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N03-missing-property",
+        "code": ".team-card {\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N04-duplicate-property",
+        "code": ".team-card {\n  background-color: #ede9fe; background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N05-unknown-property",
+        "code": ".team-card { position: fixed;\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N06-important",
+        "code": ".team-card {\n  background-color: #ede9fe !important;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N07-extra-rule",
+        "code": ".team-card {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}\n.other { display: block; }",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "complexity"
+      },
+      {
+        "id": "N08-unclosed-block",
+        "code": ".team-card {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N09-selector-list",
+        "code": ".team-card, body {\n  background-color: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N10-alias-duplicate",
+        "code": ".team-card {\n  background-color: #ede9fe; background: #ede9fe;\n  border-radius: 16px;\n  padding: 16px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      }
+    ]
+  }
+}
