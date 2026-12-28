@@ -31,7 +31,11 @@ class Command(BaseCommand):
             raise CommandError("Existing html-01 differs from the approved v2 baseline.")
         combined = extended_lesson(first["lessonContent"], payloads)
         if lesson.content not in (first["lessonContent"], combined):
-            raise CommandError("Existing lesson content differs from the approved baseline.")
+            from ...html04_content import complete_html04_lesson
+            complete = complete_html04_lesson(first['lessonContent'])
+            if lesson.content != complete:
+                raise CommandError("Existing lesson content differs from the approved baseline.")
+            combined = complete
         for payload in payloads:
             mission = payload["mission"]
             defaults = {field: mission[field] for field in PUBLIC_FIELDS}
