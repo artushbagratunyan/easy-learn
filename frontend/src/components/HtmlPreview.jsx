@@ -1,10 +1,13 @@
 import { previewDocument } from "../services/previewHtml.js";
 import { htmlCapability } from "../services/missionCapabilities.js";
+import HtmlMediaModel from './HtmlMediaModel.jsx';
 
 export default function HtmlPreview({ code, mission }) {
+  const profile = mission ? htmlCapability(mission)?.previewProfile : undefined;
   return <div className="html-preview">
     <iframe title="Изолированный предпросмотр HTML" sandbox="" referrerPolicy="no-referrer"
-      srcDoc={previewDocument(code, mission ? htmlCapability(mission)?.previewProfile : undefined)} />
+      srcDoc={previewDocument(code, profile)} />
+    {profile === 'media_links' && <HtmlMediaModel code={code} />}
     <p>Предпросмотр показывает только безопасные элементы. Результат миссии определяет серверная проверка.</p>
   </div>;
 }

@@ -3,6 +3,8 @@ const PROFILES = {
   first_words: new Set(["p", "div"]),
   headings: new Set(["h1", "h2", "p"]),
   lists: new Set(["h1", "h2", "p", "ul", "ol", "li"]),
+  // Active learner a/img are never emitted. The fixed schematic is outside this iframe.
+  media_links: new Set(['h1', 'p']),
 };
 const escapeText = (text) => text.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
 

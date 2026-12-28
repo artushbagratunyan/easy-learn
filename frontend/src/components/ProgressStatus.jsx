@@ -2,7 +2,7 @@ import { Link, useLocation } from "react-router-dom";
 import { isMissionId } from "../services/catalogSchema.js";
 import { progressMessage } from "../services/progressApi.js";
 
-const titles = { "html-01": "Первые слова", "html-02": "Название острова" };
+const titles = { "html-01": "Первые слова", "html-02": "Название острова", 'html-03': 'Снаряжение', 'html-04': 'Путеводитель' };
 
 function firstStep(mission, entry, progress) {
   const entries = progress.data?.missions || [];

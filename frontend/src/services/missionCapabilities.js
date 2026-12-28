@@ -1,6 +1,14 @@
 // Explicit client support, mirrored by trusted backend registrations. Future
 // missions need their own entry and a reviewed validator before publication.
 const HTML_MISSIONS = {
+  'html-04': {
+    version: 1, checkType: 'html_structure', previewProfile: 'media_links',
+    criteria: ['syntax', 'heading', 'link', 'image', 'alt'],
+    introduction: 'Прикрепи карту и переход на страницу острова.',
+    editor: { minRows: 5, maxRows: 14 }, codeTitle: 'Добавь ссылку и карту', previewTitle: 'Твой путеводитель',
+    sceneInitial: 'Карта ждёт своего места', sceneSuccess: 'Путеводитель готов!',
+    successText: 'Ты добавил ссылку, карту и её текстовое описание.',
+  },
   "html-01": {
     version: 2, checkType: "html_structure", previewProfile: "first_words",
     criteria: ["empty", "syntax", "paragraph", "text"],

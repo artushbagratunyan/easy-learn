@@ -1,0 +1,13 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 640 320" role="img" aria-labelledby="title desc">
+  <title id="title">Карта острова</title>
+  <desc id="desc">Тропа от берега слева к маяку справа.</desc>
+  <rect width="640" height="320" rx="24" fill="#e6f3f5"/>
+  <path d="M70 220 Q40 110 170 65 Q300 20 465 72 Q615 110 557 240 Q420 309 220 275Z" fill="#d6e6c7" stroke="#315b4b" stroke-width="4"/>
+  <path d="M135 228 Q210 155 315 185 T480 111" fill="none" stroke="#6b4226" stroke-width="9" stroke-dasharray="12 8"/>
+  <circle cx="135" cy="228" r="15" fill="#196b7a" stroke="#fff" stroke-width="4"/>
+  <path d="M454 145 L464 82 H490 L500 145Z" fill="#fff" stroke="#243b45" stroke-width="4"/>
+  <path d="M458 82 L477 62 L496 82Z" fill="#ab412d" stroke="#243b45" stroke-width="4"/>
+  <rect x="466" y="92" width="22" height="16" fill="#f2bd54" stroke="#243b45" stroke-width="3"/>
+  <text x="82" y="266" font-family="sans-serif" font-size="22" fill="#183943">Берег</text>
+  <text x="451" y="180" font-family="sans-serif" font-size="22" fill="#183943">Маяк</text>
+</svg>
