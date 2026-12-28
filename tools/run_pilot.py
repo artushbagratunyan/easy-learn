@@ -40,7 +40,7 @@ def source_sha():
     return subprocess.check_output([*git, 'rev-parse', 'HEAD'], cwd=ROOT, text=True).strip()
 
 
-def prepare(html04=False):
+def prepare(html04=False, html_island=False):
     if RUNTIME.resolve() != RUNTIME:
         raise RuntimeError('Pilot directories must stay inside the dedicated runtime path.')
     RUNTIME.mkdir(parents=True, exist_ok=True)
@@ -69,8 +69,11 @@ def prepare(html04=False):
     for command in ('migrate', 'seed_learning_catalog', 'publish_wave31', 'publish_intro_missions'):
         subprocess.run([sys.executable, 'manage.py', command], cwd=ROOT / 'backend', env=env,
                        check=True, stdout=subprocess.DEVNULL)
-    if html04:
+    if html04 or html_island:
         subprocess.run([sys.executable, 'manage.py', 'publish_html04'], cwd=ROOT / 'backend',
+                       env=env, check=True, stdout=subprocess.DEVNULL)
+    if html_island:
+        subprocess.run([sys.executable, 'manage.py', 'publish_html_island'], cwd=ROOT / 'backend',
                        env=env, check=True, stdout=subprocess.DEVNULL)
     return env
 
@@ -79,11 +82,16 @@ def main():
     global RUNTIME
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--html04', action='store_true', help='Seven missions in a separate FINAL-03 DB; preserve FINAL-02 data.')
+    parser.add_argument('--html-island', action='store_true', help='Ten missions in a new full-html-human DB; preserve both older pilots.')
     parser.add_argument('--lan-host', type=private_host, help='Bind Vite only to this private adapter IPv4.')
     parser.add_argument('--stop', action='store_true', help='Ask the dedicated launcher to stop its own children.')
     args = parser.parse_args()
     if args.html04:
         RUNTIME = ROOT / '.wave30-qa' / 'final03' / 'human'
+    if args.html_island:
+        if args.html04:
+            parser.error('Choose --html04 or --html-island, not both.')
+        RUNTIME = ROOT / '.wave30-qa' / 'final03' / 'full-html-human'
     if args.stop:
         if args.lan_host:
             parser.error('--stop cannot be combined with --lan-host')
@@ -113,7 +121,7 @@ def main():
         if stop_request.resolve() != stop_request or stop_request.stat().st_nlink > 1:
             raise RuntimeError('Invalid pilot stop request path.')
         stop_request.unlink()  # Stale request, only after proving no old server owns the ports.
-    env = prepare(args.html04)
+    env = prepare(args.html04, args.html_island)
     children, handles = [], []
     base = f'http://{host}:5173'
     try:
@@ -142,7 +150,8 @@ def main():
             if time.monotonic() >= deadline:
                 raise RuntimeError('Pilot health readiness timed out.')
             time.sleep(.25)
-        missions = {**MISSIONS, **({'html-04': 1} if args.html04 else {})}
+        missions = {**MISSIONS, **({'html-04': 1} if args.html04 else {}),
+                    **({f'html-0{n}': 1 for n in range(4, 8)} if args.html_island else {})}
         for mission_id, version in missions.items():
             with opener.open(base + f'/api/challenges/{mission_id}/', timeout=5) as response:
                 mission = json.load(response)
@@ -151,7 +160,7 @@ def main():
         print(f'PILOT READY: {base}/', flush=True)
         print(f'Source SHA: {sha}', flush=True)
         print(f'Dedicated DB: {RUNTIME / "pilot.sqlite3"}', flush=True)
-        print(f'{len(missions)} missions. Human acceptance remains NOT RUN until your report. Ctrl+C stops owned servers.', flush=True)
+        print(f'{len(missions)} missions. Human acceptance: NOT RUN (owner-deferred). Ctrl+C stops owned servers.', flush=True)
         while True:
             if stop_request.exists():
                 if stop_request.resolve() != stop_request or not stop_request.is_file():
