@@ -51,7 +51,10 @@ def main():
     modes.add_argument('--wave21', action='store_true')
     modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
     modes.add_argument('--final-sprint', action='store_true', help='Include presentation, six-mission and available-browser checks.')
+    parser.add_argument('--pilot', action='store_true', help='With --final-sprint, verify all six full learning cycles.')
     args = parser.parse_args()
+    if args.pilot and not args.final_sprint:
+        parser.error('--pilot requires --final-sprint')
     python = str(Path(args.python).resolve())
     for port in (8000, 5174, 5175):
         with socket.socket() as probe:
@@ -103,6 +106,12 @@ def main():
                 env['PRESENTATION_DISPOSABLE_GATE'] = '1'
                 env['PRESENTATION_GATE_PYTHON'] = python
                 env['PRESENTATION_SCREENSHOTS'] = str(ROOT / '.wave30-qa/final-sprint/presentation')
+                if args.pilot:
+                    env['PILOT_DISPOSABLE_GATE'] = '1'
+                    env['PILOT_GATE_PYTHON'] = python
+                    subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                    restart_owned_backend(children, commands, handles, env)
+                    subprocess.run(['node', 'tools/pilot_acceptance_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
                 subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
                 restart_owned_backend(children, commands, handles, env)
                 subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)

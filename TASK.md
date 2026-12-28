@@ -1,5 +1,21 @@
 # Easy Learn — последовательный план работ
 
+> **FINAL-02:** PR #40 после исправлений ревью разрешён COUnT и слит merge-коммитом
+> `0e21d2d`. Работа идёт в `feature/final-sprint-02` от этой dev. Отдельная
+> [приёмка пилота](docs/final-sprint/05-pilot-acceptance.md),
+> [контракт 29 миссий](docs/final-sprint/06-content-contract.md),
+> [HTML-04](docs/final-sprint/07-html-04-specification.md) и
+> [варианты релиза](docs/final-sprint/08-release-scope.md) дополняют FINAL-01.
+> Human PC/Android приёмка и content/scope решения фиксируются отдельно;
+> согласие участвовать не считается PASS. Цель 29/29 не сокращена,
+> HTML-04 не публикуется; merge FINAL-02/deployment/release не разрешены.
+> **Final Review, 28.12.2026:** COUnT сообщил PC PASS (Windows 11 / Firefox)
+> и отдельный полный physical Android PASS (POCO X6 Pro / HyperOS 3 / Firefox).
+> C-01–C-04 явно утверждены: вводные, граф 29, HTML-04 bounded preview/CC0 и A — 29/29.
+> PR #41 подготовлен к merge после финального CI; merge не разрешён и не выполняется.
+> Далее — [конкретное задание FINAL-03](docs/final-sprint/09-final-03-task.md),
+> без начала новых миссий в текущем Final Review.
+
 > **FINAL-01, 27.12.2026:** текущая цель — завершение существующего продукта;
 > оставшуюся реализацию выполняет COUnT самостоятельно. Старое распределение
 > ниже сохранено как история, права и авторство участников не меняются.
