@@ -1,0 +1,35 @@
+{
+  "mission": {
+    "id": "html-07",
+    "track": "html",
+    "lesson": "html-foundations",
+    "title": "База исследователя",
+    "objective": "Собрать полный HTML5-документ из освоенных областей, списка, карточки, ссылки и карты.",
+    "description": "Собрать полный HTML5-документ из освоенных областей, списка, карточки, ссылки и карты.",
+    "instructions": "Сохрани оболочку, lang=\"ru\", charset=\"utf-8\" и title «База исследователя». В body нужны соседние header, main, footer. В header — h1 «База исследователя». В main по порядку: h2 «Снаряжение»; p «Всё готово к путешествию.»; ul с li «Карта» и «Фонарь»; div с h2 «Исследователь», p «Имя: Мира», p «Роль: картограф»; a href=\"/worlds/html\" с текстом «Открыть HTML Island»; img src=\"/learning-assets/html-04/island-map-v1.svg\" alt=\"Карта острова: тропа от берега к маяку.\". В footer — p «До встречи на острове!». Другие элементы и атрибуты не нужны.",
+    "explanation": "doctype выбирает HTML5. html объединяет head с настройками и body с видимой страницей. title — название вкладки, meta charset=\"utf-8\" задаёт кодировку. title не заменяет h1. Видимое содержимое помещается в body. Оболочка уже дана, теперь собери знакомые области/карточку/карту внутри body.",
+    "starter_code": "<!doctype html>\n<html lang=\"ru\">\n  <head><meta charset=\"utf-8\"><title>База исследователя</title></head>\n  <body><p>Здесь будет база.</p></body>\n</html>",
+    "hints": [
+      "head содержит настройки, видимая страница — в body.",
+      "Сначала собери header/main/footer; затем наполни main знакомыми блоками.",
+      "В main идут h2, p, ul, div, a, img; используй карточку и адреса из прошлых миссий."
+    ],
+    "expected_behavior": "Разметка передаёт структуру из задания. Preview ограничен и не присуждает Completion; результат подтверждает сервер.",
+    "check_type": "html_structure",
+    "public_criteria": [
+      "один HTML5 doctype без public/system ID; один явный html с единственным lang=\"ru\"; head затем body. head содержит meta charset utf-8 (значение charset case-insensitive) и title с точным текстом. body содержит три области reference. В main ровно h2,p,ul,div,a,img с указанной структурой и текстами; div полностью совпадает с HTML-05; a/img — с принятой HTML-04. Все закрытия явные, кроме void meta/img. Только html lang, meta charset, a href, img src/alt разрешены; остальные attrs запрещены. Комментарии/пробелы между nodes допустимы; никакого другого текста снаружи document/regions. Document depth ≤8, элементов ≤128. Feedback: syntax, document, landmarks, grouping, text, link, image, alt. Проверки безопасности предшествуют зачёту."
+    ],
+    "order": 7,
+    "difficulty": "advanced",
+    "content_version": 1,
+    "prerequisites": [
+      "html-01",
+      "html-02",
+      "html-03",
+      "html-04",
+      "html-05",
+      "html-06"
+    ]
+  },
+  "lessonContent": "Глава 7. База исследователя\n\ndoctype выбирает HTML5. html объединяет head с настройками и body с видимой страницей. title — название вкладки, meta charset=\"utf-8\" задаёт кодировку. title не заменяет h1. Видимое содержимое помещается в body. Оболочка уже дана, теперь собери знакомые области/карточку/карту внутри body."
+}

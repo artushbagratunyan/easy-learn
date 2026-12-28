@@ -34,7 +34,10 @@ class Command(BaseCommand):
             from ...html04_content import complete_html04_lesson
             complete = complete_html04_lesson(first['lessonContent'])
             if lesson.content != complete:
-                raise CommandError("Existing lesson content differs from the approved baseline.")
+                from ...html_completion_content import complete_html_lesson
+                complete = complete_html_lesson(first['lessonContent'])
+                if lesson.content != complete:
+                    raise CommandError("Existing lesson content differs from the approved baseline.")
             combined = complete
         for payload in payloads:
             mission = payload["mission"]

@@ -36,7 +36,13 @@ class Command(BaseCommand):
                 raise CommandError('Published HTML baseline differs; no changes committed.')
         previous_lesson = extended_lesson(first['lessonContent'], approved_payloads())
         complete = complete_html04_lesson(first['lessonContent'])
-        if (lesson.content not in (previous_lesson, complete) or lesson.title != 'Основы HTML'
+        if lesson.content not in (previous_lesson, complete):
+            from ...html_completion_content import complete_html_lesson
+            full = complete_html_lesson(first['lessonContent'])
+            if lesson.content != full:
+                raise CommandError('Existing HTML lesson differs from the approved baseline.')
+            complete = full
+        if (lesson.title != 'Основы HTML'
                 or lesson.objective != first['mission']['objective'] or lesson.order != 1):
             raise CommandError('Existing HTML lesson differs from the approved baseline.')
         m = approved_html04()['mission']

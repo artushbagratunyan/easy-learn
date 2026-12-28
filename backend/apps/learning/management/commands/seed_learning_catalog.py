@@ -59,6 +59,10 @@ class Command(BaseCommand):
                 from ...html04_content import complete_html04_lesson
                 if existing.content == complete_html04_lesson(lesson_content):
                     lesson_content = existing.content
+                else:
+                    from ...html_completion_content import complete_html_lesson
+                    if existing.content == complete_html_lesson(lesson_content):
+                        lesson_content = existing.content
         lesson = seed_record(Lesson, "slug", "html-foundations", {
             "track": tracks["html"], "title": "Основы HTML", "objective": mission_fields["objective"],
             "content": lesson_content, "order": 1,
