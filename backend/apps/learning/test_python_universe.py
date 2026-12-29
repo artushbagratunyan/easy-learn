@@ -23,6 +23,15 @@ def command(name,**kwargs):call_command(name,stdout=StringIO(),**kwargs)
 
 
 class PythonModelTests(SimpleTestCase):
+    def test_print_values_remain_live_after_rebinding_and_invalid_fixture_list_fails(self):
+        literal='"'+'a'*128+'"'
+        kept=Machine(compile_program('python-07',f'x={literal}\nprint(x)\nx=0'),trace=False).start()
+        dropped=Machine(compile_program('python-07',f'x={literal}\nx=0'),trace=False).start()
+        self.assertGreater(kept.heap()-dropped.heap(),128)
+        self.assertEqual(kept.stdout,['a'*128])
+        for value in ([None],[[1]],[{}]):
+            with self.assertRaises(PythonRejected):kept.input(value,'fixture')
+
     def test_approved_references_alternatives_pass_and_every_starter_fails(self):
         for p in python_packets():
             mission=p['mission']['id']

@@ -9,6 +9,14 @@ import {pythonPreflight} from '../src/services/pythonLex.js';
 import manifest from '../src/services/pythonManifest.json' with {type:'json'};
 const load=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const corpus=await load('../../docs/learning/final-06/python-corpus.json');
+
+test('retained print values count toward live memory after rebinding and fixture lists reject non-scalars',()=>{
+ const literal=JSON.stringify('a'.repeat(128));
+ const kept=new PythonMachine(compilePython('python-07',`x=${literal}\nprint(x)\nx=0`),{trace:false}).start();
+ const dropped=new PythonMachine(compilePython('python-07',`x=${literal}\nx=0`),{trace:false}).start();
+ assert.ok(kept.heap()-dropped.heap()>128);assert.deepEqual(kept.stdout,['a'.repeat(128)]);
+ for(const v of [[null],[[1]],[{}]])assert.throws(()=>kept.input(v,'fixture'),PythonModelError);
+});
 test('Python public mission schema, version gates and source-only Attempt API',async()=>{
  for(let n=2;n<=7;n++){const p=await load(`../../docs/learning/final-06/python-0${n}-v1.json`),m=parseMission(p.mission),support=missionCapability(m);
   assert.deepEqual(m,p.mission);assert.equal(support.previewProfile,'python_bounded_v1');assert.equal(missionCapability({...m,content_version:2}),null);assert.equal(missionCapability({...m,check_type:'python_greeting'}),null);

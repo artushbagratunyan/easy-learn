@@ -20,7 +20,8 @@ export function decodePythonString(raw){
 }
 export function pythonPreflight(source){
  if(typeof source!=='string')rejectPython();
- pyBound('scalars',pyChars(source));
+ // Count scalars without a source-sized intermediate array; stop at N+1.
+ let scalarCount=0;for(const c of source)pyBound('scalars',++scalarCount);
  for(const c of source){const p=c.codePointAt(0);if(p>=0xd800&&p<=0xdfff||p<32&&!'\r\n\t'.includes(c)||p>=127&&p<=159||p>=0x202a&&p<=0x202e||p>=0x2066&&p<=0x2069)rejectPython();}
  pyBound('source',pyBytes(source));
  let lines=source.replaceAll('\r\n','\n').split('\n');if(lines.at(-1)==='')lines.pop();

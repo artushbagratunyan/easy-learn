@@ -57,6 +57,7 @@ def parser_cases():
 
 
 def main():
+    (ROOT/'.wave30-qa/final06-parser-research').mkdir(parents=True,exist_ok=True)
     selected, expected = [], []
     timings, peaks = [], []
     for case in parser_cases():

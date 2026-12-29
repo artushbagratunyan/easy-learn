@@ -76,8 +76,8 @@ export class PythonMachine{
   const v=value(tag,{identifier:++this.nextObject,tag,items},deps,operations);this.heap([v]);return v;
  }
  heap(extra=[],replacements=null){
-  const pending=[...this.globals.values()].filter(Boolean).concat(this.frames.flatMap(f=>[...f.values()].filter(Boolean)),[...this.inputCache.values()],this.temporaries,this.iterables,extra),seen=new Set(),seenValues=new Set(),groups=[this.globals,...this.frames];
-  let strings=groups.reduce((sum,g)=>sum+[...g.keys()].reduce((n,k)=>n+pyBytes(k),0),0),slots=0,memory=32*groups.length+groups.reduce((sum,g)=>sum+[...g.keys()].reduce((n,k)=>n+5+pyBytes(k),0),0)+4*(this.temporaries.length+this.iterables.length+this.inputCache.size)+wire(this.executed)+wire([...this.conditions].sort());
+  const pending=[...this.globals.values()].filter(Boolean).concat(this.frames.flatMap(f=>[...f.values()].filter(Boolean)),[...this.inputCache.values()],this.outputs,this.temporaries,this.iterables,extra),seen=new Set(),seenValues=new Set(),groups=[this.globals,...this.frames];
+  let strings=groups.reduce((sum,g)=>sum+[...g.keys()].reduce((n,k)=>n+pyBytes(k),0),0),slots=0,memory=32*groups.length+groups.reduce((sum,g)=>sum+[...g.keys()].reduce((n,k)=>n+5+pyBytes(k),0),0)+4*(this.temporaries.length+this.iterables.length+this.inputCache.size+this.outputs.length)+wire(this.executed)+wire([...this.conditions].sort());
   while(pending.length){const v=pending.pop();if(seenValues.has(v))continue;seenValues.add(v);memory+=16+[...v.deps,...v.operations].reduce((n,s)=>n+1+pyBytes(s),0);
    if(v.tag==='str'){strings+=pyBytes(v.data);memory+=v.encodedSize;}
    else if(['int','bool','none'].includes(v.tag))memory+=v.encodedSize;
@@ -159,7 +159,7 @@ export class PythonMachine{
  callValues(n,args){
   if(n.func.type==='Attribute'){const obj=this.lookup(n.func.value.id);if(obj.tag!=='dict'||args.length!==2||args[0].tag!=='str'||args[1].tag!=='int')reject('runtime');return this.read(obj,args[0],args[1]);}
   const name=n.func.id;
-  if(name==='print'){if(args.length!==1||!['str','int','bool'].includes(args[0].tag))reject();pyBound('stdout',this.stdout.length+1);const v=args[0];pyBound('output',[...this.stdout,v.data].reduce((n,x)=>n+pyBytes(x===true?'True':x===false?'False':String(x))+1,0));this.stdout.push(v.data);this.outputs.push(v);return this.scalar(null);}
+  if(name==='print'){if(args.length!==1||!['str','int','bool'].includes(args[0].tag))reject();pyBound('stdout',this.stdout.length+1);const v=args[0];pyBound('output',[...this.stdout,v.data].reduce((n,x)=>n+pyBytes(x===true?'True':x===false?'False':String(x))+1,0));pyBound('memory',this.program.memory+this.heap([v])+this.traceBytes+this.auditBytes+4);this.stdout.push(v.data);this.outputs.push(v);return this.scalar(null);}
   if(name==='len'){if(args.length!==1||!['str','list','dict','range'].includes(args[0].tag))reject('runtime');const v=args[0],size=v.tag==='str'?pyChars(v.data):v.tag==='range'?v.data.items[3]:v.data.items.length;return this.scalar(size,v.deps,merge(v.operations,['len']));}
   if(name==='range'){if(args.length<1||args.length>3)reject();const nums=args.map(v=>this.integer(v)),[start,stop,step]=nums.length===1?[0,nums[0],1]:nums.length===2?[nums[0],nums[1],1]:nums;if(!step)reject('runtime');const length=step>0?Math.max(0,Math.floor((stop-start+step-1)/step)):Math.max(0,Math.floor((start-stop-step-1)/(-step)));pyBound('collection',length);return this.collection('range',[start,stop,step,length],merge(...args.map(v=>v.deps)),merge(...args.map(v=>v.operations),['range']));}
   return this.invoke(name,args);
@@ -188,7 +188,7 @@ export class PythonMachine{
   }
  }
  input(raw,name){const deps=new Set([name]);if(raw&&typeof raw==='object'&&this.inputCache.has(raw)){const old=this.inputCache.get(raw);return value(old.tag,old.data,merge(old.deps,deps),old.operations);}
-  if(Array.isArray(raw)){pyBound('collection',raw.length);if(new Set(raw.map(v=>typeof v)).size>1)reject('runtime');const v=this.collection('list',raw.map(v=>this.scalar(v,deps)),deps);this.inputCache.set(raw,v);return v;}
+  if(Array.isArray(raw)){pyBound('collection',raw.length);if(new Set(raw.map(v=>typeof v)).size>1||raw.some(v=>!['string','number','boolean'].includes(typeof v)))reject('runtime');const v=this.collection('list',raw.map(v=>this.scalar(v,deps)),deps);this.inputCache.set(raw,v);return v;}
   if(raw&&typeof raw==='object'){const entries=Object.entries(raw);pyBound('collection',entries.length);for(const[k,v]of entries){this.scalar(k);if(typeof v!=='number'||!Number.isInteger(v))reject('runtime');}const v=this.collection('dict',entries.map(([k,v])=>[k,this.scalar(v,deps)]),deps);this.inputCache.set(raw,v);return v;}return this.scalar(raw,deps);}
  start(){this.block(this.program.tree.body);return this;}
 }

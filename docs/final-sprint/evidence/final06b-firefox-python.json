@@ -1,0 +1,11 @@
+{
+  "browser": "firefox",
+  "version": "159.0",
+  "status": "PASS",
+  "candidate_lab": true,
+  "default_runtime": "22/29; publication still blocked",
+  "fixtures": 43,
+  "layouts": 10,
+  "checks": "Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads",
+  "manual": "NOT RUN"
+}

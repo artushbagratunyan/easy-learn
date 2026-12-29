@@ -1,5 +1,7 @@
 # FINAL-06B — implementation handoff, acceptance incomplete
 
+**Updated in the timed continuation:** see [report27](27-final-06b-timed-continuation.md). Native oracle and three-browser candidate UI gates now PASS. Resource acceptance remains incomplete. The table below is the historical initial handoff.
+
 Owner approved FINAL-06B and the independent public8192/private trace65536 scope; see [approval25](25-final-06b-approval.md). No approved limits or contracts were relaxed.
 
 Implemented candidate: independent Python AST and JavaScript/Lezer data interpreters; bounded typed collections, function scopes, shared fuel and fixture isolation; Python02–07 theory/tasks/hints/alternatives/server rubrics; interactive trace preview; transactional publisher and progress-preservation tests. Learner source is never passed to eval/exec or native Python execution.

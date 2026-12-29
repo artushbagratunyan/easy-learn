@@ -249,7 +249,7 @@ class Machine:
         return value
 
     def heap(self,extra=(),replacements=None):
-        roots=[*(v for v in self.globals.values() if v is not None),*(v for f in self.frames for v in f.values() if v is not None),*(pair[1] for pair in self.input_cache.values()),*self.temporaries,*self.iterables,*extra]
+        roots=[*(v for v in self.globals.values() if v is not None),*(v for f in self.frames for v in f.values() if v is not None),*(pair[1] for pair in self.input_cache.values()),*self.outputs,*self.temporaries,*self.iterables,*extra]
         visited=set()
         seen_values=set()
         # Packed logical heap wire:16-byte value headers,32-byte collection/scope
@@ -258,7 +258,7 @@ class Machine:
         strings=sum(len(name) for group in groups for name in group)
         slots=0
         memory=32*len(groups)+sum(5+len(name) for group in groups for name in group)
-        memory+=4*(len(self.temporaries)+len(self.iterables)+len(self.input_cache))
+        memory+=4*(len(self.temporaries)+len(self.iterables)+len(self.input_cache)+len(self.outputs))
         memory+=self.executed_size+self.conditions_size
         pending=roots[:]
         while pending:
@@ -312,15 +312,16 @@ class Machine:
         old=scope.get(name)
         scope[name]=value
         try:
-            self.heap()
+            current_heap=self.heap()
         except PythonRejected:
             scope[name]=old
             raise
-        self.audit(dict(kind='name',name=name,deps=sorted(value.deps),operations=sorted(value.operations)))
+        self.audit(dict(kind='name',name=name,deps=sorted(value.deps),operations=sorted(value.operations)),heap_size=current_heap)
 
-    def audit(self,event,replacements=None):
+    def audit(self,event,replacements=None,*,heap_size=None):
         projected=self.audit_bytes+len(wire(event))+(1 if self.writes else 0)
-        bound('memory',self.program['memory']+self.heap(replacements=replacements)+self.trace_bytes+projected)
+        if heap_size is None:heap_size=self.heap(replacements=replacements)
+        bound('memory',self.program['memory']+heap_size+self.trace_bytes+projected)
         self.writes.append(event)
         self.audit_bytes=projected
 
@@ -544,6 +545,8 @@ class Machine:
             v=args[0]
             projected=self.stdout+[v.data]
             bound('output',sum(len(('True' if x is True else 'False' if x is False else str(x)).encode('utf-8'))+1 for x in projected))
+            # Retained print values remain heap roots even after rebinding the name.
+            bound('memory',self.program['memory']+self.heap([v])+self.trace_bytes+self.audit_bytes+4)
             self.stdout.append(v.data)
             self.outputs.append(v)
             return self.scalar(None)
@@ -656,7 +659,7 @@ class Machine:
             return Value(previous.tag,previous.data,previous.deps|deps,previous.operations)
         if type(value) is list:
             bound('collection',len(value))
-            if len({type(v) for v in value})>1:reject('runtime')
+            if len({type(v) for v in value})>1 or any(type(v) not in (str,int,bool) for v in value):reject('runtime')
             result=self.collection('list',[self.scalar(v,deps) for v in value],deps)
             self.input_cache[id(value)]=(value,result)
             return result
