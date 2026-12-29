@@ -168,7 +168,7 @@ class Value:
 
     def __post_init__(self):
         if not self.encoded_size and self.tag in ('str','int','bool','none'):
-            self.encoded_size=len(wire(self.data)) if self.tag=='str' else 4 if self.data is True or self.data is None else 5 if self.data is False else len(str(self.data))
+            self.encoded_size=(2 if self.data=='' else len(wire(self.data))) if self.tag=='str' else 4 if self.data is True or self.data is None else 5 if self.data is False else len(str(self.data))
         if self.tag=='str':self.string_bytes=len(self.data.encode('utf-8'))
         self.logical_size=16+self.encoded_size+sum(1+len(s) for s in (*self.deps,*self.operations))
 
@@ -198,6 +198,9 @@ class Machine:
         self.program=program
         self.overrides=overrides or {}
         self.globals={name:None for name in sorted(program['scopes'][id(program['tree'])])}
+        # Binding keys never change within a scope; only their values do.
+        self.scope_strings=sum(len(name) for name in self.globals)
+        self.scope_memory=32+sum(5+len(name) for name in self.globals)
         self.frames=[]
         self.temporaries=[]
         self.iterables=[]
@@ -225,8 +228,13 @@ class Machine:
     def fuel(self,amount=1):
         self.steps+=amount
         bound('steps',self.steps)
-        if perf_counter()-self.started>0.05:
-            reject('complexity')
+        elapsed=perf_counter()-self.started
+        if elapsed>0.05:
+            error=PythonRejected('complexity')
+            error.resource='fixture_ms'
+            error.value=elapsed*1000
+            error.limit=50
+            raise error
 
     def scalar(self,value,deps=frozenset(),operations=frozenset()):
         tag='bool' if type(value) is bool else 'int' if type(value) is int else 'str' if type(value) is str else 'none' if value is None else None
@@ -254,10 +262,9 @@ class Machine:
         seen_values=set()
         # Packed logical heap wire:16-byte value headers,32-byte collection/scope
         # headers,uint32 references,uint16 dictionary-key lengths,uint8 name lengths.
-        groups=[self.globals,*self.frames]
-        strings=sum(len(name) for group in groups for name in group)
+        strings=self.scope_strings
         slots=0
-        memory=32*len(groups)+sum(5+len(name) for group in groups for name in group)
+        memory=self.scope_memory
         memory+=4*(len(self.temporaries)+len(self.iterables)+len(self.input_cache)+len(self.outputs))
         memory+=self.executed_size+self.conditions_size
         pending=roots[:]
@@ -570,8 +577,12 @@ class Machine:
         if function is None or len(args)!=len(function.args.args):reject('runtime')
         bound('calls',len(self.frames)+1)
         frame={name:None for name in sorted(self.program['scopes'][id(function)])}
+        scope_strings=sum(len(name) for name in frame)
+        scope_memory=32+sum(5+len(name) for name in frame)
         for param,value in zip(function.args.args,args):frame[param.arg]=value
         self.frames.append(frame)
+        self.scope_strings+=scope_strings
+        self.scope_memory+=scope_memory
         try:
             self.heap()
             self.block(function.body)
@@ -579,6 +590,8 @@ class Machine:
             return result.value
         finally:
             self.frames.pop()
+            self.scope_strings-=scope_strings
+            self.scope_memory-=scope_memory
         return self.scalar(None)
 
     def block(self,statements):

@@ -20,3 +20,9 @@ Independent source N/N+1 for **all** remaining caps (particularly public wire, p
 Evidence: [native](evidence/final06b-native-oracle.json), [resources](evidence/final06b-resource-gate.json), [Chrome](evidence/final06b-chromium-python.json), [Firefox](evidence/final06b-firefox-python.json), [Edge](evidence/final06b-edge-python.json). Raw logs/screenshots remain in ignored .wave30-qa/final06b-browser.
 
 No merge, deployment, Release or FINAL-07; source branches PR44–46 remain unchanged.
+
+## Follow-up within the same timed session
+
+HEAD38cf7b4 exposed a real hosted Backend failure at8192fuel: the50ms guard fired before completion. The gate was not skipped or relaxed. A local20-run benchmark before the last optimisation also passed only17/20 at this boundary. Scope binding names are immutable: caching their byte totals removes repeated sums without changing logical memory values. Empty-string wire size2 is computed directly. After this optimisation,30/30 local8192fuel samples passed: p50=36.7195ms, p95=39.875ms, max=40.758ms. Exact1200-case parity and79-fixture trusted native oracle still PASS;12 Python Django tests PASS. The partial resource gate then passed at max36.464ms. Production deadline rejections now carry private fixture_ms diagnostics; public errors remain fixed complexity feedback.
+
+See [repeat evidence](evidence/final06b-fuel-repeat.json). Hosted CI for the new optimisation must be checked independently; do not reuse the earlier017e57e3/3 result. Final completion remains blocked until all remaining mandatory resource/security acceptance passes.
