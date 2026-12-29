@@ -46,6 +46,8 @@ def parser_cases():
         cases.append({'id':f'arithmetic-{i}','code':f'x = {expression}\nprint(x)\n'})
         cases.append({'id':f'conditional-{i}','code':f'x = {i}\nif x < 10:\n    y = 1\nelif x < 20:\n    y = 2\nelse:\n    y = 3\n'})
     cases.extend([
+        {'id':'blank-whitespace-eof','code':'x = 0\n   '},
+        {'id':'block-whitespace-eof','code':'if True:\n    x=0\n   '},
         {'id':'nested-for','code':'for a in range(2):\n    for b in range(3):\n        x = a + b\n'},
         {'id':'local-scopes','code':'x = 1\ndef f(a):\n    if a > 0:\n        x = 2\n    return x\n'},
         {'id':'implicit-lines','code':'x = (1 +\n    2)\nprint(x)'},

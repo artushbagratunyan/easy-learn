@@ -1,12 +1,12 @@
 {
-  "status": "PASS_PARTIAL_RESOURCE_GATE",
+  "status": "PASS_COMPONENT_RESOURCE_GATE",
   "counter_primitive_pairs": 40,
   "independent_source_pairs": 13,
   "source_cases": 26,
   "exact_client_server_parity": true,
   "limits_modified": false,
   "production_clock_enabled": true,
-  "max_parse_fixture_ms": 29.706,
+  "max_parse_fixture_ms": 43.303,
   "covered_cases": [
     "nodes-N",
     "nodes-N+1",
@@ -35,5 +35,5 @@
     "snapshots-N",
     "snapshots-N+1"
   ],
-  "remaining": "Independent source reachability/N+1 for all other caps, combined memory/allocation and browser worst-case gates remain incomplete. Primitive pairs are not source reachability evidence."
+  "remaining": "This13-pair component is not complete acceptance alone. Combine with check_python_all_quotas.py, heap oracle, worst allocation and browser gates; primitive pairs are not source reachability evidence."
 }

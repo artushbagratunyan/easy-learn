@@ -6,9 +6,13 @@ const node=(type,fields={})=>({type,...fields});
 const enumNode=type=>node(type);
 const ops={'+':'Add','-':'Sub','*':'Mult','//':'FloorDiv','%':'Mod','==':'Eq','!=':'NotEq','<':'Lt','<=':'LtE','>':'Gt','>=':'GtE','in':'In','not in':'NotIn'};
 const invalid=()=>{throw new Error('unsupported');};
-export function parsePythonCst(source) {
- pythonPreflight(source);
- const tree=strict.parse(source);
+export function parsePythonCst(source,metrics=null) {
+ const checked=pythonPreflight(source);
+ if(metrics)Object.assign(metrics,checked);
+ // Python treats EOF as an implicit final newline, including after a blank
+ // whitespace-only line. Lezer strict mode needs that terminator explicitly.
+ // Preflight still measures the original source; lexeme offsets stay unchanged.
+ const tree=strict.parse(source.endsWith('\n')?source:source+'\n');
  const text=n=>source.slice(n.from,n.to);
  const children=n=>{const out=[];for(let c=n.firstChild;c;c=c.nextSibling){if(c.type.isError)throw Error('syntax');if(c.name!=='Comment')out.push(c);}return out;};
  const names=parts=>parts.map(n=>n.name);

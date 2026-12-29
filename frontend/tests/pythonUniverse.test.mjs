@@ -1,5 +1,5 @@
 import assert from 'node:assert/strict';
-import {test} from 'node:test';
+import {test,mock} from 'node:test';
 import {readFile} from 'node:fs/promises';
 import {parseMission} from '../src/services/catalogSchema.js';
 import {missionCapability} from '../src/services/missionCapabilities.js';
@@ -9,6 +9,17 @@ import {pythonPreflight} from '../src/services/pythonLex.js';
 import manifest from '../src/services/pythonManifest.json' with {type:'json'};
 const load=async path=>JSON.parse(await readFile(new URL(path,import.meta.url),'utf8'));
 const corpus=await load('../../docs/learning/final-06/python-corpus.json');
+
+test('real fixture clock guard has inclusive50ms boundary and rejects next tick',()=>{
+ let clock=0;const timer=mock.method(performance,'now',()=>clock);
+ try{const p=compilePython('python-07','x=0'),m=new PythonMachine(p,{trace:false}).start();clock=50;m.fuel(0);clock=50.001;assert.throws(()=>m.fuel(0),e=>e.kind==='complexity'&&e.resource==='fixture_ms');}
+ finally{timer.mock.restore();}
+});
+test('fixture controls and recursive operands respect safe data boundaries',()=>{
+ for(const x of ['\x00','\t','\r','\u202e','\u2066'])assert.throws(()=>runPythonModel('python-07','x=0',{overrides:{x}}),PythonModelError);
+ assert.deepEqual(runPythonModel('python-07','def f():\n    return 1\nprint([0,2][f()])\nprint(1 <= f() < 3)').snapshot.stdout,[2,true]);
+ assert.deepEqual(runPythonModel('python-07','def f():\n    f=3\n    return f\nprint(f())').snapshot.stdout,[3]);
+});
 
 test('retained print values count toward live memory after rebinding and fixture lists reject non-scalars',()=>{
  const literal=JSON.stringify('a'.repeat(128));

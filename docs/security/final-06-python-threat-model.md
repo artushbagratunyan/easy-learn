@@ -1,5 +1,8 @@
 # FINAL-06A SECURITY — P-A на утверждение
 
+**Current implementation clarification:** owner approved P-A/contracts in report25 and the redundant-quota evidence rule in [report31](../final-sprint/31-final-06b-quota-rule-approval.md). Exact limits/guards are unchanged. Runtime evidence is indexed by final-sprint/evidence/final06b-all-quotas.json; old PROPOSED/unfinished statements below describe the historical checkpoint. Trace overflow is fail closed, per explicit owner approval25, and never truncation.
+
+
 29.12.2026. **PROPOSED, НЕ РЕАЛИЗОВАНО.** Связанное решение:
 [точные контракты Python02–07](../final-sprint/22-python-universe-contract.md).
 Ни parser, ни новый Python runtime, ни регистрации/публикация этим документом
@@ -123,7 +126,7 @@ unsupported до потенциально дорогого parser. Это не �
 | Fuel | ≤8192 charged steps/fixture, включая полный AST validation + node evaluation, primitive op, итерации, вызовы, проверенные scalar slots/chars при сравнении/membership/serialization. Нельзя amortize элементный цикл в один host call. Остаток общего бюджета передаётся каждому call. |
 | Attempt | ≤16 trusted fixtures, суммарный fuel≤131072. Parse/validate один раз на attempt; стоимость validation вычитается из каждого fixture budget, чтобы паритет с preview оставался воспроизводимым. |
 | Result | ≤16 print calls, каждый print ровно один scalar; stdout + visible state/return≤4096 UTF-8 bytes до allocation, newline учитывается. Serialized full fixture result≤8192 UTF-8 bytes; collection entries сохраняют порядок, без AST/source/host repr. |
-| Trace | ≤64 snapshots/fixture, каждый encoded≤8192bytes, суммарно≤65536bytes; при нехватке trace quota — фиксированное усечённое представление **без** продолжения trace allocation, grading не зависит от trace. Trace limit не сбрасывает fuel. |
+| Trace | ≤64 snapshots/fixture, каждый encoded≤8192bytes, суммарно≤65536bytes; при превышении trace quota — **fail closed** до добавления snapshot (утверждение25), без усечения или продолжения allocation. Trace limit не сбрасывает fuel. |
 | Logical memory | Source+normalized AST+heap+outputs+trace wire representation≤262144bytes/fixture; accounting проверять инкрементально до добавления. Parser/host object RSS не равен размеру serialization: отдельно measured allocation delta≤8MiB для Python parsing+fixture, ≤16MiB browser heap delta на отдельном исследовательском gate. |
 | Performance | Acceptance: parse+fixture≤50ms, full attempt≤500ms на описанном CI CPU; guards в evaluator fail closed, benchmark p50/p95/max и worst-case fixtures. Не обещать OS preemption synchronous parser. Мemory/time acceptance measured, не hard host sandbox quota. |
 
@@ -235,7 +238,9 @@ syntax — syntax; unimplemented construct — unsupported; division/index/key/
 type/local-uninitialized — runtime. Deadline guard не должен превращать
 превышение лимита в неправильный ответ или сохранять Completion.
 
-## Не закрытые этим пакетом gates
+## Исторический список gates предложения P-A
+
+Реализация/автоматизированная приёмка: [report32](../final-sprint/32-final-06b-completion.md), утверждённое уточнение доказательств: [31](../final-sprint/31-final-06b-quota-rule-approval.md). Ниже исходный список proposal, а не текущий перечень блокеров. Manual/physical QA NOT RUN; production infrastructure остаётся вне scope.
 
 Owner approval; actual Lezer package/security/conformance proof; реализация
 P-A; N/N+1/heap/time/parity/native tests; browser/device/a11y/pedagogy; infrastructure

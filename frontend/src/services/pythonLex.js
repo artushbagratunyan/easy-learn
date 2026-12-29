@@ -8,15 +8,22 @@ export const PY_LIMITS=Object.freeze({source:8192,scalars:8192,lines:128,line:51
  iterations:1024,steps:8192,fixtures:16,attempt_steps:131072,stdout:16,output:4096,wire:8192,
  snapshots:64,trace:65536,memory:262144});
 export const pyBound=(name,value)=>{if(value>PY_LIMITS[name]){const e=new PythonModelError('complexity');e.resource=name;e.value=value;e.limit=PY_LIMITS[name];throw e;}return value;};
-export const pyBytes=s=>new TextEncoder().encode(s).length;
+const utf8Encoder=new TextEncoder();
+export const pyBytes=s=>utf8Encoder.encode(s).length;
 export const pyChars=s=>[...s].length;
 const outside=new Set(['import','from','as','while','async','await','yield','class','try','except','finally','raise',
  'assert','global','nonlocal','with','del','lambda','match','case','pass','break','continue','None']);
 const arithmetic=new Set(['=','+=','+','-','*','//','%','==','!=','<','<=','>','>=','and','or','not','in']);
 export function decodePythonString(raw){
  if(!['"',"'"].includes(raw[0])||['"""',"'''"].includes(raw.slice(0,3)))rejectPython();
- let out='';for(let i=1;i<raw.length-1;i++){let c=raw[i];if(c==='\\'){c=raw[++i];if(!['\\','"',"'",'n'].includes(c))rejectPython();if(c==='n')c='\n';}else if(c==='\n'||c==='\r')rejectPython('syntax');out+=c;}
- pyBound('string',pyChars(out));pyBound('string_bytes',pyBytes(out));return out;
+ let out='',count=0,bytes=0;
+ for(let i=1;i<raw.length-1;i++){
+  let c=raw[i];if(c==='\\'){c=raw[++i];if(!['\\','"',"'",'n'].includes(c))rejectPython();if(c==='n')c='\n';}
+  else if(c==='\n'||c==='\r')rejectPython('syntax');
+  else if(c.charCodeAt(0)>=0xd800&&c.charCodeAt(0)<=0xdbff){c=raw.slice(i,i+2);i++;}
+  const point=c.codePointAt(0);pyBound('string',++count);bytes+=point<=0x7f?1:point<=0x7ff?2:point<=0xffff?3:4;pyBound('string_bytes',bytes);out+=c;
+ }
+ return out;
 }
 export function pythonPreflight(source){
  if(typeof source!=='string')rejectPython();

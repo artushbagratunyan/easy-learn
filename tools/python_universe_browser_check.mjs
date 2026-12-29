@@ -34,6 +34,7 @@ try{
   }
   await page.getByLabel('Набор входных данных',{exact:true}).selectOption('0');if(manifest[id].cases.length>1)assert.equal(await page.locator('.python-model-stdout').count(),0,'fixture changes clear stale output');
   await run.click();await editor.fill(packet.reference_solution+'\n# changed');assert.equal(await page.locator('.python-model-stdout').count(),0,'code changes clear stale output');await editor.fill(packet.reference_solution);
+  await editor.fill(packet.reference_solution+'\n# final06-python-source-sentinel');
   if(id==='python-07')await page.route('**/api/challenges/python-07/attempts/',async route=>{
    const request=route.request();assert.deepEqual(Object.keys(request.postDataJSON()).sort(),['code','content_version']);
    if(!lastResponse){lastBody=request.postData();lastKey=request.headers()['idempotency-key'];const response=await route.fetch();assert.equal(response.status(),201);lastResponse=await response.json();await route.abort('failed');}
@@ -63,5 +64,5 @@ try{
  await editor.fill('def plan_trip(a,b,c):\n    return 0\nprint("<img src=x onerror=alert(1)>")');await run.click();assert.equal(await page.getByLabel('Вывод Python',{exact:true}).textContent(),'<img src=x onerror=alert(1)>');assert.equal(await page.locator('.python-model img,.python-model script,.python-model iframe').count(),0);
  await editor.fill('import os');await run.click();await page.locator('.python-model-status').filter({hasText:manifest['python-07'].messages.unsupported}).waitFor();
  assert.deepEqual(errors,[]);assert.deepEqual(external,[]);assert.deepEqual(popups,[]);assert.deepEqual(downloads,[]);assert.equal(context.pages().length,1);
- await report({browser:name,version:browser.version(),status:'PASS',candidate_lab:true,default_runtime:'22/29; publication still blocked',fixtures,layouts,checks:'Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads',manual:'NOT RUN'});
+ await report({browser:name,version:browser.version(),status:'PASS',disposable_db:true,runtime:'28/29 after normal atomic publication',python:'7/7',fixtures,layouts,checks:'Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads',manual:'NOT RUN'});
 }catch(error){await report({browser:name,status:'FAIL',phase,reason:error.stack});throw error;}finally{await browser.close();}

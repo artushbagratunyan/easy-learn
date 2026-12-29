@@ -19,8 +19,8 @@ class Command(BaseCommand):
 
     @transaction.atomic
     def handle(self,*args,**options):
-        if any((f'python-0{n}',1) not in VALIDATORS for n in range(2,8)):
-            raise CommandError('Python acceptance incomplete: publication blocked. Complete all P-A gates before registering Python02–07.')
+        if any(not (v:=VALIDATORS.get((f'python-0{n}',1))) or v.check_type!='python_bounded' or not callable(v.validate) for n in range(2,8)):
+            raise CommandError('Python validator registry incomplete: publication blocked.')
         first=json.loads((Path(settings.BASE_DIR).parent/'frontend/src/features/learning/fixtures/intro-missions.json').read_text('utf-8'))[2]
         initial=first['mission']
         try:

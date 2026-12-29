@@ -1,6 +1,6 @@
 # FINAL-06B — architectural acceptance blocker: redundant quotas
 
-Status: **BLOCKED pending owner clarification**. This is a mathematical conflict in the requirement for every cap to have an independently reachable source-level N+1 while every other approved cap remains satisfied. It is not permission to raise limits, suppress guards or mark partial checks as complete.
+Historical status: **RESOLVED by explicit owner approval in [31](31-final-06b-quota-rule-approval.md)**. Original proof follows. This is a mathematical conflict in the requirement for every cap to have an independently reachable source-level N+1 while every other approved cap remains satisfied. It is not permission to raise limits, suppress guards or mark partial checks as complete.
 
 Verified starting HEAD076529e0de75e15df9b3d72c556a2ad833d103c0 matches origin/feature/final-sprint-06. Working tree was clean. Hosted run52550277433 is SUCCESS3/3, including unchanged8192fuel30repetitions (p95=39.443ms,max=40.439ms), existing regression and candidate Chromium gate. Prior three-browser local acceptance and test counts remain as reported in27/29. No implementation was restarted.
 

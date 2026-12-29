@@ -74,11 +74,11 @@ def main():
     child=subprocess.run(['node','tools/python_client_model.mjs'],cwd=ROOT,input=json.dumps(cases),text=True,encoding='utf-8',capture_output=True,check=True,timeout=30)
     client=json.loads(child.stdout)
     for case,server,actual in zip(cases,native,client,strict=True):assert server==actual,(case['id'],server,actual)
-    evidence=dict(status='PASS_PARTIAL_RESOURCE_GATE',counter_primitive_pairs=len(LIMITS),
+    evidence=dict(status='PASS_COMPONENT_RESOURCE_GATE',counter_primitive_pairs=len(LIMITS),
         independent_source_pairs=len(cases)//2,source_cases=len(cases),
         exact_client_server_parity=True,limits_modified=False,production_clock_enabled=True,
         max_parse_fixture_ms=round(max(times),3),covered_cases=[c['id'] for c in cases],
-        remaining='Independent source reachability/N+1 for all other caps, combined memory/allocation and browser worst-case gates remain incomplete. Primitive pairs are not source reachability evidence.')
+        remaining='This13-pair component is not complete acceptance alone. Combine with check_python_all_quotas.py, heap oracle, worst allocation and browser gates; primitive pairs are not source reachability evidence.')
     (ROOT/'docs/final-sprint/evidence/final06b-resource-gate.json').write_text(json.dumps(evidence,indent=2)+'\n','utf-8')
     print(json.dumps(evidence,indent=2))
 

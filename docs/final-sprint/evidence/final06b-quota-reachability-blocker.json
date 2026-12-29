@@ -1,8 +1,8 @@
 {
-  "status": "BLOCKED_INDEPENDENT_SOURCE_N_PLUS_ONE_UNREACHABLE",
+  "status": "PASS_OWNER_APPROVED_DERIVED_QUOTA_PROOF",
   "source_execution": "Typed data models only; no native source execution",
   "limits_changed": false,
-  "publication": "BLOCKED",
+  "publication": "Pending complete runtime acceptance",
   "string_bytes": {
     "limit": 512,
     "positive_source_scalars": 128,
@@ -38,7 +38,15 @@
       8192
     ],
     "positive_total": 131072,
+    "source": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\nfor iiiii in range(31):\n    if xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx==xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:\n        y=0",
+    "elapsed_attempt_ms": 73.17230000626296,
+    "all_fixture_and_attempt_clock_guards_enabled": true,
+    "source_n_plus_one_rejection": {
+      "resource": "steps",
+      "value": 8193,
+      "limit": 8192
+    },
     "proof": "For F<=16 fixtures and each nonnegative fuel_i<=8192, sum(fuel_i)<=16*8192=131072. A total131073 requires violating fixture count or per-fixture fuel first."
   },
-  "acceptance_change_required": "Owner must clarify acceptance for mathematically redundant quotas. Source-only independent N+1 for these caps cannot be implemented with the approved limits unchanged. Direct guard N/N+1 plus implication proof and fail-closed source rejection are possible, but are NOT equivalent to the currently required independent source N+1."
+  "owner_approved_rule": "Owner explicitly approved implication proof + reachable source N + direct guard N/N+1 + actual source N+1 rejection identifying the applicable guard for proven redundant quotas. Numerical caps and protections unchanged."
 }

@@ -74,9 +74,9 @@ def main():
         assert peak<=8*1024*1024,(number,peak)
         measured.append(peak)
     checks.append('six reference parse+fixture allocation peaks <=8MiB with real guard')
-    report=dict(status='PASS_PARTIAL_MEMORY_SECURITY_GATE',checks=checks,
+    report=dict(status='PASS_COMPONENT_MEMORY_SECURITY_GATE',checks=checks,
         python_allocation_max_bytes=max(measured),limits_changed=False,
-        remaining='All-cap independent source reachability and worst-case allocation/host concurrency proof remain incomplete. Synthetic accounting tests do not replace source N/N+1. Publication remains blocked.')
+        remaining='This component is combined with all40quota evidence, uncached heap oracle and worst-process/browser allocation gates by check_python_runtime_gate.py. Synthetic accounting tests alone do not replace source evidence. Production concurrency and OS hard quotas are separate deployment scope.')
     (ROOT/'docs/final-sprint/evidence/final06b-memory-security.json').write_text(json.dumps(report,indent=2)+'\n','utf-8')
     print(json.dumps(report,indent=2))
 

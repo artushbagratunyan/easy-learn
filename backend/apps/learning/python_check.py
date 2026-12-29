@@ -35,7 +35,7 @@ def inputs(program,values,key):
         require(sum(isinstance(n,ast.Name) and isinstance(n.ctx,ast.Store) and n.id==name for n in ast.walk(program['tree']))==1,key)
 
 
-def grade(mission,program):
+def grade(mission,program,*,attempt_started=None):
     n=int(mission[-1])
     flat=list(ast.walk(program['tree']))
     fixtures=total=0
@@ -43,7 +43,7 @@ def grade(mission,program):
         nonlocal fixtures,total
         fixtures+=1
         bound('fixtures',fixtures)
-        machine=Machine(program,overrides,trace=False).start()
+        machine=Machine(program,overrides,trace=False,attempt_deadline=attempt_started+.5 if attempt_started is not None else None).start()
         returned=None
         if args is not None:
             values=[machine.input(v,f'arg{i}') for i,v in enumerate(args)]
@@ -107,6 +107,8 @@ def grade(mission,program):
             require(m.plain(routes)=={'dict':[['Порт',6],['Музей',2]]},'preserve')
             require(m.stdout==[{'Порт':6,'Музей':2}.get(query,-1),2] and len(m.outputs)==2 and 'len' in m.outputs[1].operations,'output')
             require('query' in m.outputs[0].deps or 'query' in m.conditions,'lookup')
+            require(m.executed.get('Get',0)>0 or m.executed.get('Membership',0)>0,'lookup')
+            require('routes' in m.outputs[0].deps or 'routes' in m.conditions,'lookup')
     else:
         function=program['functions'].get('plan_trip')
         require(function and len(function.args.args)==3,'function')
@@ -114,6 +116,17 @@ def grade(mission,program):
             m,returned=run(args=[stops,costs,budget])
             require(returned and returned.tag=='int' and returned.data==expected and not m.stdout,'cases')
             require(m.executed.get('For',0)>0 and m.executed.get('Return',0)>0,'integration')
+            if stops:
+                require(m.executed.get('Get',0)>0 or m.executed.get('Membership',0)>0,'integration')
+                known=all(stop in costs for stop in stops)
+                # Enforce the already-approved integration rubric, rather than
+                # accepting a table of answers to the published fixtures.
+                if known and expected>=0:
+                    require({'arg0','arg1'}<=returned.deps and 'Add' in returned.operations,'integration')
+                    require(any(w['kind']=='name' and 'Add' in w['operations'] and {'arg0','arg1',w['name']}<=set(w['deps']) for w in m.writes),'integration')
+                    require(m.iterations>=len(stops),'integration')
+                require({'arg0','arg1'}<=m.conditions,'integration')
+                if known:require('arg2' in m.conditions,'integration')
     return {'fixtures':fixtures,'steps':total}
 
 
@@ -121,7 +134,7 @@ def check_python_mission(mission,source):
     packet=python_packet(mission)
     started=perf_counter()
     try:
-        grade(mission,compile_program(mission,source))
+        grade(mission,compile_program(mission,source),attempt_started=started)
         if perf_counter()-started>0.5:reject('complexity')
     except PythonRejected as error:
         key=error.kind if error.kind in packet['feedback_criteria'] else 'runtime'

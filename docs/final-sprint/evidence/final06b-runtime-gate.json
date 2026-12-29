@@ -1,0 +1,48 @@
+{
+  "status": "SUPERSEDED_LOCAL_RUN_NOT_FINAL_HEAD_ACCEPTANCE",
+  "scope": "Independent models/parser/corpus/native, all40quota evidence under owner rule, logical heap oracle, allocation and production-clock performance; browser and HTTP/publication suites remain separately mandatory",
+  "commands": [
+    [
+      "tools/build_python_content.py",
+      "--check"
+    ],
+    [
+      "tools/sync_python_manifest.mjs",
+      "--check"
+    ],
+    [
+      "tools/build_python_corpus.py",
+      "--check"
+    ],
+    [
+      "tools/check_python_parser.py"
+    ],
+    [
+      "tools/check_python_parity.py"
+    ],
+    [
+      "tools/check_python_native_oracle.py"
+    ],
+    [
+      "tools/check_python_all_quotas.py"
+    ],
+    [
+      "tools/check_python_resources.py"
+    ],
+    [
+      "tools/check_python_memory_security.py"
+    ],
+    [
+      "tools/check_python_heap_oracle.py"
+    ],
+    [
+      "tools/check_python_allocations.py"
+    ],
+    [
+      "tools/benchmark_python.py"
+    ]
+  ],
+  "limits_changed": false,
+  "owner_redundant_rule_approved": true,
+  "remaining": "Current exact-HEAD hosted CI must regenerate and pass every command. Latest local aggregate FAIL on Windows fixture_ms50; no retry result substitutes for final hosted run."
+}

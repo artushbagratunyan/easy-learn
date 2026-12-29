@@ -1,5 +1,6 @@
 """Package approved contract22 text verbatim; does not register/publish runtime."""
 import json
+import sys
 from pathlib import Path
 import re
 
@@ -58,7 +59,10 @@ def main():
             supported_profile=section.split('**Профиль:**',1)[1].strip(),
             approved_section=section,feedback_criteria=[*COMMON,*RUBRICS[n]],feedback_messages={**COMMON,**RUBRICS[n]})
         path=directory/f'{identifier}-v1.json'
-        path.write_text(json.dumps(packet,ensure_ascii=False,indent=2)+'\n','utf-8')
+        encoded=json.dumps(packet,ensure_ascii=False,indent=2)+'\n'
+        if '--check' in sys.argv:
+            if path.read_text('utf-8')!=encoded:raise AssertionError(f'Approved packet drift: {identifier}')
+        else:path.write_text(encoded,'utf-8')
     print('PASS six approved content packages created; no runtime registration, graph mutation or DB publication.')
 
 

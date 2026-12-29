@@ -1,17 +1,13 @@
 # Матрица готовности 29 миссий
 
-**Текущий блокер приёмки:** [математически недостижимые независимые N+1](30-final-06b-redundant-quota-blocker.md)
-для string_bytes512 при128scalars и attempt fuel131072 при16×8192.
-Требуется уточнение owner acceptance rule; лимиты/контракты не изменены.
-Публикация остаётся закрытой; FINAL-06B не завершён.
+**FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
+Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
+136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
+[Итоговый отчёт](32-final-06b-completion.md) · [Утверждённое правило избыточных квот](31-final-06b-quota-rule-approval.md).
+Рабочие БД не менялись. Manual/physical QA **NOT RUN**; merge/deployment/Release/FINAL-07 не выполняются.
+Точный итог hosted CI — в [PR47](https://github.com/artushbagratunyan/easy-learn/pull/47); прежний зелёный SHA не считается финальным.
 
-**Текущий статус FINAL-06B: кандидат реализован, приёмка НЕ завершена.**
-Контракты/P-A утверждены владельцем. [CI housekeeping28](28-final-06b-ci-housekeeping.md). [Продолжение27](27-final-06b-timed-continuation.md). [Результаты и оставшиеся gates](26-final-06b-implementation.md).
-Runtime по умолчанию **22/29**, Python **1/7**; новые02–07 закрыты до полной приёмки.
-PASS:129 Django,91 frontend,1200 differential,310 parser,79 trusted native fixtures; Chrome/Firefox/Edge candidate gates.
-Native oracle и headless Python UI/API в трёх браузерах PASS. Полные resource/security acceptance и все N/N+1 — INCOMPLETE; manual QA NOT RUN.
-Следующие записи FINAL-06A/PRE — исторические и заменены этим статусом.
-
+Ниже сохранены исторические контрольные точки, заменённые текущим статусом.
 
 **FINAL-06-PRE/A — текущая контрольная точка:** runtime **22/29**, Python **1/7**.
 Шесть полных [контрактов22](22-python-universe-contract.md) и
@@ -78,12 +74,12 @@ Runtime означает доступность в **одноразовой пр
 | javascript-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | javascript-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | python-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; вычисления перенесены в будущую 02 |
-| python-02 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
-| python-03 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
-| python-04 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
-| python-05 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
-| python-06 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
-| python-07 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
 | final-01 | П | — | — | — | — | — | — | — | — | BLOCKED: утверждённый контракт и четыре завершающих миссии |
 
 ## Источники и различия версий

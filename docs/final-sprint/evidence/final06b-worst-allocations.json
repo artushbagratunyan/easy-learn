@@ -1,0 +1,75 @@
+{
+  "status": "PASS",
+  "cases": [
+    {
+      "id": "nodes-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 491520,
+      "measurement": "Fresh-process parser peak RSS delta"
+    },
+    {
+      "id": "steps-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 348160,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "snapshots-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 126976,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "objects-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 790528,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "slots-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 880640,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "live_bytes-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 172032,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "memory-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 524288,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "source-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 176128,
+      "measurement": "Fresh-process parser peak RSS delta"
+    },
+    {
+      "id": "tokens-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 528384,
+      "measurement": "Fresh-process parser peak RSS delta"
+    },
+    {
+      "id": "output-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 221184,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    },
+    {
+      "id": "trace-N",
+      "status": "ok",
+      "peak_rss_delta_bytes": 258048,
+      "measurement": "Fresh-process OS peak working-set/RSS delta; includes input decode/parser/evaluator, not logical-byte accounting"
+    }
+  ],
+  "max_peak_rss_delta_bytes": 880640,
+  "production_guards_enabled": true,
+  "limits_changed": false,
+  "scope": "Fresh-process OS high-water RSS/working-set delta for worst source boundary fixtures. Reference tracemalloc peaks and logical byte oracle are separate evidence, not conflated with RSS."
+}

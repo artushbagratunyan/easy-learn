@@ -1,17 +1,13 @@
 # Easy Learn
 
-**Текущий блокер приёмки:** [математически недостижимые независимые N+1](docs/final-sprint/30-final-06b-redundant-quota-blocker.md)
-для string_bytes512 при128scalars и attempt fuel131072 при16×8192.
-Требуется уточнение owner acceptance rule; лимиты/контракты не изменены.
-Публикация остаётся закрытой; FINAL-06B не завершён.
+**FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
+Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
+136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
+[Итоговый отчёт](docs/final-sprint/32-final-06b-completion.md) · [Утверждённое правило избыточных квот](docs/final-sprint/31-final-06b-quota-rule-approval.md).
+Рабочие БД не менялись. Manual/physical QA **NOT RUN**; merge/deployment/Release/FINAL-07 не выполняются.
+Точный итог hosted CI — в [PR47](https://github.com/artushbagratunyan/easy-learn/pull/47); прежний зелёный SHA не считается финальным.
 
-**Текущий статус FINAL-06B: кандидат реализован, приёмка НЕ завершена.**
-Контракты/P-A утверждены владельцем. [CI housekeeping28](docs/final-sprint/28-final-06b-ci-housekeeping.md). [Продолжение27](docs/final-sprint/27-final-06b-timed-continuation.md). [Результаты и оставшиеся gates](docs/final-sprint/26-final-06b-implementation.md).
-Runtime по умолчанию **22/29**, Python **1/7**; новые02–07 закрыты до полной приёмки.
-PASS:129 Django,91 frontend,1200 differential,310 parser,79 trusted native fixtures; Chrome/Firefox/Edge candidate gates.
-Native oracle и headless Python UI/API в трёх браузерах PASS. Полные resource/security acceptance и все N/N+1 — INCOMPLETE; manual QA NOT RUN.
-Следующие записи FINAL-06A/PRE — исторические и заменены этим статусом.
-
+Ниже сохранены исторические контрольные точки, заменённые текущим статусом.
 
 **Текущая работа — FINAL-06-PRE/A, архитектурная контрольная точка.**
 [Ревью21](docs/final-sprint/21-final-06-independent-review.md),

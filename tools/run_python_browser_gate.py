@@ -1,4 +1,4 @@
-"""Candidate-only lab: owned temporary DB, no production registration or writes."""
+"""Approved runtime lab: owned temporary DB, no working learner DB writes."""
 import argparse
 import os
 from pathlib import Path
@@ -34,9 +34,6 @@ def child(mode):
     import django
     django.setup()
     from django.core.management import call_command
-    from apps.learning.validators import VALIDATORS,PYTHON_CANDIDATE_VALIDATORS
-    # This temporary process is the test-only registry used by publication tests.
-    VALIDATORS.update(PYTHON_CANDIDATE_VALIDATORS)
     if mode=='init':
         for command in ('migrate','seed_learning_catalog','publish_wave31','publish_intro_missions','publish_html_island','publish_css_kingdom','publish_javascript_city','publish_python_universe'):
             call_command(command,verbosity=0)
@@ -103,6 +100,10 @@ def main():
                 try:process.wait(timeout=10)
                 except subprocess.TimeoutExpired:process.kill();process.wait(timeout=5)
             for handle in handles:handle.close()
+            for file in directory.iterdir():
+                if file.name.startswith(('gate.sqlite3','server-')) and file.is_file():
+                    if b'final06-python-source-sentinel' in file.read_bytes():
+                        raise AssertionError('Python source persisted in disposable DB/logs')
             out=ROOT/'.wave30-qa/final06b-browser';out.mkdir(parents=True,exist_ok=True)
             for file in directory.glob('server-*.log'):(out/file.name).write_bytes(file.read_bytes())
 

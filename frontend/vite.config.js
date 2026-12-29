@@ -6,6 +6,9 @@ export default defineConfig(({ command, mode }) => {
     throw new Error("Fixture mode is development-only; use a normal production build.");
   }
   return {
+  // Lazy learning runtimes must be in the initial optimizer graph. Discovering
+  // one after editing starts otherwise forces a dev-page reload and loses code.
+  optimizeDeps: { include: ['acorn', '@lezer/python'] },
   plugins: [react()],
   server: {
     proxy: {

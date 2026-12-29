@@ -57,12 +57,7 @@ jobs:
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
       - run: python ../tools/test_python_lab_ports.py
-      - run: python ../tools/check_python_parser.py
-      - run: python ../tools/check_python_parity.py
-      - run: python ../tools/check_python_native_oracle.py
-      - run: python ../tools/check_python_resources.py
-      - run: python ../tools/check_python_memory_security.py
-      - run: python ../tools/benchmark_python.py
+      - run: python ../tools/check_python_runtime_gate.py
       - run: python ../tools/benchmark_js.py
       - run: python ../tools/check_learning_upgrade.py
       - run: python ../tools/check_production.py
@@ -91,3 +86,5 @@ jobs:
         working-directory: frontend
       - run: python tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom --javascript-city
       - run: python tools/run_python_browser_gate.py --browser chromium
+      - run: python tools/check_python_all_quotas.py
+      - run: node tools/python_runtime_browser_resources.mjs

@@ -60,7 +60,7 @@ def string_literal(raw):
     quote = raw[0]
     if raw[-1] != quote:
         reject('syntax')
-    chars, index = [], 1
+    chars, index, utf8_bytes = [], 1, 0
     while index < len(raw) - 1:
         char = raw[index]
         if char == '\\':
@@ -72,8 +72,10 @@ def string_literal(raw):
                 char = '\n'
         elif char in '\r\n':
             reject('syntax')
+        bound('string', len(chars)+1)
+        utf8_bytes+=len(char.encode('utf-8'))
+        bound('string_bytes',utf8_bytes)
         chars.append(char)
-        bound('string', len(chars))
         index += 1
     result = ''.join(chars)
     bound('string_bytes', len(result.encode('utf-8')))
@@ -192,6 +194,8 @@ def parse_source(source):
         depth = max(depth, level)
         bound('nodes', nodes)
         bound('depth', level)
-        pending.extend((child, level + 1) for child in ast.iter_child_nodes(node))
+        children=tuple(ast.iter_child_nodes(node))
+        node._bounded_children=children
+        pending.extend((child, level + 1) for child in children)
     metrics.update(nodes=nodes, depth=depth)
     return tree, metrics

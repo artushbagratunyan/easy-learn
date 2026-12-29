@@ -1,5 +1,6 @@
 """Deterministic source-data corpus; never executes generated Python source."""
 import json
+import sys
 from pathlib import Path
 import random
 ROOT=Path(__file__).resolve().parents[1]
@@ -55,7 +56,10 @@ def main():
         source+='\n# '+str(len(cases))
         add(n,f'M-{len(cases)}',source)
     path=ROOT/'docs/learning/final-06/python-corpus.json'
-    path.write_text(json.dumps(cases,ensure_ascii=True,indent=2)+'\n','utf-8')
+    encoded=json.dumps(cases,ensure_ascii=True,indent=2)+'\n'
+    if '--check' in sys.argv:
+        if path.read_text('utf-8')!=encoded:raise AssertionError('Deterministic corpus drift')
+    else:path.write_text(encoded,'utf-8')
     print(f'PASS generated {len(cases)} deterministic source-data cases; native execution is not used.')
 
 

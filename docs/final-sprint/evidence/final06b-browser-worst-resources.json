@@ -1,0 +1,210 @@
+{
+  "status": "PASS",
+  "browser": "159.0.8154.113",
+  "runs": 33,
+  "p50_ms": 6.4000000059604645,
+  "p95_ms": 26.400000005960464,
+  "max_ms": 35.5,
+  "max_heap_delta_bytes": 1827276,
+  "rows": [
+    {
+      "id": "nodes-N",
+      "round": 0,
+      "ms": 19.200000002980232,
+      "heap_delta_bytes": 512988
+    },
+    {
+      "id": "steps-N",
+      "round": 0,
+      "ms": 26.400000005960464,
+      "heap_delta_bytes": 574056
+    },
+    {
+      "id": "snapshots-N",
+      "round": 0,
+      "ms": 6.899999991059303,
+      "heap_delta_bytes": 798980
+    },
+    {
+      "id": "objects-N",
+      "round": 0,
+      "ms": 35.5,
+      "heap_delta_bytes": 1085128
+    },
+    {
+      "id": "slots-N",
+      "round": 0,
+      "ms": 24.899999991059303,
+      "heap_delta_bytes": 1114552
+    },
+    {
+      "id": "live_bytes-N",
+      "round": 0,
+      "ms": 4.799999997019768,
+      "heap_delta_bytes": 316492
+    },
+    {
+      "id": "memory-N",
+      "round": 0,
+      "ms": 9.200000002980232,
+      "heap_delta_bytes": 1455716
+    },
+    {
+      "id": "source-N",
+      "round": 0,
+      "ms": 0.7999999970197678,
+      "heap_delta_bytes": 410752
+    },
+    {
+      "id": "tokens-N",
+      "round": 0,
+      "ms": 0.7000000029802322,
+      "heap_delta_bytes": 250164
+    },
+    {
+      "id": "output-N",
+      "round": 0,
+      "ms": 4.5,
+      "heap_delta_bytes": 620120
+    },
+    {
+      "id": "trace-N",
+      "round": 0,
+      "ms": 11.5,
+      "heap_delta_bytes": 991564
+    },
+    {
+      "id": "nodes-N",
+      "round": 1,
+      "ms": 6.100000008940697,
+      "heap_delta_bytes": 223860
+    },
+    {
+      "id": "steps-N",
+      "round": 1,
+      "ms": 10.899999991059303,
+      "heap_delta_bytes": 375580
+    },
+    {
+      "id": "snapshots-N",
+      "round": 1,
+      "ms": 2.7000000029802322,
+      "heap_delta_bytes": 744044
+    },
+    {
+      "id": "objects-N",
+      "round": 1,
+      "ms": 14.300000011920929,
+      "heap_delta_bytes": 987880
+    },
+    {
+      "id": "slots-N",
+      "round": 1,
+      "ms": 12.700000002980232,
+      "heap_delta_bytes": 1827276
+    },
+    {
+      "id": "live_bytes-N",
+      "round": 1,
+      "ms": 4.4000000059604645,
+      "heap_delta_bytes": 192324
+    },
+    {
+      "id": "memory-N",
+      "round": 1,
+      "ms": 10.299999997019768,
+      "heap_delta_bytes": 641996
+    },
+    {
+      "id": "source-N",
+      "round": 1,
+      "ms": 0.4000000059604645,
+      "heap_delta_bytes": 404984
+    },
+    {
+      "id": "tokens-N",
+      "round": 1,
+      "ms": 0.5,
+      "heap_delta_bytes": 237716
+    },
+    {
+      "id": "output-N",
+      "round": 1,
+      "ms": 4.9000000059604645,
+      "heap_delta_bytes": 599920
+    },
+    {
+      "id": "trace-N",
+      "round": 1,
+      "ms": 7.5999999940395355,
+      "heap_delta_bytes": 277824
+    },
+    {
+      "id": "nodes-N",
+      "round": 2,
+      "ms": 6.0999999940395355,
+      "heap_delta_bytes": 186208
+    },
+    {
+      "id": "steps-N",
+      "round": 2,
+      "ms": 8.900000005960464,
+      "heap_delta_bytes": 1159284
+    },
+    {
+      "id": "snapshots-N",
+      "round": 2,
+      "ms": 3.7999999970197678,
+      "heap_delta_bytes": 666044
+    },
+    {
+      "id": "objects-N",
+      "round": 2,
+      "ms": 15.099999994039536,
+      "heap_delta_bytes": 971632
+    },
+    {
+      "id": "slots-N",
+      "round": 2,
+      "ms": 16.099999994039536,
+      "heap_delta_bytes": 975976
+    },
+    {
+      "id": "live_bytes-N",
+      "round": 2,
+      "ms": 3.9000000059604645,
+      "heap_delta_bytes": 180988
+    },
+    {
+      "id": "memory-N",
+      "round": 2,
+      "ms": 10.799999997019768,
+      "heap_delta_bytes": 1557060
+    },
+    {
+      "id": "source-N",
+      "round": 2,
+      "ms": 0.4000000059604645,
+      "heap_delta_bytes": 404936
+    },
+    {
+      "id": "tokens-N",
+      "round": 2,
+      "ms": 0.6000000089406967,
+      "heap_delta_bytes": 237680
+    },
+    {
+      "id": "output-N",
+      "round": 2,
+      "ms": 2.5,
+      "heap_delta_bytes": 594860
+    },
+    {
+      "id": "trace-N",
+      "round": 2,
+      "ms": 6.4000000059604645,
+      "heap_delta_bytes": 974524
+    }
+  ],
+  "scope": "Full client parser+typed fixture on worst boundary sources; post-run retained and uncollected heap delta after initial GC; <=50ms and <=16MiB. No native learner source, no changed caps."
+}
