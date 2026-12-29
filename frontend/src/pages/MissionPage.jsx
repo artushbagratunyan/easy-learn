@@ -19,6 +19,7 @@ import { prepareAttempt, submitAttempt, progressMessage } from "../services/prog
 import IntroPreview from "../components/IntroPreview.jsx";
 import CssPreview from '../components/CssPreview.jsx';
 const JsPreview = lazy(() => import('../components/JsPreview.jsx'));
+const PythonPreview = lazy(() => import('../components/PythonPreview.jsx'));
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
@@ -178,7 +179,8 @@ function MissionWorkspace({ mission, progress }) {
       if (current === sequence.current) { active.current = null; setPending(false); }
     }
   };
-  const oversized = byteLength(code) > MAX_CODE_BYTES;
+  const boundedPython = support.previewProfile === 'python_bounded_v1';
+  const oversized = byteLength(code) > (boundedPython ? 8192 : MAX_CODE_BYTES);
   const guest = progress.error?.status === 401;
   const boundedJs = support.previewProfile === 'js_bounded_v1';
   const checkControl = guest ? <ProgressStatus progress={progress} mission={mission} /> :
@@ -188,9 +190,9 @@ function MissionWorkspace({ mission, progress }) {
     <section className={`learning-panel code-zone${passed ? " mission-validated" : ""}`} aria-labelledby="code-title"><span className="zone-label">02 · ПОПРОБУЙ</span>
       <h2 id="code-title">{support.codeTitle || "Преврати приветствие в абзац"}</h2>
       <ContentText text={mission.instructions} />
-      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} maxBytes={boundedJs ? 8192 : undefined} />
+      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} maxBytes={boundedJs || boundedPython ? 8192 : undefined} />
       <div className="editor-actions">
-        {!boundedJs && checkControl}
+        {!boundedJs && !boundedPython && checkControl}
         <HintButton hints={mission.hints} controls={hints} />
         <button className="button button-quiet reset-code" type="button" aria-label="Восстановить заготовку"
           title="Восстановить заготовку" onClick={reset} disabled={code === mission.starter_code && !result && !error}>
@@ -221,6 +223,7 @@ function MissionWorkspace({ mission, progress }) {
         <HtmlPreview code={code} mission={mission} />
       </> : support.previewProfile === 'css_finite_v1' ? <CssPreview mission={mission} code={code} />
         : boundedJs ? <><Suspense fallback={<p role="status">Загружаем учебную модель…</p>}><JsPreview mission={mission} code={code} /></Suspense><div className="editor-actions">{checkControl}</div></>
+        : boundedPython ? <><Suspense fallback={<p role="status">Загружаем модель Python…</p>}><PythonPreview mission={mission} code={code}/></Suspense><div className="editor-actions">{checkControl}</div></>
         : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
     </section>
   </>;

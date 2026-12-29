@@ -1,0 +1,18 @@
+{
+  "previous_sha": "9618526c945d5e80e1dd363bdced017f4f63264c",
+  "previous_run": 52544476642,
+  "frontend": "SUCCESS",
+  "backend": "SUCCESS",
+  "baseline_browser_security_regression": "SUCCESS",
+  "python_lab": "FAIL_BEFORE_STARTUP_EADDRINUSE",
+  "fix": "POSIX-only SO_REUSEADDR preflight; active listeners still rejected",
+  "local_network_tests": {
+    "passed": 2,
+    "skipped": 1,
+    "skipped_scope": "Real Linux TIME_WAIT reproduction; hosted verification pending"
+  },
+  "local_chromium_rerun": "PASS43fixtures10layouts",
+  "production_changes": false,
+  "limits_changed": false,
+  "next_head_hosted_ci": "PENDING"
+}

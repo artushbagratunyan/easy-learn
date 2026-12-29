@@ -2,6 +2,7 @@
 // missions need their own entry and a reviewed validator before publication.
 import { cssProfile } from './cssIR.js';
 import jsManifest from './jsManifest.json' with { type: 'json' };
+import pythonManifest from './pythonManifest.json' with {type:'json'};
 const HTML_MISSIONS = {
   'html-05': {
     version: 1, checkType: 'html_structure', previewProfile: 'grouping', criteria: ['syntax', 'grouping', 'text'],
@@ -69,6 +70,11 @@ const INTRO_MISSIONS = {
 };
 
 export function missionCapability(mission) {
+  if(mission.track==='python'&&mission.content_version===1&&mission.check_type==='python_bounded'&&Object.hasOwn(pythonManifest,mission.id)){
+    const p=pythonManifest[mission.id];return {version:1,checkType:'python_bounded',language:'Python',filename:'mission.py',previewProfile:'python_bounded_v1',
+      criteria:p.criteria,introduction:p.title,codeTitle:p.title,previewTitle:'Твоя учебная модель Python',editor:{minRows:8,maxRows:24},
+      sceneInitial:'Вселенная ждёт решение',sceneSuccess:mission.id==='python-07'?'Python Universe завершён!':'Решение принято!',successText:'Сервер проверил поведение на наборах входных данных.'};
+  }
   if (mission.track === "html") return htmlCapability(mission);
   if(mission.track==='javascript'&&mission.content_version===1&&mission.check_type==='js_bounded'&&Object.hasOwn(jsManifest,mission.id)) {
     const p=jsManifest[mission.id];

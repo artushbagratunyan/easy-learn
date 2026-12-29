@@ -1,5 +1,25 @@
 # Easy Learn — последовательный план работ
 
+**FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
+Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
+136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
+[Итоговый отчёт](docs/final-sprint/32-final-06b-completion.md) · [Утверждённое правило избыточных квот](docs/final-sprint/31-final-06b-quota-rule-approval.md).
+Рабочие БД не менялись. Manual/physical QA **NOT RUN**; merge/deployment/Release/FINAL-07 не выполняются.
+Точный итог hosted CI — в [PR47](https://github.com/artushbagratunyan/easy-learn/pull/47); прежний зелёный SHA не считается финальным.
+
+Ниже сохранены исторические контрольные точки, заменённые текущим статусом.
+
+> **FINAL-06-PRE/A — текущий этап по новому заданию владельца.**
+> Ветка feature/final-sprint-06 от проверенного HEAD PR46 `1f1236d`.
+> [Review21](docs/final-sprint/21-final-06-independent-review.md),
+> [контракты22](docs/final-sprint/22-python-universe-contract.md),
+> [P-A](docs/security/final-06-python-threat-model.md),
+> [план23](docs/final-sprint/23-final-06-validation-plan.md),
+> [сдача24](docs/final-sprint/24-final-06-checkpoint.md).
+> Runtime22/29; Python02–07 НЕ реализованы.06B только после явного approval.
+> Старые запреты начала06 ниже — история05B, новая контрольная точка действует.
+> Main/dev/PR44–46,merge/deployment/Release/FINAL-07/accounts/gamification не трогать.
+
 > **FINAL-05B — текущий этап:** COUnT явно утвердил J-A/пакет17/threat model
 > на HEAD30b96be и разрешил всю реализацию. JS02–07/v1 реализованы, js_bounded,
 > server AST/data evaluator, независимый preview/virtual DOM/events, atomic

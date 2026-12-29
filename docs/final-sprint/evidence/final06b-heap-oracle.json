@@ -1,0 +1,7 @@
+{
+  "status": "PASS",
+  "independent_heap_comparisons": 577,
+  "live64_object_peak_checked": true,
+  "scope": "Uncached byte recomputation validates optimized scalar/collection aggregation, alias roots, mutation projections, output roots and popped-frame returns",
+  "clock_guards_enabled": true
+}

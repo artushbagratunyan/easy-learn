@@ -2,7 +2,7 @@ name: Foundation CI
 
 on:
   pull_request:
-    branches: [dev, main, feature/final-sprint-04, feature/independent-remediation]
+    branches: [dev, main, feature/final-sprint-04, feature/independent-remediation, feature/final-sprint-05]
   push:
     branches: [dev, main]
 
@@ -45,6 +45,10 @@ jobs:
       - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.14'
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 24
+      - run: npm ci --prefix ../frontend
       - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements-ci.lock'
       - run: 'python -m pip install --require-hashes --only-binary=:all: -r requirements.lock'
       - run: python -m pip check
@@ -52,6 +56,8 @@ jobs:
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
+      - run: python ../tools/test_python_lab_ports.py
+      - run: python ../tools/check_python_runtime_gate.py
       - run: python ../tools/benchmark_js.py
       - run: python ../tools/check_learning_upgrade.py
       - run: python ../tools/check_production.py
@@ -79,3 +85,6 @@ jobs:
       - run: npx --no-install playwright install --with-deps chromium
         working-directory: frontend
       - run: python tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom --javascript-city
+      - run: python tools/run_python_browser_gate.py --browser chromium
+      - run: python tools/check_python_all_quotas.py
+      - run: node tools/python_runtime_browser_resources.mjs

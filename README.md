@@ -1,5 +1,23 @@
 # Easy Learn
 
+**FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
+Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
+136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
+[Итоговый отчёт](docs/final-sprint/32-final-06b-completion.md) · [Утверждённое правило избыточных квот](docs/final-sprint/31-final-06b-quota-rule-approval.md).
+Рабочие БД не менялись. Manual/physical QA **NOT RUN**; merge/deployment/Release/FINAL-07 не выполняются.
+Точный итог hosted CI — в [PR47](https://github.com/artushbagratunyan/easy-learn/pull/47); прежний зелёный SHA не считается финальным.
+
+Ниже сохранены исторические контрольные точки, заменённые текущим статусом.
+
+**Текущая работа — FINAL-06-PRE/A, архитектурная контрольная точка.**
+[Ревью21](docs/final-sprint/21-final-06-independent-review.md),
+[контракты Python02–07](docs/final-sprint/22-python-universe-contract.md),
+[P-A threat model](docs/security/final-06-python-threat-model.md),
+[проверки/сдача24](docs/final-sprint/24-final-06-checkpoint.md).
+Новые миссии PROPOSED, реализация ждёт явного approval владельца.
+Runtime **22/29**, Python **1/7**; цель06B —28/29 после approval.
+Python01/v1 и существующий прогресс сохраняются. Ниже — история05B.
+
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
 ## Состояние проекта — FINAL-05B, JavaScript City 7/7

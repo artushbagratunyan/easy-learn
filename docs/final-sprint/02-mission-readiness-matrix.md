@@ -1,5 +1,20 @@
 # Матрица готовности 29 миссий
 
+**FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
+Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
+136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
+[Итоговый отчёт](32-final-06b-completion.md) · [Утверждённое правило избыточных квот](31-final-06b-quota-rule-approval.md).
+Рабочие БД не менялись. Manual/physical QA **NOT RUN**; merge/deployment/Release/FINAL-07 не выполняются.
+Точный итог hosted CI — в [PR47](https://github.com/artushbagratunyan/easy-learn/pull/47); прежний зелёный SHA не считается финальным.
+
+Ниже сохранены исторические контрольные точки, заменённые текущим статусом.
+
+**FINAL-06-PRE/A — текущая контрольная точка:** runtime **22/29**, Python **1/7**.
+Шесть полных [контрактов22](22-python-universe-contract.md) и
+[P-A](../security/final-06-python-threat-model.md) — **PROPOSED**, не approval
+и не runtime. Дᴾ — готовый документный proposal; Ч(spec) — тестовый план,
+не выполненные Python validator tests. [Сдача24](24-final-06-checkpoint.md).
+
 **FINAL-05B — текущий срез:** approved J-A реализован. После atomic publication
 HTML7/CSS7/JS7/Python1, runtime **22/29 —75,9%**. [Report20](20-javascript-city-implementation.md)
 фиксирует фактические gates/CI/ограничения. Физическая приёмка NOT RUN.
@@ -59,12 +74,12 @@ Runtime означает доступность в **одноразовой пр
 | javascript-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | javascript-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | python-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; вычисления перенесены в будущую 02 |
-| python-02 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-03 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-04 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-05 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-06 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-07 | П | — | — | — | — | — | — | — | — | BLOCKED: контент, безопасная проверка, 02–06 |
+| python-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
 | final-01 | П | — | — | — | — | — | — | — | — | BLOCKED: утверждённый контракт и четыре завершающих миссии |
 
 ## Источники и различия версий

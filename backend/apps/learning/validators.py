@@ -9,6 +9,7 @@ from .html_island_check import check_media_links
 from .html_completion_check import check_card, check_landmarks, check_document
 from .css_check import check_css_mission
 from .js_check import check_js_mission
+from .python_check import check_python_mission
 
 
 @dataclass(frozen=True)
@@ -17,7 +18,14 @@ class MissionValidator:
     validate: Callable
 
 
+# Approved P-A validators. Explicit DB publication remains transactional and
+# opt-in; registering code never publishes missions or changes learner progress.
+PYTHON_VALIDATORS = {
+    (f'python-0{n}', 1): MissionValidator('python_bounded', partial(check_python_mission, f'python-0{n}')) for n in range(2, 8)
+}
+
 VALIDATORS = {
+    **PYTHON_VALIDATORS,
     **{(f'javascript-0{n}', 1): MissionValidator('js_bounded', partial(check_js_mission, f'javascript-0{n}')) for n in range(2, 8)},
     **{(f'css-0{n}', 1): MissionValidator('css_structure', partial(check_css_mission, f'css-0{n}')) for n in range(2, 8)},
     ("css-01", 1): MissionValidator("css_portal", check_css_portal),

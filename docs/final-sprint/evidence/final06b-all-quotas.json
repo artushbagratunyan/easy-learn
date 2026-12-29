@@ -1,0 +1,782 @@
+{
+  "status": "PASS_ALL_QUOTA_EVIDENCE",
+  "owner_rule": "Explicitly approved redundant-bound implication/sourceN/direct-guard/source-rejection rule",
+  "limits": {
+    "source": 8192,
+    "scalars": 8192,
+    "lines": 128,
+    "line": 512,
+    "tokens": 1024,
+    "comments": 1024,
+    "nesting": 12,
+    "indent": 8,
+    "operators": 32,
+    "unary": 8,
+    "elif_chain": 8,
+    "logical": 64,
+    "identifier": 32,
+    "nodes": 512,
+    "depth": 16,
+    "statements": 64,
+    "bindings": 16,
+    "total_bindings": 64,
+    "functions": 4,
+    "parameters": 3,
+    "calls": 4,
+    "integer": 1000000,
+    "digits": 7,
+    "string": 128,
+    "string_bytes": 512,
+    "collection": 32,
+    "objects": 64,
+    "slots": 2048,
+    "live_bytes": 65536,
+    "loop_depth": 2,
+    "iterations": 1024,
+    "steps": 8192,
+    "fixtures": 16,
+    "attempt_steps": 131072,
+    "stdout": 16,
+    "output": 4096,
+    "wire": 8192,
+    "snapshots": 64,
+    "trace": 65536,
+    "memory": 262144
+  },
+  "source_cases": 76,
+  "published07_function_source_pair": {
+    "N": 2,
+    "NP1": 3,
+    "server_client": "PASS"
+  },
+  "exact_model_parity": true,
+  "quotas": {
+    "nodes": [
+      {
+        "id": "nodes-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "nodes-N+1",
+        "status": "complexity",
+        "rejecting_guard": "nodes",
+        "value": 513,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "depth": [
+      {
+        "id": "depth-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "depth-N+1",
+        "status": "complexity",
+        "rejecting_guard": "depth",
+        "value": 17,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "bindings": [
+      {
+        "id": "bindings-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "bindings-N+1",
+        "status": "complexity",
+        "rejecting_guard": "bindings",
+        "value": 17,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "functions": [
+      {
+        "id": "functions-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "functions-N+1",
+        "status": "complexity",
+        "rejecting_guard": "functions",
+        "value": 5,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "total_bindings": [
+      {
+        "id": "total_bindings-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "total_bindings-N+1",
+        "status": "complexity",
+        "rejecting_guard": "total_bindings",
+        "value": 65,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "parameters": [
+      {
+        "id": "parameters-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "parameters-N+1",
+        "status": "complexity",
+        "rejecting_guard": "parameters",
+        "value": 4,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "integer": [
+      {
+        "id": "integer-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 1000000,
+        "stage": "run"
+      },
+      {
+        "id": "integer-N+1",
+        "status": "complexity",
+        "rejecting_guard": "integer",
+        "value": 1000001,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "collection": [
+      {
+        "id": "collection-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 32,
+        "stage": "run"
+      },
+      {
+        "id": "collection-N+1",
+        "status": "complexity",
+        "rejecting_guard": "collection",
+        "value": 33,
+        "peak": null,
+        "stage": "run"
+      },
+      {
+        "id": "collection-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 32,
+        "stage": "run"
+      },
+      {
+        "id": "collection-N+1",
+        "status": "complexity",
+        "rejecting_guard": "collection",
+        "value": 33,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "stdout": [
+      {
+        "id": "stdout-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 16,
+        "stage": "run"
+      },
+      {
+        "id": "stdout-N+1",
+        "status": "complexity",
+        "rejecting_guard": "stdout",
+        "value": 17,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "iterations": [
+      {
+        "id": "iterations-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 1024,
+        "stage": "run"
+      },
+      {
+        "id": "iterations-N+1",
+        "status": "complexity",
+        "rejecting_guard": "iterations",
+        "value": 1025,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "steps": [
+      {
+        "id": "steps-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 8192,
+        "stage": "run"
+      },
+      {
+        "id": "steps-N+1",
+        "status": "complexity",
+        "rejecting_guard": "steps",
+        "value": 8193,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "snapshots": [
+      {
+        "id": "snapshots-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 64,
+        "stage": "run"
+      },
+      {
+        "id": "snapshots-N+1",
+        "status": "complexity",
+        "rejecting_guard": "snapshots",
+        "value": 65,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "objects": [
+      {
+        "id": "objects-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 64,
+        "stage": "run"
+      },
+      {
+        "id": "objects-N+1",
+        "status": "complexity",
+        "rejecting_guard": "objects",
+        "value": 65,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "slots": [
+      {
+        "id": "slots-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 2048,
+        "stage": "run"
+      },
+      {
+        "id": "slots-N+1",
+        "status": "complexity",
+        "rejecting_guard": "slots",
+        "value": 2049,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "live_bytes": [
+      {
+        "id": "live_bytes-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 65536,
+        "stage": "run"
+      },
+      {
+        "id": "live_bytes-N+1",
+        "status": "complexity",
+        "rejecting_guard": "live_bytes",
+        "value": 65537,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "memory": [
+      {
+        "id": "memory-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 262144,
+        "stage": "run"
+      },
+      {
+        "id": "memory-N+1",
+        "status": "complexity",
+        "rejecting_guard": "memory",
+        "value": 262145,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "source": [
+      {
+        "id": "source-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "source-N+1",
+        "status": "complexity",
+        "rejecting_guard": "source",
+        "value": 8193,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "scalars": [
+      {
+        "id": "scalars-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "scalars-N+1",
+        "status": "complexity",
+        "rejecting_guard": "scalars",
+        "value": 8193,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "status": "DERIVED_OWNER_APPROVED",
+        "proof": "Every UTF-8 scalar takes at least1byte, so source_bytes<=8192 implies scalars<=8192. ASCII source reachesN; N+1 is rejected at the first scalar guard."
+      }
+    ],
+    "line": [
+      {
+        "id": "line-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "line-N+1",
+        "status": "complexity",
+        "rejecting_guard": "line",
+        "value": 513,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "lines": [
+      {
+        "id": "lines-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "lines-N+1",
+        "status": "complexity",
+        "rejecting_guard": "lines",
+        "value": 129,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "tokens": [
+      {
+        "id": "tokens-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "tokens-N+1",
+        "status": "complexity",
+        "rejecting_guard": "tokens",
+        "value": 1025,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "comments": [
+      {
+        "id": "comments-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "comments-N+1",
+        "status": "complexity",
+        "rejecting_guard": "comments",
+        "value": 1025,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "nesting": [
+      {
+        "id": "nesting-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "nesting-N+1",
+        "status": "complexity",
+        "rejecting_guard": "nesting",
+        "value": 13,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "indent": [
+      {
+        "id": "indent-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "indent-N+1",
+        "status": "complexity",
+        "rejecting_guard": "indent",
+        "value": 9,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "operators": [
+      {
+        "id": "operators-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "operators-N+1",
+        "status": "complexity",
+        "rejecting_guard": "operators",
+        "value": 33,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "unary": [
+      {
+        "id": "unary-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "unary-N+1",
+        "status": "complexity",
+        "rejecting_guard": "unary",
+        "value": 9,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "elif_chain": [
+      {
+        "id": "elif_chain-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "elif_chain-N+1",
+        "status": "complexity",
+        "rejecting_guard": "elif_chain",
+        "value": 9,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "logical": [
+      {
+        "id": "logical-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "logical-N+1",
+        "status": "complexity",
+        "rejecting_guard": "logical",
+        "value": 65,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "identifier": [
+      {
+        "id": "identifier-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "identifier-N+1",
+        "status": "complexity",
+        "rejecting_guard": "identifier",
+        "value": 33,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "digits": [
+      {
+        "id": "digits-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "digits-N+1",
+        "status": "complexity",
+        "rejecting_guard": "digits",
+        "value": 8,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "status": "DERIVED_OWNER_APPROVED",
+        "proof": "A canonical decimal integer with8digits is >=10000000, which exceeds the1000000magnitude cap. Literal1000000 reaches7digits;8digits is rejected by the earlier digit guard."
+      }
+    ],
+    "string": [
+      {
+        "id": "string-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "string-N+1",
+        "status": "complexity",
+        "rejecting_guard": "string",
+        "value": 129,
+        "peak": null,
+        "stage": "preflight"
+      }
+    ],
+    "string_bytes": [
+      {
+        "id": "string_bytes-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "id": "string_bytes-N+1",
+        "status": "complexity",
+        "rejecting_guard": "string",
+        "value": 129,
+        "peak": null,
+        "stage": "preflight"
+      },
+      {
+        "status": "DERIVED_OWNER_APPROVED",
+        "proof": "Every valid scalar encodes in <=4UTF-8 bytes;128scalars imply <=512bytes. SourceN and next source rejection are in the executable derived-quota proof."
+      }
+    ],
+    "statements": [
+      {
+        "id": "statements-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "statements-N+1",
+        "status": "complexity",
+        "rejecting_guard": "statements",
+        "value": 65,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "calls": [
+      {
+        "id": "calls-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "calls-N+1",
+        "status": "complexity",
+        "rejecting_guard": "functions",
+        "value": 5,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "status": "DERIVED_OWNER_APPROVED",
+        "proof": "An acyclic graph of <=4functions has a path with <=4distinct function nodes. Four-function source reachesN; a fifth-function path is rejected by the function-count guard."
+      }
+    ],
+    "loop_depth": [
+      {
+        "id": "loop_depth-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": null,
+        "stage": "compile"
+      },
+      {
+        "id": "loop_depth-N+1",
+        "status": "complexity",
+        "rejecting_guard": "loop_depth",
+        "value": 3,
+        "peak": null,
+        "stage": "compile"
+      }
+    ],
+    "output": [
+      {
+        "id": "output-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 4096,
+        "stage": "run"
+      },
+      {
+        "id": "output-N+1",
+        "status": "complexity",
+        "rejecting_guard": "output",
+        "value": 4097,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "trace": [
+      {
+        "id": "trace-N",
+        "status": "ok",
+        "rejecting_guard": null,
+        "value": null,
+        "peak": 65536,
+        "stage": "run"
+      },
+      {
+        "id": "trace-N+1",
+        "status": "complexity",
+        "rejecting_guard": "trace",
+        "value": 65537,
+        "peak": null,
+        "stage": "run"
+      }
+    ],
+    "fixtures": [
+      {
+        "status": "CONFIGURATION_BOUNDARY",
+        "N": 16,
+        "NP1": 17,
+        "proof": "Trusted fixture harness invokes the same mandatory pre-fixture guard; source cannot add or alter server fixture lists."
+      }
+    ],
+    "attempt_steps": [
+      {
+        "status": "DERIVED",
+        "proof": "F<=16 and every fuel_i<=8192 imply sum<=131072. Executable proof reachesN with16actual8192fuel machines and checks all direct guards."
+      }
+    ],
+    "wire": [
+      {
+        "status": "DERIVED",
+        "N_reachable": false,
+        "upper_bound": 6224,
+        "proof": "For accepted snapshots: visible JSON state/return<=4096; stdout escaping adds <=16*128 bytes, plus <=32quote bytes and fixed envelope. Encoded snapshot is strictly below8192. Controls/bidi are forbidden; only newline/backslash/quote escaping expands allowed strings.",
+        "source_np1_rejection": {
+          "status": "complexity",
+          "resource": "wire",
+          "value": 8193,
+          "limit": 8192
+        }
+      }
+    ]
+  },
+  "limits_modified": false
+}
