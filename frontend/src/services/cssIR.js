@@ -14,7 +14,7 @@ export function cssSyntaxStatus(code) {
   if (typeof code !== 'string' || new TextEncoder().encode(code).length > 32768) return 'unknown';
   // Apply the same complexity bounds before invoking the parser; rejected input
   // may still be valid CSS outside this exercise, so do not call it invalid.
-  try { preflight(code); } catch { return 'unknown'; }
+  try { preflight(code); } catch (error) { return error instanceof SyntaxError ? 'invalid' : 'unknown'; }
   try {
     const ast = parse(code, { onParseError: () => { throw new Error('syntax'); } });
     let raw = false;
@@ -37,7 +37,7 @@ function preflight(code) {
     if (code.startsWith('-->', pos)) reject();
     if (code.startsWith('/*', pos)) {
       const end = code.indexOf('*/', pos + 2);
-      if (end < 0) reject();
+      if (end < 0) throw new SyntaxError('Unclosed CSS comment');
       comments += new TextEncoder().encode(code.slice(pos, end + 2)).length;
       if (comments > 2048) reject();
       pos = end + 2; continue;
@@ -46,7 +46,7 @@ function preflight(code) {
     if (c.charCodeAt(0) > 126 || c === '"' || c === "'") reject();
     if (++tokens > 2048) reject();
     if ('{(['.includes(c)) { stack.push(c); if (stack.length > 4) reject(); }
-    else if ('})]'.includes(c) && (!stack.length || stack.pop() !== { '}': '{', ')': '(', ']': '[' }[c])) reject();
+    else if ('})]'.includes(c) && (!stack.length || stack.pop() !== { '}': '{', ')': '(', ']': '[' }[c])) throw new SyntaxError('Unbalanced CSS delimiter');
     if ('+-'.includes(c) && code[pos + 1] && (/[0-9]/.test(code[pos + 1]) || code[pos + 1] === '.')) reject();
     if (/[0-9]/.test(c) || (c === '.' && code[pos + 1] && /[0-9]/.test(code[pos + 1]))) {
       const start = pos;
@@ -54,7 +54,7 @@ function preflight(code) {
       if (pos - start > 8 || (code[pos] && 'eE'.includes(code[pos]))) reject();
     } else if (group(c)) { pos++; while (group(code[pos])) pos++; } else pos++;
   }
-  if (stack.length) reject();
+  if (stack.length) throw new SyntaxError('Unclosed CSS delimiter');
 }
 
 function number(raw) {
