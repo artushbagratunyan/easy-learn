@@ -1,5 +1,13 @@
 # Безопасность Easy Learn
 
+> **FINAL-05B:** [модель угроз JavaScript](docs/security/final-05-javascript-threat-model.md)
+> и [точный язык/миссии](docs/final-sprint/17-javascript-city-contract.md) APPROVED
+> на HEAD30b96be. Новый evaluator интерпретирует bounded typed AST data, не
+> исполняет learner source через JS/Python runtime. Client illustration получает
+> только виртуальные controls; нет DOM/network/storage capabilities или bridge.
+> Old JS01/CSP/sandbox/progress сохраняются. [Implementation review](docs/security/final-05-javascript-implementation-review.md)
+> · [Результаты](docs/final-sprint/20-javascript-city-implementation.md).
+
 > **FINAL-04B:** новые CSS AST/finite IR и fixed-template/hash-only preview
 > проверяются отдельно от прежнего HTML/introCSS01. CSP/sandbox/CSRF/Origin/rates
 > и server-owned progress не ослаблены. [Review](docs/security/final-04-css-implementation-review.md).

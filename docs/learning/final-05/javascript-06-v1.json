@@ -1,0 +1,60 @@
+{
+  "mission": {
+    "id": "javascript-06",
+    "track": "javascript",
+    "lesson": "javascript-foundations",
+    "title": "Фильтр находок",
+    "objective": "отфильтровать массив функцией и связать input event с текстом списка.",
+    "description": "Практика JavaScript City: Фильтр находок.",
+    "instructions": "в готовом шаблоне input#query (label «Поиск находок», подсказка\n«Регистр важен»), p#list (aria-live polite), используй готовый places.\nОставь query/list bindings и стартовый вызов; дополни predicate, вывод списка\nи подписку. Пустой запрос показывает все находки; нет совпадений — пустой текст.\nШаблон не редактируется, HTML/CSS ученика в этой миссии нет.",
+    "explanation": "filter вызывает predicate для каждого элемента, оставляет те, где\nрезультат true. `place.includes(query.value)` проверяет подстроку с учётом\nрегистра. Пустая строка входит в любую строку. query.value — текст поля;\ninput срабатывает после ввода и вставки, включая клавиатуру. addEventListener\nсвязывает событие с именем функции, без скобок вызова. textContent показывает\nтекст, не HTML; join(\", \") соединяет строки через запятую. Это ограниченная\nучебная DOM-модель, не доступ к странице Easy Learn.\n\nУчебная среда поддерживает ограниченный JavaScript: let/const, целые числа, строки, массивы строк и перечисленные в задании операции. Это стандартные конструкции JavaScript, но не все возможности языка доступны. Циклы, стрелочные функции, объекты, async, сеть, cookie/storage и произвольный DOM не поддерживаются. Исходник до 8192 UTF-8 байт, строка до 128 символов, массив до 32 элементов. Ставь точки с запятой и фигурные скобки. Валидный JS за пределами этого профиля не считается синтаксической ошибкой. Preview — модель данных, а не запуск программы в браузере; зачёт подтверждает сервер.",
+    "starter_code": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return false;\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = \"\";\n}\napplyFilter();",
+    "hints": [
+      "Predicate возвращает place.includes(query.value).",
+      "Вывод — matches.join(\", \").",
+      "Добавь\n`query.addEventListener(\"input\", applyFilter);` перед стартовым вызовом."
+    ],
+    "expected_behavior": "отфильтровать массив функцией и связать input event с текстом списка. Подробные случаи перечислены в инструкции и публичных критериях.",
+    "check_type": "js_bounded",
+    "public_criteria": [
+      "Сохрани places и привязки к готовым #query/#list из заготовки.",
+      "Подпишись один раз на input и вызови обработчик при старте.",
+      "Используй filter с именованной функцией, которая проверяет includes(query.value).",
+      "Покажи вычисленный список через textContent и join(\", \").",
+      "Результат должен обновляться после ввода, пустого запроса и повторного поиска."
+    ],
+    "order": 6,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "html-05",
+      "javascript-04",
+      "javascript-05"
+    ]
+  },
+  "lessonContent": "## Фильтр находок\n\nfilter вызывает predicate для каждого элемента, оставляет те, где\nрезультат true. `place.includes(query.value)` проверяет подстроку с учётом\nрегистра. Пустая строка входит в любую строку. query.value — текст поля;\ninput срабатывает после ввода и вставки, включая клавиатуру. addEventListener\nсвязывает событие с именем функции, без скобок вызова. textContent показывает\nтекст, не HTML; join(\", \") соединяет строки через запятую. Это ограниченная\nучебная DOM-модель, не доступ к странице Easy Learn.\n\nв готовом шаблоне input#query (label «Поиск находок», подсказка\n«Регистр важен»), p#list (aria-live polite), используй готовый places.\nОставь query/list bindings и стартовый вызов; дополни predicate, вывод списка\nи подписку. Пустой запрос показывает все находки; нет совпадений — пустой текст.\nШаблон не редактируется, HTML/CSS ученика в этой миссии нет.",
+  "reference_solution": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
+  "approved_contract": "30b96be39b93a042de932a120199dc346fdaca87",
+  "alternatives": "имена predicate/handler/local matches свободны; промежуточная\nconst для query.value/join. Только один input listener; без arrow/inline handler.",
+  "test_specification": " `fixture` точные places и selectors; `event` единственный listener\ninput у query, handler arity0, predicate arity1; `filter` сохранён порядок,\ncallback зависит от item/query; `render` textContent из computed matches;\n`sequence` mount \"\"→«Парк, Музей, Порт», затем input «П»→«Парк, Порт», «Му»→«Музей»,\n«zzz»→\"\", \"\"→все, «<img>»→\"\", «п»→\"\". Повтор «П» даёт тот же список.\nТот же план на fixture [Озеро,Музей,Парк] и пустом массиве проверяется в trusted\nbinding override, явно объяснённом ученику. Demo places нельзя менять в source.\n**Положительные:** эталон, локальные промежуточные const. **Отрицательные:**\nstarter; только стартовый вызов; click вместо input; hardcoded список;\nвсегда true; возврат всех при zzz; пропавший startup render.\n**Adversarial:** selector body/#app/API, query.value write, forged event payload,\nlistener multiplication, recursive handler, HTML в query, 129-char input,\nповтор запуска без сброса. **Preview:** fixed React input и escaped список\nв parent, learner IR — только данные trusted reducer. Keyboard/input/paste\nобрабатывает платформа. Никаких learner callbacks, DOM nodes или postMessage.\nЭто требует утверждения изменения preview относительно строки C-02.\n",
+  "feedback_criteria": [
+    "syntax",
+    "unsupported",
+    "complexity",
+    "fixture",
+    "event",
+    "filter",
+    "render",
+    "sequence"
+  ],
+  "feedback_messages": {
+    "syntax": "Не удалось разобрать JavaScript. Проверь кавычки, скобки и запись команды.",
+    "unsupported": "Эта запись не поддерживается учебной средой. Это не обязательно синтаксическая ошибка JavaScript. Сверься с ограничениями и условием.",
+    "complexity": "Достигнут лимит учебной среды: размер, вложенность, коллекция, вычисления или вывод. Сократи решение.",
+    "fixture": "Сохрани places и привязки к готовым #query/#list из заготовки.",
+    "event": "Подпишись один раз на input и вызови обработчик при старте.",
+    "filter": "Используй filter с именованной функцией, которая проверяет includes(query.value).",
+    "render": "Покажи вычисленный список через textContent и join(\", \").",
+    "sequence": "Результат должен обновляться после ввода, пустого запроса и повторного поиска."
+  }
+}

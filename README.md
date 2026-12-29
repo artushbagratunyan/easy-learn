@@ -2,7 +2,20 @@
 
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
-## Состояние проекта — FINAL-04B
+## Состояние проекта — FINAL-05B, JavaScript City 7/7
+
+J-A, точные [JS02–07 контракты](docs/final-sprint/17-javascript-city-contract.md)
+и [threat model](docs/security/final-05-javascript-threat-model.md) явно утверждены
+COUnT на HEAD30b96be. Реализованы bounded server AST interpreter, независимый
+client preview и virtual DOM/events, **без исполнения произвольного JS**.
+JS01/v1 и старый прогресс сохранены. После `publish_javascript_city --dry-run`
+и `publish_javascript_city` (после прежних seed/Wave31/intro/HTML/CSS команд):
+HTML7/CSS7/JS7/Python1, runtime **22/29 —75,9%**. Это feature prototype,
+не deployment/main/dev. [Реализация/проверки/риски](docs/final-sprint/20-javascript-city-implementation.md)
+· [Security review](docs/security/final-05-javascript-implementation-review.md).
+Физическая приёмка NOT RUN; FINAL-06, merge, deployment и Release не выполняются.
+
+## Историческая база — FINAL-04B
 
 Это прототип, а не публичный production-релиз. [План подготовки инфраструктуры](docs/final-sprint/14-production-readiness-plan.md) перечисляет необходимые проверки без утверждения, что они проведены.
 

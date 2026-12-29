@@ -1,5 +1,18 @@
 # Последовательность до полноценного релиза
 
+**FINAL-05B — текущий срез:** J-A APPROVED на30b96be, JS02–07 реализованы;
+после публикации22/29, JS7/7. [Report20](20-javascript-city-implementation.md)
+и security review содержат actual gates. Следующий FINAL-06 — только будущий
+план Python02–07 после отдельного задания; сейчас не начинается. Следующие
+снимки05-A/04 и старые оценки сохранены как история.
+
+**Текущий FINAL-05A:** runtime16/29 (HTML7/CSS7/JS1/Python1).
+[Контракты JS02–07](17-javascript-city-contract.md) и
+[threat model](../security/final-05-javascript-threat-model.md) готовы как
+PROPOSED; новая модель доверия ждёт решения владельца, 05-B не начат.
+[Фактические проверки](18-final-05-delivery.md), [продолжение/FINAL-06](19-final-05-continuation.md).
+Следующий блок04A и исходные оценки ниже — история.
+
 **Актуализация FINAL-04A:** HTML7/7, всего10/29; PR42/43 merged как внутренний
 milestone, не публичный релиз. Сейчас — [точный CSS contract](11-css-kingdom-contract.md)
 и [план](12-css-implementation-plan.md), затем одно owner approval и FINAL-04B.

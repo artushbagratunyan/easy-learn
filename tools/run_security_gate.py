@@ -44,18 +44,53 @@ def restart_owned_backend(children, commands, handles, env):
     wait_for_health(8000, children)
 
 
+def assert_source_private(temp):
+    for file in Path(temp).iterdir():
+        if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
+            if any(marker in file.read_bytes() for marker in
+                   (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel', b'final04-css-source-sentinel', b'final05-js-source-sentinel')):
+                raise AssertionError('Learner source marker persisted in disposable database or server log.')
+    print('PASS synthetic learner code absent from disposable SQLite and server logs')
+
+
+def run_javascript_phase(python, children, commands, handles, env):
+    subprocess.run([python, 'tools/build_js_content.py', '--check'], cwd=ROOT, env=env, check=True)
+    subprocess.run(['node', 'tools/sync_js_manifest.mjs', '--check'], cwd=ROOT, env=env, check=True)
+    subprocess.run([python, 'tools/check_js_parity.py'], cwd=ROOT, env=env, check=True, timeout=120)
+    subprocess.run(['node', 'tools/check_js_native.mjs'], cwd=ROOT, env=env, check=True, timeout=120)
+    subprocess.run([python, 'manage.py', 'publish_javascript_city', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+    subprocess.run([python, 'manage.py', 'publish_javascript_city'], cwd=ROOT / 'backend', env=env, check=True)
+    for command in ('seed_learning_catalog', 'publish_wave31', 'publish_html_island', 'publish_intro_missions', 'publish_css_kingdom', 'publish_javascript_city'):
+        subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+    env['JS_DISPOSABLE_GATE'] = '1'
+    env['JS_GATE_PYTHON'] = python
+    failures = []
+    for browser_name in ('chromium', 'firefox', 'edge'):
+        subprocess.run(reset_rates_command(python), cwd=ROOT / 'backend', env=env, check=True)
+        restart_owned_backend(children, commands, handles, env)
+        env['FINAL_SPRINT_BROWSER'] = browser_name
+        result = subprocess.run(['node', 'tools/js_city_browser_check.mjs'], cwd=ROOT, env=env, timeout=480)
+        if result.returncode:
+            failures.append(browser_name)
+    if failures:
+        raise RuntimeError('JavaScript City browser checks failed: ' + ', '.join(failures))
+
+
 def main():
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--python', default=sys.executable)
     modes = parser.add_mutually_exclusive_group()
     modes.add_argument('--wave21', action='store_true')
     modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
+    modes.add_argument('--javascript-only', action='store_true', help='Targeted JS phase in a fresh fully published disposable DB; does not replace the full gate.')
     modes.add_argument('--final-sprint', action='store_true', help='Include presentation, six-mission and available-browser checks.')
     parser.add_argument('--pilot', action='store_true', help='With --final-sprint, verify all six full learning cycles.')
     parser.add_argument('--html04', action='store_true', help='After baseline gates, publish/test HTML-04 in the disposable DB.')
     parser.add_argument('--html-island', action='store_true', help='Include HTML-04 and the full approved 7/7 HTML path, catalog 10/29.')
     parser.add_argument('--css-kingdom', action='store_true', help='After full HTML gates, publish/test CSS7/7 and catalog16/29.')
+    parser.add_argument('--javascript-city', action='store_true', help='After CSS, publish/test J-A JS7/7 and catalog22/29.')
     args = parser.parse_args()
+    args.css_kingdom = args.css_kingdom or args.javascript_city
     args.html_island = args.html_island or args.css_kingdom
     args.html04 = args.html04 or args.html_island
     if args.pilot and not args.final_sprint:
@@ -76,6 +111,9 @@ def main():
         try:
             for command in ('migrate', 'seed_learning_catalog', 'publish_wave31'):
                 subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+            if args.javascript_only:
+                for command in ('publish_intro_missions', 'publish_html_island', 'publish_css_kingdom'):
+                    subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
             commands = [
                 ([python, 'manage.py', 'runserver', '127.0.0.1:8000', '--noreload'], ROOT / 'backend'),
                 (['node', 'node_modules/vite/bin/vite.js', '--host', '127.0.0.1', '--port', '5174', '--strictPort'], ROOT / 'frontend'),
@@ -88,6 +126,10 @@ def main():
                                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL))
             for port in (8000, 5174, 5175):
                 wait_for_health(port, children)
+            if args.javascript_only:
+                run_javascript_phase(python, children, commands, handles, env)
+                assert_source_private(temp)
+                return
             if not args.http_only:
                 subprocess.run(['node', 'tools/wave2_playwright_gate.mjs'], cwd=ROOT, env=env, check=True, timeout=180)
             if args.wave21 or args.final_sprint:
@@ -182,12 +224,9 @@ def main():
                             failures.append(browser_name)
                     if failures:
                         raise RuntimeError('CSS Kingdom browser checks failed: ' + ', '.join(failures))
-            for file in Path(temp).iterdir():
-                if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
-                    if any(marker in file.read_bytes() for marker in
-                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel', b'final04-css-source-sentinel')):
-                        raise AssertionError('Learner source marker persisted in disposable database or server log.')
-            print('PASS synthetic learner code absent from disposable SQLite and server logs')
+                if args.javascript_city:
+                    run_javascript_phase(python, children, commands, handles, env)
+            assert_source_private(temp)
         finally:
             for child in children:
                 if child.poll() is None:

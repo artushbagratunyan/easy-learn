@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import { isMissionId } from "../services/catalogSchema.js";
@@ -18,6 +18,7 @@ import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
 import CssPreview from '../components/CssPreview.jsx';
+const JsPreview = lazy(() => import('../components/JsPreview.jsx'));
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
@@ -179,14 +180,17 @@ function MissionWorkspace({ mission, progress }) {
   };
   const oversized = byteLength(code) > MAX_CODE_BYTES;
   const guest = progress.error?.status === 401;
+  const boundedJs = support.previewProfile === 'js_bounded_v1';
+  const checkControl = guest ? <ProgressStatus progress={progress} mission={mission} /> :
+    <button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || requiresPageReload || oversized || !code.trim() || !(allowed || legacy)}>
+      {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>;
   return <>
     <section className={`learning-panel code-zone${passed ? " mission-validated" : ""}`} aria-labelledby="code-title"><span className="zone-label">02 · ПОПРОБУЙ</span>
       <h2 id="code-title">{support.codeTitle || "Преврати приветствие в абзац"}</h2>
       <ContentText text={mission.instructions} />
-      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} />
+      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} maxBytes={boundedJs ? 8192 : undefined} />
       <div className="editor-actions">
-        {guest ? <ProgressStatus progress={progress} mission={mission} /> : <button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || requiresPageReload || oversized || !code.trim() || !(allowed || legacy)}>
-          {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>}
+        {!boundedJs && checkControl}
         <HintButton hints={mission.hints} controls={hints} />
         <button className="button button-quiet reset-code" type="button" aria-label="Восстановить заготовку"
           title="Восстановить заготовку" onClick={reset} disabled={code === mission.starter_code && !result && !error}>
@@ -216,6 +220,7 @@ function MissionWorkspace({ mission, progress }) {
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
         <HtmlPreview code={code} mission={mission} />
       </> : support.previewProfile === 'css_finite_v1' ? <CssPreview mission={mission} code={code} />
+        : boundedJs ? <><Suspense fallback={<p role="status">Загружаем учебную модель…</p>}><JsPreview mission={mission} code={code} /></Suspense><div className="editor-actions">{checkControl}</div></>
         : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
     </section>
   </>;

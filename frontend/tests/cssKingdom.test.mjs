@@ -15,6 +15,17 @@ test('preview distinguishes parser errors from unsupported valid CSS without cha
   assert.equal(cssSyntaxStatus('x'.repeat(32769)), 'unknown');
 });
 
+test('incomplete CSS gets syntax feedback while resource and profile limits stay unknown', () => {
+  for (const code of ['.island-card { width: 200px;', '.island-card { width: 200px; } /*', '.island-card { width: 200px; })']) {
+    assert.equal(cssSyntaxStatus(code), 'invalid', code);
+    assert.equal(parseCssIR('css-02', 1, code), null);
+  }
+  for (const code of ['('.repeat(5), '/*' + 'x'.repeat(2049) + '*/', ';'.repeat(2049), '.x { content: "hello"; }', '.x { width: +1px; }']) {
+    assert.equal(cssSyntaxStatus(code), 'unknown', code);
+    assert.equal(parseCssIR('css-02', 1, code), null);
+  }
+});
+
 test('all 768 golden, enum and adversarial inputs have exact approved client IR', () => {
   for (const item of cases) assert.deepEqual(parseCssIR(item.mission,1,item.code),item.ir,`${item.mission}/${item.id}`);
   for (const id of ['css-01','css-08','__proto__','../css-02']) assert.equal(parseCssIR(id,1,'x'),null);

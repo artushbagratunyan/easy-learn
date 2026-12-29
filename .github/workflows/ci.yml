@@ -2,7 +2,7 @@ name: Foundation CI
 
 on:
   pull_request:
-    branches: [dev, main]
+    branches: [dev, main, feature/final-sprint-04, feature/independent-remediation]
   push:
     branches: [dev, main]
 
@@ -52,6 +52,7 @@ jobs:
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
+      - run: python ../tools/benchmark_js.py
       - run: python ../tools/check_learning_upgrade.py
       - run: python ../tools/check_production.py
 
@@ -77,4 +78,4 @@ jobs:
         working-directory: frontend
       - run: npx --no-install playwright install --with-deps chromium
         working-directory: frontend
-      - run: python tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom
+      - run: python tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom --javascript-city
