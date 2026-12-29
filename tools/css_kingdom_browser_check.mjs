@@ -206,7 +206,7 @@ try {
       await page.locator('.css-preview iframe').scrollIntoViewIfNeeded();
       const previewWidth=await page.locator('.css-preview iframe').evaluate(el=>el.clientWidth);
       await geometry(page.frameLocator('.css-preview iframe'),'css-07',referenceIR('css-07'),previewWidth);
-      await page.frameLocator('.css-preview iframe').locator('.treasure-grid').evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
+      await page.evaluate(()=>new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve))));
       await page.screenshot({path:`${out}/${name}-css07-${t}-${width}x${height}.png`,fullPage:true});
     }
   }
