@@ -169,6 +169,10 @@ def get_progress(request):
 
 def world_progress(actor, missions, mission):
     snapshot = progress_snapshot(actor, missions)
+    if mission.mission_id == 'final-01':
+        entry = next(m for m in snapshot['missions'] if m['mission_id'] == 'final-01')
+        return {'track': None, 'completed': int(entry['state'] == 'completed'),
+                'published_total': 1, 'next_mission_id': None}
     track = mission.lesson.track.slug
     world = next(w for w in snapshot["worlds"] if w["track"] == track)
     next_id = next((m["mission_id"] for m in snapshot["missions"]
@@ -217,7 +221,7 @@ def submit_attempt(request, mission_id):
         return guest_cookie(json_error(400), actor)
     missions = public_missions()
     mission = next((m for m in missions if m.mission_id == mission_id), None)
-    if mission is None or mission.lesson_id is None:
+    if mission is None or (mission.lesson_id is None and mission_id != 'final-01'):
         return guest_cookie(json_error(404), actor)
     if version != mission.content_version:
         return guest_cookie(json_error(409), actor)

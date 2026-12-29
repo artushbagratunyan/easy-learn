@@ -37,6 +37,10 @@ def child(mode):
     if mode=='init':
         for command in ('migrate','seed_learning_catalog','publish_wave31','publish_intro_missions','publish_html_island','publish_css_kingdom','publish_javascript_city','publish_python_universe'):
             call_command(command,verbosity=0)
+        if os.environ.get('FINAL_MISSION_GATE') == '1':
+            call_command('publish_final_mission', dry_run=True, verbosity=0)
+            call_command('publish_final_mission', verbosity=0)
+            call_command('publish_final_mission', verbosity=0)
     elif mode=='reset':
         from apps.learning.models import CheckRateWindow
         CheckRateWindow.objects.all().delete()
@@ -47,6 +51,7 @@ def main():
     parser=argparse.ArgumentParser(description=__doc__)
     parser.add_argument('--child',choices=('init','serve','reset'))
     parser.add_argument('--browser',choices=('chromium','firefox','edge','all'),default='all')
+    parser.add_argument('--final-mission', action='store_true', help='Publish 29/29 and run the final portfolio UI/API acceptance.')
     args=parser.parse_args()
     if args.child:return child(args.child)
     assert_ports_available((8000,5174))
@@ -58,6 +63,8 @@ def main():
         env.update(DJANGO_DEBUG='1',DJANGO_DB_PATH=str(directory/'gate.sqlite3'),
             DJANGO_SECRET_KEY=secrets.token_urlsafe(64),DJANGO_SECRET_KEY_FALLBACKS='[]',
             DJANGO_ALLOWED_HOSTS='127.0.0.1,localhost',PYTHONIOENCODING='utf-8')
+        if args.final_mission:
+            env['FINAL_MISSION_GATE'] = '1'
         command=[python,str(Path(__file__).resolve())]
         subprocess.run([*command,'--child','init'],cwd=ROOT,env=env,check=True,timeout=60)
         children=[];handles=[]
@@ -92,7 +99,8 @@ def main():
                         if time.monotonic()>deadline:raise TimeoutError('Restarted server')
                         time.sleep(.2)
                 env['FINAL_SPRINT_BROWSER']=browser
-                subprocess.run(['node','tools/python_universe_browser_check.mjs'],cwd=ROOT,env=env,check=True,timeout=160)
+                script = 'tools/final_mission_browser_check.mjs' if args.final_mission else 'tools/python_universe_browser_check.mjs'
+                subprocess.run(['node',script],cwd=ROOT,env=env,check=True,timeout=240)
         finally:
             for process in reversed(children):
                 process.terminate()
@@ -102,9 +110,9 @@ def main():
             for handle in handles:handle.close()
             for file in directory.iterdir():
                 if file.name.startswith(('gate.sqlite3','server-')) and file.is_file():
-                    if b'final06-python-source-sentinel' in file.read_bytes():
+                    if any(marker in file.read_bytes() for marker in (b'final06-python-source-sentinel', b'final07-source-sentinel')):
                         raise AssertionError('Python source persisted in disposable DB/logs')
-            out=ROOT/'.wave30-qa/final06b-browser';out.mkdir(parents=True,exist_ok=True)
+            out=ROOT/('.wave30-qa/final07-browser' if args.final_mission else '.wave30-qa/final06b-browser');out.mkdir(parents=True,exist_ok=True)
             for file in directory.glob('server-*.log'):(out/file.name).write_bytes(file.read_bytes())
 
 

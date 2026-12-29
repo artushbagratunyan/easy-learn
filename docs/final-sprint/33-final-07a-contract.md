@@ -1,6 +1,11 @@
 # FINAL-07A — «Единый путеводитель экспедиции»
 
-**PROPOSED — ожидает утверждения владельца; FINAL-07B не начат.**
+**APPROVED владельцем целиком на HEAD e4cc25c / PR48.** Разрешены четыре
+редактора/независимых preview, прежние07validators, один Attempt/Completion,
+все28 prerequisites и неизменные защиты/лимиты. FINAL-07B явно разрешён;
+формулировки proposal ниже сохранены как утверждённый контракт, а не ожидание
+повторного approval. Merge/Release/deployment не разрешены. Итог реализации
+и приёмки — report35.
 База: FINAL-06B `1f71d374165704b07d2e8ca457bfd1fe0fe21ba1`.
 ID `final-01`, v1, order29, lesson/track=null, related_tracks=все четыре мира.
 Предлагаемый check_type: `final_composite`; один Attempt и один Completion.

@@ -36,6 +36,7 @@ PREREQUISITES = {
 }
 
 APPROVED_CHECK_TYPES = {
+    FINAL_MISSION: 'final_composite',
     **{f'python-0{number}': 'python_bounded' for number in range(2, 8)},
     **{f'javascript-0{number}': 'js_bounded' for number in range(2, 8)},
     **{f'css-0{number}': 'css_structure' for number in range(2, 8)},
