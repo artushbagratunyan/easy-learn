@@ -49,8 +49,10 @@
     "package": "@lezer/python@1.1.19",
     "strict": true,
     "reference_starter_blocks": 12,
+    "alternative_blocks": 4,
+    "total_blocks": 16,
     "malformed_probes_rejected": 3,
-    "cst_nodes_total": 504,
+    "cst_nodes_total": 760,
     "scope": "No AST adapter, typed evaluator, full syntax conformance, resource proof or application integration."
   },
   "dependency_audit": "npm audit isolated lock: 0 known vulnerabilities",

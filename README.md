@@ -1,5 +1,14 @@
 # Easy Learn
 
+**Текущая работа — FINAL-06-PRE/A, архитектурная контрольная точка.**
+[Ревью21](docs/final-sprint/21-final-06-independent-review.md),
+[контракты Python02–07](docs/final-sprint/22-python-universe-contract.md),
+[P-A threat model](docs/security/final-06-python-threat-model.md),
+[проверки/сдача24](docs/final-sprint/24-final-06-checkpoint.md).
+Новые миссии PROPOSED, реализация ждёт явного approval владельца.
+Runtime **22/29**, Python **1/7**; цель06B —28/29 после approval.
+Python01/v1 и существующий прогресс сохраняются. Ниже — история05B.
+
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
 ## Состояние проекта — FINAL-05B, JavaScript City 7/7

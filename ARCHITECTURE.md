@@ -1,5 +1,14 @@
 # Easy Learn — архитектура и логика проекта / Project Architecture
 
+**FINAL-06A: P-A предложен, не утверждён и не реализован.**
+[Контракты22](docs/final-sprint/22-python-universe-contract.md) и
+[модель угроз](docs/security/final-06-python-threat-model.md) описывают
+server CPython AST-only + независимый client parser/typed evaluator,
+bounded for/fuel/heap, без исполнения learner Python.
+Lezer — кандидат до exact-package/security/license/conformance gate.
+Сейчас22/29/Python1/7;06B только после явного owner approval.
+Legacy Python01/v1 не переносится на новый evaluator.
+
 > **FINAL-05B:** approved J-A: esprima2 server / Acorn client, bounded typed AST
 > interpretation, fixed React illustration/virtual DOM/events. Learner source
 > не становится host JavaScript/Python/DOM. Server-owned Attempt/progress API

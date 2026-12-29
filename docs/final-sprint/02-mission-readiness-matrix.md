@@ -1,5 +1,11 @@
 # Матрица готовности 29 миссий
 
+**FINAL-06-PRE/A — текущая контрольная точка:** runtime **22/29**, Python **1/7**.
+Шесть полных [контрактов22](22-python-universe-contract.md) и
+[P-A](../security/final-06-python-threat-model.md) — **PROPOSED**, не approval
+и не runtime. Дᴾ — готовый документный proposal; Ч(spec) — тестовый план,
+не выполненные Python validator tests. [Сдача24](24-final-06-checkpoint.md).
+
 **FINAL-05B — текущий срез:** approved J-A реализован. После atomic publication
 HTML7/CSS7/JS7/Python1, runtime **22/29 —75,9%**. [Report20](20-javascript-city-implementation.md)
 фиксирует фактические gates/CI/ограничения. Физическая приёмка NOT RUN.
@@ -59,12 +65,12 @@ Runtime означает доступность в **одноразовой пр
 | javascript-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | javascript-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | python-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; вычисления перенесены в будущую 02 |
-| python-02 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-03 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-04 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-05 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-06 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
-| python-07 | П | — | — | — | — | — | — | — | — | BLOCKED: контент, безопасная проверка, 02–06 |
+| python-02 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-03 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-04 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-05 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-06 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
+| python-07 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | Approval22/P-A required; runtime absent |
 | final-01 | П | — | — | — | — | — | — | — | — | BLOCKED: утверждённый контракт и четыре завершающих миссии |
 
 ## Источники и различия версий

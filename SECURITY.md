@@ -1,5 +1,13 @@
 # Безопасность Easy Learn
 
+**FINAL-06A — proposal, не разрешение нового runtime.**
+[P-A threat model](docs/security/final-06-python-threat-model.md) задаёт
+pre-parse/AST/type/loop/fuel/call/heap/output limits и parser supply-chain gate.
+Контракты Python02–07 ждут явного owner approval; нет eval/exec/исполняющего
+compile/subprocess с learner source,imports или host handles.
+Python01/v1 и прежние CSP/sandbox/CSRF/Origin/progress protections сохраняются.
+[Независимое ревью05B](docs/final-sprint/21-final-06-independent-review.md).
+
 > **FINAL-05B:** [модель угроз JavaScript](docs/security/final-05-javascript-threat-model.md)
 > и [точный язык/миссии](docs/final-sprint/17-javascript-city-contract.md) APPROVED
 > на HEAD30b96be. Новый evaluator интерпретирует bounded typed AST data, не

@@ -1,5 +1,15 @@
 # Последовательность до полноценного релиза
 
+**Текущая контрольная точка FINAL-06-PRE/A,29.12.2026:**
+[контракты22](22-python-universe-contract.md),
+[P-A threat model](../security/final-06-python-threat-model.md),
+[validation/implementation plan23](23-final-06-validation-plan.md),
+[сдача24](24-final-06-checkpoint.md). Runtime22/29,Python1/7.
+После явного approval —06B,полная проверка28/29 и06D. Затем отдельный FINAL-07
+только по новому разрешению: контракт final01,четыре языковые рубрики/общий
+Completion,threat model и checkpoint до реализации. Это план FINAL-07,
+не начало работ. Merge/deployment/Release не разрешены. Ниже — история roadmap.
+
 **FINAL-05B — текущий срез:** J-A APPROVED на30b96be, JS02–07 реализованы;
 после публикации22/29, JS7/7. [Report20](20-javascript-city-implementation.md)
 и security review содержат actual gates. Следующий FINAL-06 — только будущий

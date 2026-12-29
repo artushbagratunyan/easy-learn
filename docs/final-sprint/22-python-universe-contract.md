@@ -214,8 +214,9 @@ print(pack[1])
 print(len(pack))
 ```
 
-**Допустимые альтернативы:** индекс `-2`; `slot = 1; pack[slot] = "Компас"`;
-alias `bag = pack; bag[1] = "Компас"` с выводом pack. Все дают одну
+**Допустимые альтернативы:** индекс `-2`; строка `slot = 1`, затем отдельная
+строка `pack[slot] = "Компас"`; alias `bag = pack`, затем отдельная строка
+`bag[1] = "Компас"` с выводом pack. Все дают одну
 выполненную запись в тот же второй слот, без пересоздания списка.
 **Серверные критерии:** `list` — точный baseline pack;
 `replace` — ровно одна выполненная index-write во второй элемент;
@@ -273,7 +274,16 @@ print(total)
 ```
 
 **Допустимые альтернативы:** `total = total + amount`, `total = amount + total`;
-`for i in range(len(supplies)): total += supplies[i]` с правильными отступами.
+цикл по индексам с len/range:
+
+```python
+supplies = [2, 3, 4]
+total = 0
+for i in range(len(supplies)):
+    total += supplies[i]
+print(total)
+```
+
 **Серверные критерии:** `input` — точный baseline, неизменённый supplies;
 `loop` — один выполняемый for по supplies либо range(len(supplies));
 `accumulator` — total=0 до цикла, обновление зависит от предыдущего total
@@ -335,11 +345,23 @@ print(routes.get(query, -1))
 print(len(routes))
 ```
 
-**Допустимые альтернативы:** `distance = routes.get(query, -1); print(distance)`;
-`new_distance = 6; routes["Порт"] = new_distance`; alias того же routes.
-Если ученик уже освоил03, допускается `if query in routes: print(routes[query])
-else: print(-1)` с правильными блоками и вторым print(len(routes)). Теория
-не требует этого пути; профиль06 включает conditions для такой альтернативы.
+**Допустимые альтернативы:** строка `distance = routes.get(query, -1)`, затем
+отдельная строка `print(distance)`; строка `new_distance = 6`, затем отдельная
+строка `routes["Порт"] = new_distance`; alias того же routes.
+Если ученик уже освоил03, допускается следующая альтернатива. Теория
+не требует этого пути; профиль06 включает conditions для неё:
+
+```python
+routes = {"Порт": 4, "Музей": 2}
+query = "Порт"
+routes["Порт"] = 6
+if query in routes:
+    print(routes[query])
+else:
+    print(-1)
+print(len(routes))
+```
+
 **Серверные критерии:** `inputs` — точные два baseline;
 `update` — одна выполненная запись существующего ключа Порт, значение6;
 `preserve` — dict `[('Порт',6),('Музей',2)]`, query и прочие ключи неизменны;
@@ -408,12 +430,39 @@ def plan_trip(stops, costs, budget):
     return total
 ```
 
-**Допустимая альтернатива:** заменить membership guard на
-`distance = costs.get(stop, -1); if distance == -1: return -1; total += distance`;
-или early budget guard после каждого прибавления; или после цикла
-`if total <= budget: return total; else: return -1`. Неотрицательность
-стоимостей — явное предусловие раннего budget guard. Параметры разрешено
-переименовать позиционно; имя/arity функции фиксированы.
+**Допустимая альтернатива с get:**
+
+```python
+def plan_trip(stops, costs, budget):
+    total = 0
+    for stop in stops:
+        distance = costs.get(stop, -1)
+        if distance == -1:
+            return -1
+        total += distance
+    if total > budget:
+        return -1
+    return total
+```
+
+**Допустимая альтернатива с ранней проверкой бюджета:**
+
+```python
+def plan_trip(stops, costs, budget):
+    total = 0
+    for stop in stops:
+        if stop not in costs:
+            return -1
+        total += costs[stop]
+        if total > budget:
+            return -1
+    return total
+```
+
+Также разрешена обратная проверка после цикла: если total<=budget,
+вернуть total, иначе -1. Неотрицательность стоимостей — явное предусловие
+раннего budget guard. Параметры разрешено переименовать позиционно;
+имя/arity функции фиксированы.
 
 **Серверные критерии:** `function` — одна экспортируемая функция plan_trip,
 ровно3 позиционных параметра, без defaults/decorators; до одного дополнительного

@@ -55,7 +55,8 @@ common1.5.7,highlight1.2.5. Для **всех4** tarballs SHA-512 сверены
 Npm audit isolated lock:0known advisories. LRParser config.strict по declarations
 и реализации выключает recovery; это не одноимённый ContextTracker.strict.
 В isolated ignored folder выполнен только parser-only probe:12starter/reference
-блоков приняты без error nodes,3малых malformed fixtures отвергнуты strict mode.
+и4полных альтернативы приняты без error nodes,3малых malformed fixtures
+отвергнуты strict mode.
 Ни Python execution,ни AST adapter/evaluator/application integration не создавались;
 frontend package.json/package-lock.json и backend locks не изменены.
 Это **не** полный package security proof/grammar conformance/resource gate и не
