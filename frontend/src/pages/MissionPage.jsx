@@ -218,7 +218,7 @@ function MissionWorkspace({ mission, progress }) {
         </Link> : next && nextAvailable && <Link className="button button-primary" to={`/missions/${next}`}
           state={returnMission ? { returnMission } : null}>Следующая доступная миссия →</Link>}
         <Link className="continue-lesson" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
-        <Link className="continue-lesson" to="/missions/final-01">К финальной миссии →</Link>
+        {mission.id.endsWith('-07') && <Link className="button button-quiet final-mission-link" to="/missions/final-01">К финальной миссии →</Link>}
       </div>}
       {mission.track === "html" ? <>
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
