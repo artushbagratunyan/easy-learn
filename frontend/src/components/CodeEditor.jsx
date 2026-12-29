@@ -8,7 +8,7 @@ function highlight(code) {
   });
 }
 
-export default function CodeEditor({ value, onChange, sizing, firstWords = false, language = "HTML", filename = "index.html" }) {
+export default function CodeEditor({ value, onChange, sizing, firstWords = false, language = "HTML", filename = "index.html", maxBytes = MAX_CODE_BYTES }) {
   const mirror = useRef(null);
   const lines = useRef(null);
   const bytes = byteLength(value);
@@ -33,8 +33,8 @@ export default function CodeEditor({ value, onChange, sizing, firstWords = false
     if (lines.current) lines.current.scrollTop = event.currentTarget.scrollTop;
   };
   return <>
-    <div className="editor-meta"><span><span className="file-dot" aria-hidden="true" /> {filename} <small>{language} · UTF-8</small></span><span className={bytes > MAX_CODE_BYTES ? "editor-limit" : ""}>
-      {bytes.toLocaleString("ru-RU")} / {MAX_CODE_BYTES.toLocaleString("ru-RU")} байт</span></div>
+    <div className="editor-meta"><span><span className="file-dot" aria-hidden="true" /> {filename} <small>{language} · UTF-8</small></span><span className={bytes > maxBytes ? "editor-limit" : ""}>
+      {bytes.toLocaleString("ru-RU")} / {maxBytes.toLocaleString("ru-RU")} байт</span></div>
     <div className={`code-editor${sizing ? " code-editor-compact" : ""}`} style={sizing ? { "--editor-rows": rows } : undefined}>
       <pre className="editor-lines" aria-hidden="true" ref={lines}>{Array.from({ length: count }, (_, i) => `${i + 1}\n`)}</pre>
       <div className="editor-input-wrap" ref={inputWrap}>
@@ -44,6 +44,6 @@ export default function CodeEditor({ value, onChange, sizing, firstWords = false
       </div>
     </div>
     <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : `Пишите ${language} здесь. Tab переводит фокус к следующему элементу.`}</p>
-    {bytes > MAX_CODE_BYTES && <p className="editor-limit" role="alert">Код превышает лимит 32 КБ. Сократите его перед проверкой.</p>}
+    {bytes > maxBytes && <p className="editor-limit" role="alert">{maxBytes === MAX_CODE_BYTES ? 'Код превышает лимит 32 КБ. Сократите его перед проверкой.' : 'Код превышает лимит учебной среды 8192 байта. Сократите решение.'}</p>}
   </>;
 }

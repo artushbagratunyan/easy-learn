@@ -138,6 +138,10 @@ try {
      await page.getByRole('button',{name:'Запустить модель',exact:true}).press('Enter');
      const q=page.getByRole('textbox',{name:'Поиск находок',exact:true});await q.focus();await q.press('p');
      assert.ok(await q.evaluate(el=>el===document.activeElement));
+     const run=page.getByRole('button',{name:'Запустить модель',exact:true});await run.focus();await run.press('Tab');
+     assert.ok(await q.evaluate(el=>el===document.activeElement),'Run → input keyboard order');
+     await q.press('Tab');assert.ok(await page.getByRole('button',{name:'Проверить решение',exact:true}).evaluate(el=>el===document.activeElement),'input → server check keyboard order');
+     assert.ok(await input.evaluate(el=>Boolean(el.compareDocumentPosition(document.querySelector('.js-model-run'))&Node.DOCUMENT_POSITION_FOLLOWING)),'editor precedes model in DOM');
      const sizes=await page.evaluate(()=>({scroll:document.documentElement.scrollWidth,width:innerWidth}));assert.ok(sizes.scroll<=sizes.width+1);
      await page.screenshot({path:`${out}/${name}-js07-${theme}-${width}x${height}.png`,fullPage:true});responsiveChecks++;
    }
