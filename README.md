@@ -4,6 +4,8 @@
 
 ## Состояние проекта — FINAL-04B
 
+Это прототип, а не публичный production-релиз. [План подготовки инфраструктуры](docs/final-sprint/14-production-readiness-plan.md) перечисляет необходимые проверки без утверждения, что они проведены.
+
 Утверждённый CSS Kingdom реализован: **CSS 7/7**, HTML 7/7; после явной
 публикации общий каталог — **16/29**. Остальные 13 миссий ещё не реализованы.
 [Итоговый отчёт и evidence](docs/final-sprint/13-css-kingdom-implementation.md) ·
@@ -34,7 +36,7 @@ Web Crypto: нужен HTTPS или localhost; на plain LAN HTTP без Web Cr
 [один пакет утверждения CSS-02–07](docs/final-sprint/11-css-kingdom-contract.md),
 [threat model](docs/security/final-04-css-threat-model.md) и
 [план реализации](docs/final-sprint/12-css-implementation-plan.md).
-На этапе 04A runtime оставался10/29; реализация FINAL-04B описана выше.
+На этапе 04A runtime оставался 10/29; реализация FINAL-04B описана выше.
 CSS-01/v1 не меняется.
 
 Проверки на финальном коде FINAL-03: **99 Django**, **69 frontend**,
@@ -62,7 +64,7 @@ production build, dependency/security checks; Chromium, Firefox и Edge
 базы сначала выполнить резервное копирование и изучить инструкции миграции ниже.
 Полный локальный QA gate: `python tools/run_security_gate.py --final-sprint --pilot --html-island`.
 
-Следующий плановый этап: **CSS Kingdom (CSS-02–07)**, после утверждения
+Исторический план после HTML milestone: **CSS Kingdom (CSS-02–07)**, после утверждения
 точных учебных и безопасностных контрактов. Деплой и GitHub Release здесь не выполнялись.
 
 ---
