@@ -278,7 +278,7 @@ export class JsMachine {
   }
   outputBound() {
     let size=this.stdout.reduce((n,v)=>n+bytes(String(v)),0)+Object.values(this.texts).reduce((n,s)=>n+bytes(s),0);
-    for(const c of this.globals.values())if(c.initialized) { if(scalar(c.value))size+=bytes(String(c.value));else if(Array.isArray(c.value))size+=c.value.reduce((n,s)=>n+bytes(s),0); }
+    for(const [name,c] of this.globals)if(c.initialized) { if(scalar(c.value))size+=bytes(name)+bytes(String(c.value));else if(Array.isArray(c.value))size+=bytes(name)+c.value.reduce((n,s)=>n+bytes(s),0); }
     jsBound('output',size);
   }
   invoke(name,values) {

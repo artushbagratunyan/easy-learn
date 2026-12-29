@@ -56,8 +56,8 @@ export default function JsPreview({mission,code}) {
     <div role="status" className="js-model-status">{error||(!current?'Нажми «Запустить модель», чтобы посмотреть результат. При изменении кода прежний результат сбрасывается.':'Модель обновлена. Зачёт подтверждает отдельная серверная проверка.')}</div>
     {current&&!interactive&&<>
       <pre className="js-model-stdout" aria-label="Вывод модели" aria-live="polite">{current.stdout.map(String).join('\n')}</pre>
-      {mission.id==='javascript-02'&&<p>Начальное состояние: steps = 4. После программы: <output>{String(current.values.steps)}</output>.</p>}
-      {mission.id==='javascript-04'&&<p>До: Карта, Камень, Фонарь. После: <output>{JSON.stringify(current.values.finds)}</output>.</p>}
+      {mission.id==='javascript-02'&&<p>В условии: steps = 4. После твоей программы: <output>{String(current.values.steps)}</output>.</p>}
+      {mission.id==='javascript-04'&&<p>В условии: Карта, Камень, Фонарь. После твоей программы: <output>{JSON.stringify(current.values.finds)}</output>.</p>}
       {mission.id==='javascript-05'&&<p>Возвращённое значение: <output aria-label="Результат поиска">{returned===null?'Нет значения':String(returned)}</output>.</p>}
     </>}
   </div>;

@@ -581,6 +581,8 @@ class Machine:
                 size += len(scalar_text(cell.value).encode('utf-8'))
             elif cell.initialized and type(cell.value) is list:
                 size += sum(len(v.encode('utf-8')) for v in cell.value)
+        size += sum(len(name.encode('utf-8')) for name, cell in self.globals.items()
+                    if cell.initialized and type(cell.value) in (str, int, bool, list))
         bound('output', size)
 
     def invoke(self, name, values):

@@ -43,6 +43,7 @@ def boundary_cases():
     pair('stdout16', 'run', 'console.log(0);' * 16, 'console.log(0);' * 17)
     prefix = 'const list=document.querySelector("#list");' + ('console.log("' + 'x' * 127 + '");') * 16
     pair('output2048', 'run', prefix + 'list.textContent="' + 'x' * 16 + '";', prefix + 'list.textContent="' + 'x' * 17 + '";')
+    pair('ir_identifier_text2048', 'run', 'const ' + 'a' * 2047 + '=0;', 'const ' + 'a' * 2048 + '=0;')
     listener = 'const query=document.querySelector("#query");function f() {}query.addEventListener("input",f);'
     pair('listeners1', 'run', listener, listener + 'query.addEventListener("input",f);')
     for n in (16, 17):
