@@ -9,7 +9,7 @@
 [![Missions](https://img.shields.io/badge/Missions-29%2F29-22c55e?style=for-the-badge)](docs/final-sprint/02-mission-readiness-matrix.md)
 [![Stack](https://img.shields.io/badge/React_%2B_Django-Fullstack-2563eb?style=for-the-badge)](ARCHITECTURE.md)
 [![License](https://img.shields.io/badge/License-MIT-f59e0b?style=for-the-badge)](LICENSE)
-[![CI](https://img.shields.io/github/actions/workflow/status/artushbagratunyan/easy-learn/foundation.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/artushbagratunyan/easy-learn/actions)
+[![CI](https://img.shields.io/github/actions/workflow/status/artushbagratunyan/easy-learn/ci.yml?branch=main&label=CI&style=for-the-badge)](https://github.com/artushbagratunyan/easy-learn/actions)
 
 **[Quick start](#-run-locally) · [The worlds](#-explore-the-worlds) · [Architecture](#-technology--architecture) · [Documentation](#-documentation)**
 
