@@ -1,0 +1,66 @@
+{
+  "approved_contract": "a6d5d6af9d106d3846f04f9e670bc4ea7c345e58",
+  "status": "APPROVED_V1_CONTENT",
+  "mission": {
+    "id": "python-05",
+    "track": "python",
+    "lesson": "python-foundations",
+    "title": "Подсчёт провизии",
+    "objective": "пройти список циклом и накопить сумму, включая пустой список.",
+    "description": "Практика Python Universe: Подсчёт провизии.",
+    "instructions": "сохрани `supplies = [2, 3, 4]`. Начиная с total=0, одним for\nприбавь каждый элемент списка и выведи total после цикла. Ожидается 9.",
+    "explanation": "В `for amount in supplies:` переменная amount получает\nэлементы по порядку. `total = 0` ставится до цикла, `total = total + amount`\nвнутри. `+=` — сокращение этого обновления для чисел. Пустой список не\nвыполняет тело ни разу. `range(stop)` даёт 0…stop-1; `range(start, stop,\nstep)` исключает stop, допускает отрицательный step, запрещает 0.\n`range(len(supplies))` даёт индексы списка. Здесь разрешены только конечные\nfor по ограниченному списку/range; while — корректный Python вне профиля.",
+    "starter_code": "supplies = [2, 3, 4]\ntotal = 0\nfor amount in supplies:\n    total = amount\nprint(total)",
+    "hints": [
+      "Сейчас предыдущее значение total теряется.",
+      "Сохрани его,\nприбавляя amount.",
+      "Внутри цикла запиши `total += amount`, print оставь снаружи."
+    ],
+    "expected_behavior": "`input` — точный baseline, неизменённый supplies;\n`loop` — один выполняемый for по supplies либо range(len(supplies));\n`accumulator` — total=0 до цикла, обновление зависит от предыдущего total\nи очередного элемента; `output` — один print(total) после цикла.\nВходы/суммы: `[]->0`, `[0]->0`, `[7]->7`, `[2,3,4]->9`, `[1,1,1]->3`,\n`[-2,5,-3]->0`, `[1]*32->32`; неизменность входов, нет stdout в теле.",
+    "check_type": "python_bounded",
+    "public_criteria": [
+      "Сохрани supplies=[2,3,4] без изменения элементов.",
+      "Пройди supplies одним for или индексами range(len(supplies)).",
+      "Начни total с0 до цикла; прибавляй каждый элемент к прежнему total.",
+      "Один раз выведи total после цикла; пустой список должен давать0."
+    ],
+    "order": 5,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "python-02",
+      "python-04"
+    ]
+  },
+  "lessonContent": "## Подсчёт провизии\n\nВ `for amount in supplies:` переменная amount получает\nэлементы по порядку. `total = 0` ставится до цикла, `total = total + amount`\nвнутри. `+=` — сокращение этого обновления для чисел. Пустой список не\nвыполняет тело ни разу. `range(stop)` даёт 0…stop-1; `range(start, stop,\nstep)` исключает stop, допускает отрицательный step, запрещает 0.\n`range(len(supplies))` даёт индексы списка. Здесь разрешены только конечные\nfor по ограниченному списку/range; while — корректный Python вне профиля.\n\nсохрани `supplies = [2, 3, 4]`. Начиная с total=0, одним for\nприбавь каждый элемент списка и выведи total после цикла. Ожидается 9.",
+  "reference_solution": "supplies = [2, 3, 4]\ntotal = 0\nfor amount in supplies:\n    total += amount\nprint(total)",
+  "alternative_sources": [
+    "supplies = [2, 3, 4]\ntotal = 0\nfor i in range(len(supplies)):\n    total += supplies[i]\nprint(total)"
+  ],
+  "server_criteria": "`input` — точный baseline, неизменённый supplies;\n`loop` — один выполняемый for по supplies либо range(len(supplies));\n`accumulator` — total=0 до цикла, обновление зависит от предыдущего total\nи очередного элемента; `output` — один print(total) после цикла.\nВходы/суммы: `[]->0`, `[0]->0`, `[7]->7`, `[2,3,4]->9`, `[1,1,1]->3`,\n`[-2,5,-3]->0`, `[1]*32->32`; неизменность входов, нет stdout в теле.",
+  "negative_specification": "starter (последний элемент), total=9 без цикла,\nsum(supplies) без цикла, обнуление total в теле, пропуск первого/последнего,\nprint внутри цикла, модификация исходного списка.",
+  "adversarial_specification": "range(1000000), range step0, вложенные циклы сверх бюджета,\nrange с переполненным аргументом, for по строке/dict, изменение iterable,\nwhile True, recursion, comprehension, break/continue/for-else.",
+  "preview_specification": "выбранный supplies, текущий индекс/элемент и total в bounded\nтрассе максимум 33 snapshots. В UI шаги выбираются из готовых данных;\nникакого продолжения вычислений таймером ученика.",
+  "supported_profile": "02+04, `for name in list/range`, `range` 1–3 целых аргумента,\nlen, numeric +=, без изменения iterable, while, comprehensions, break/continue,\nfor-else. Общий P-A допускает глубину for2; рубрика05 принимает один for.\nЛимиты проверяются до начала range/итерации и на каждом шаге.",
+  "approved_section": "Подсчёт провизии\n\n**Цель:** пройти список циклом и накопить сумму, включая пустой список.\n**Prerequisites:** `python-02`, `python-04` — включает утверждённое C-02 ребро.\n\n**Теория ученику.** В `for amount in supplies:` переменная amount получает\nэлементы по порядку. `total = 0` ставится до цикла, `total = total + amount`\nвнутри. `+=` — сокращение этого обновления для чисел. Пустой список не\nвыполняет тело ни разу. `range(stop)` даёт 0…stop-1; `range(start, stop,\nstep)` исключает stop, допускает отрицательный step, запрещает 0.\n`range(len(supplies))` даёт индексы списка. Здесь разрешены только конечные\nfor по ограниченному списку/range; while — корректный Python вне профиля.\n\n**Задание:** сохрани `supplies = [2, 3, 4]`. Начиная с total=0, одним for\nприбавь каждый элемент списка и выведи total после цикла. Ожидается 9.\n\n**Starter:**\n\n```python\nsupplies = [2, 3, 4]\ntotal = 0\nfor amount in supplies:\n    total = amount\nprint(total)\n```\n\n**Подсказки:** 1. Сейчас предыдущее значение total теряется. 2. Сохрани его,\nприбавляя amount. 3. Внутри цикла запиши `total += amount`, print оставь снаружи.\n\n**Эталон:**\n\n```python\nsupplies = [2, 3, 4]\ntotal = 0\nfor amount in supplies:\n    total += amount\nprint(total)\n```\n\n**Допустимые альтернативы:** `total = total + amount`, `total = amount + total`;\nцикл по индексам с len/range:\n\n```python\nsupplies = [2, 3, 4]\ntotal = 0\nfor i in range(len(supplies)):\n    total += supplies[i]\nprint(total)\n```\n\n**Серверные критерии:** `input` — точный baseline, неизменённый supplies;\n`loop` — один выполняемый for по supplies либо range(len(supplies));\n`accumulator` — total=0 до цикла, обновление зависит от предыдущего total\nи очередного элемента; `output` — один print(total) после цикла.\nВходы/суммы: `[]->0`, `[0]->0`, `[7]->7`, `[2,3,4]->9`, `[1,1,1]->3`,\n`[-2,5,-3]->0`, `[1]*32->32`; неизменность входов, нет stdout в теле.\n**Отрицательные:** starter (последний элемент), total=9 без цикла,\nsum(supplies) без цикла, обнуление total в теле, пропуск первого/последнего,\nprint внутри цикла, модификация исходного списка.\n**Adversarial:** range(1000000), range step0, вложенные циклы сверх бюджета,\nrange с переполненным аргументом, for по строке/dict, изменение iterable,\nwhile True, recursion, comprehension, break/continue/for-else.\n**Preview:** выбранный supplies, текущий индекс/элемент и total в bounded\nтрассе максимум 33 snapshots. В UI шаги выбираются из готовых данных;\nникакого продолжения вычислений таймером ученика.\n**Профиль:** 02+04, `for name in list/range`, `range` 1–3 целых аргумента,\nlen, numeric +=, без изменения iterable, while, comprehensions, break/continue,\nfor-else. Общий P-A допускает глубину for2; рубрика05 принимает один for.\nЛимиты проверяются до начала range/итерации и на каждом шаге.\n",
+  "feedback_criteria": [
+    "syntax",
+    "unsupported",
+    "complexity",
+    "runtime",
+    "input",
+    "loop",
+    "accumulator",
+    "output"
+  ],
+  "feedback_messages": {
+    "syntax": "Проверь синтаксис Python: скобки, двоеточия и отступы.",
+    "unsupported": "Эта запись не поддерживается учебным профилем. Это не обязательно ошибка синтаксиса Python.",
+    "complexity": "Превышен лимит учебной модели. Сократи программу, данные или вычисления.",
+    "runtime": "Проверь типы, индексы, ключи и порядок вычислений.",
+    "input": "Сохрани supplies=[2,3,4] без изменения элементов.",
+    "loop": "Пройди supplies одним for или индексами range(len(supplies)).",
+    "accumulator": "Начни total с0 до цикла; прибавляй каждый элемент к прежнему total.",
+    "output": "Один раз выведи total после цикла; пустой список должен давать0."
+  }
+}

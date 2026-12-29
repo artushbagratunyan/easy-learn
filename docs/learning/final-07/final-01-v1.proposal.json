@@ -1,0 +1,90 @@
+{
+  "schema_version": "easy-learn/final-mission-proposal/1",
+  "status": "PROPOSED_REQUIRES_OWNER_APPROVAL_NOT_RUNTIME",
+  "baseline_sha": "1f71d374165704b07d2e8ca457bfd1fe0fe21ba1",
+  "mission": {
+    "id": "final-01",
+    "title": "Единый путеводитель экспедиции",
+    "content_version": 1,
+    "order": 29,
+    "track": null,
+    "lesson": null,
+    "related_tracks": [
+      "html",
+      "css",
+      "javascript",
+      "python"
+    ],
+    "prerequisites": [
+      "html-07",
+      "css-07",
+      "javascript-07",
+      "python-07"
+    ],
+    "check_type": "final_composite"
+  },
+  "parts": {
+    "html": {
+      "source_mission": "html-07",
+      "source_version": 1,
+      "source_path": "docs/learning/final-03/html-07-v1.json",
+      "source_sha256": "1ec7b40325bdc6d0574c0b12d33e8e3c6e22eb87ab07288eae04182c47a12508",
+      "reference_path": "docs/learning/final-03/html-05-07-cases.json",
+      "reference_sha256": "7c6d5ee0bfc469056acaf238ead6561d236d8c7005b9c7389c906ae484d72156",
+      "starter_code": "<!doctype html>\n<html lang=\"ru\">\n  <head><meta charset=\"utf-8\"><title>База исследователя</title></head>\n  <body><p>Здесь будет база.</p></body>\n</html>",
+      "reference_solution": "<!doctype html>\n<html lang=\"ru\">\n<head><meta charset=\"utf-8\"><title>База исследователя</title></head>\n<body>\n  <header><h1>База исследователя</h1></header>\n  <main>\n    <h2>Снаряжение</h2>\n    <p>Всё готово к путешествию.</p>\n    <ul><li>Карта</li><li>Фонарь</li></ul>\n    <div><h2>Исследователь</h2><p>Имя: Мира</p><p>Роль: картограф</p></div>\n    <a href=\"/worlds/html\">Открыть HTML Island</a>\n    <img src=\"/learning-assets/html-04/island-map-v1.svg\" alt=\"Карта острова: тропа от берега к маяку.\">\n  </main>\n  <footer><p>До встречи на острове!</p></footer>\n</body>\n</html>",
+      "public_criteria": [
+        "один HTML5 doctype без public/system ID; один явный html с единственным lang=\"ru\"; head затем body. head содержит meta charset utf-8 (значение charset case-insensitive) и title с точным текстом. body содержит три области reference. В main ровно h2,p,ul,div,a,img с указанной структурой и текстами; div полностью совпадает с HTML-05; a/img — с принятой HTML-04. Все закрытия явные, кроме void meta/img. Только html lang, meta charset, a href, img src/alt разрешены; остальные attrs запрещены. Комментарии/пробелы между nodes допустимы; никакого другого текста снаружи document/regions. Document depth ≤8, элементов ≤128. Feedback: syntax, document, landmarks, grouping, text, link, image, alt. Проверки безопасности предшествуют зачёту."
+      ]
+    },
+    "css": {
+      "source_mission": "css-07",
+      "source_version": 1,
+      "source_path": "docs/learning/final-04/css-07-v1.json",
+      "source_sha256": "25c75f9fcb5f4aab66e52d188a56a2f3aa3fafb1be02c6e12e5ef5afa554a0ea",
+      "reference_path": "docs/learning/final-04/css-07-v1.json",
+      "reference_sha256": "25c75f9fcb5f4aab66e52d188a56a2f3aa3fafb1be02c6e12e5ef5afa554a0ea",
+      "starter_code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(2, 1fr); }\n}",
+      "reference_solution": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+      "public_criteria": [
+        "Одно базовое правило и одно следующее @media (max-width: 600px) с одним правилом того же класса; в media — только grid-template-columns.",
+        "Сохрани базовую .treasure-grid: display grid, три колонки repeat(3, 1fr), gap 12px. В единственном @media (max-width: 600px) после базового правила поменяй только grid-template-columns на repeat(1, 1fr). При ширине 600px и меньше нужна одна колонка, при 601px и больше — три.",
+        "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+      ]
+    },
+    "javascript": {
+      "source_mission": "javascript-07",
+      "source_version": 1,
+      "source_path": "docs/learning/final-05/javascript-07-v1.json",
+      "source_sha256": "e406f644fcbb9272a4005483ad158551e73f07dbbcb71ba99864983b837d5664",
+      "reference_path": "docs/learning/final-05/javascript-07-v1.json",
+      "reference_sha256": "e406f644fcbb9272a4005483ad158551e73f07dbbcb71ba99864983b837d5664",
+      "starter_code": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return false;\n}\nfunction update() {\n  count.textContent = 0;\n}",
+      "reference_solution": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"Ничего не найдено\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
+      "public_criteria": [
+        "Сохрани places; обновляй visible заново через filter при каждом поиске.",
+        "Используй именованные функции фильтра и обновления интерфейса.",
+        "Подпишись один раз на input и вызови обработчик при старте.",
+        "При нуле совпадений покажи «Ничего не найдено», иначе список.",
+        "Количество результатов должно совпадать с visible.length, включая 0.",
+        "Результат должен обновляться после ввода, пустого запроса и повторного поиска."
+      ]
+    },
+    "python": {
+      "source_mission": "python-07",
+      "source_version": 1,
+      "source_path": "docs/learning/final-06/python-07-v1.json",
+      "source_sha256": "b1f7466b47ae754fbff01eb7f8f3d9407d8610f7afac63f8bf34fd143e272ed3",
+      "reference_path": "docs/learning/final-06/python-07-v1.json",
+      "reference_sha256": "b1f7466b47ae754fbff01eb7f8f3d9407d8610f7afac63f8bf34fd143e272ed3",
+      "starter_code": "def plan_trip(stops, costs, budget):\n    return 0",
+      "reference_solution": "def plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        if stop not in costs:\n            return -1\n        total += costs[stop]\n    if total > budget:\n        return -1\n    return total",
+      "public_criteria": [
+        "Определи plan_trip с тремя позиционными параметрами.",
+        "Соедини for, накопление, словарь и условия с return.",
+        "Верни сумму, если все маршруты известны и сумма не больше budget; иначе -1.",
+        "Не печатай и не изменяй входные коллекции или globals; каждый вызов независим."
+      ]
+    }
+  }
+}

@@ -7,6 +7,7 @@ import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import { useCatalog } from "../app/CatalogProvider.jsx";
 import { useProgress } from "../hooks/useProgress.js";
 import { ResourceState, EmptyState } from "./CatalogStates.jsx";
+import FinalMissionCard from './FinalMissionCard.jsx';
 
 async function loadIndex(catalog, signal) {
   const tracks = await catalog.getTracks({ signal });
@@ -16,7 +17,7 @@ function MissionIndex({ onClose }) {
   const resource = useCatalogResource("index", loadIndex);
   const { catalog } = useCatalog();
   const progress = useProgress(catalog.source !== "fixtures");
-  return <ResourceState resource={resource}>{tracks => tracks.some(t => t.missions.length)
+  return <><ResourceState resource={resource}>{tracks => tracks.some(t => t.missions.length)
     ? tracks.filter(track => track.missions.length).map(track => <section key={track.slug} className={'index-group theme-' + track.slug}>
       <h3><Island slug={track.slug}/>{track.name}</h3>
       {track.missions.map(m => {
@@ -27,7 +28,7 @@ function MissionIndex({ onClose }) {
           <Icon name="next" size={15}/>
         </Link>;
       })}
-    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState>;
+    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState><FinalMissionCard onNavigate={onClose} progress={progress}/></>;
 }
 function JourneyDialog({ panel, onClose }) {
   const ref = useRef(null);
@@ -44,7 +45,7 @@ function JourneyDialog({ panel, onClose }) {
       {panel === "help" ? <div className="game-guide">
         <p>Нажми «Начать с HTML» и открой гостевую сессию. В редакторе уже есть заготовка. Исправь её и нажми «Проверить решение».</p>
         <p>Если застрянешь, открывай подсказки по одной. После «Первых слов» откроются CSS и JavaScript. С Python можно начать сразу.</p>
-        <p>Пройденные миссии сохраняются для этого браузера. При уходе со страницы текст редактора сбрасывается.</p>
+        <p>Прогресс гостя хранится на сервере, а cookie в этом браузере даёт к нему доступ. После 30 дней без активности или 90 дней с начала сессии доступ истечёт. При удалении cookie или смене устройства прежний прогресс не переносится. При уходе со страницы текст редактора сбрасывается.</p>
         <Link className="button button-primary" to="/missions/html-01" onClick={onClose}>К первой миссии <Icon name="arrow"/></Link>
       </div> : <MissionIndex onClose={onClose}/>}
     </div>

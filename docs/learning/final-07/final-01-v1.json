@@ -1,0 +1,43 @@
+{
+  "approved_contract": "e4cc25c31938953ccc8baf82e21607149cfdef42",
+  "mission": {
+    "id": "final-01",
+    "title": "Единый путеводитель экспедиции",
+    "content_version": 1,
+    "order": 29,
+    "track": null,
+    "lesson": null,
+    "related_tracks": [
+      "html",
+      "css",
+      "javascript",
+      "python"
+    ],
+    "prerequisites": [
+      "html-07",
+      "css-07",
+      "javascript-07",
+      "python-07"
+    ],
+    "check_type": "final_composite",
+    "objective": "Собрать единый путеводитель из четырёх освоенных навыков.",
+    "description": "Мини-портфолио экспедиции: структура, адаптивная сетка, фильтр мест и отдельный расчёт маршрута.",
+    "instructions": "Открой каждую из четырёх частей, дополни знакомые заготовки и проверь поведение в безопасном preview. Требования совпадают с заключительными миссиями миров. Кнопка «Проверить весь путеводитель» отправляет все четыре исходника вместе; сервер должен принять каждый.",
+    "explanation": "HTML задаёт структуру; CSS меняет раскладку; JavaScript реагирует на ввод; Python отдельно рассчитывает маршрут. Здесь ты собираешь уже изученные решения. Четыре preview независимы: это не общий исполняемый сайт. Завершение подтверждает сервер.",
+    "starter_code": "{\"html\":\"<!doctype html>\\n<html lang=\\\"ru\\\">\\n  <head><meta charset=\\\"utf-8\\\"><title>База исследователя</title></head>\\n  <body><p>Здесь будет база.</p></body>\\n</html>\",\"css\":\".treasure-grid {\\n  display: grid;\\n  grid-template-columns: repeat(3,1fr);\\n  gap: 12px;\\n}\\n@media (max-width: 600px) {\\n  .treasure-grid { grid-template-columns: repeat(2, 1fr); }\\n}\",\"javascript\":\"const places = [\\\"Парк\\\", \\\"Музей\\\", \\\"Порт\\\"];\\nconst query = document.querySelector(\\\"#query\\\");\\nconst list = document.querySelector(\\\"#list\\\");\\nconst count = document.querySelector(\\\"#count\\\");\\nlet visible = [];\\nfunction matchesQuery(place) {\\n  return false;\\n}\\nfunction update() {\\n  count.textContent = 0;\\n}\",\"python\":\"def plan_trip(stops, costs, budget):\\n    return 0\"}",
+    "hints": [
+      "Начни с структуры и проверь каждую часть.",
+      "Проверь границу 600/601, пустой и повторный поиск, неизвестный маршрут.",
+      "Открой инструкции соответствующей заключительной миссии мира — требования к коду здесь те же."
+    ],
+    "expected_behavior": "Все четыре части проходят серверную проверку в одной попытке. После подтверждения прогресса — экран завершения 29/29.",
+    "public_criteria": [
+      "HTML: полный документ по рубрике HTML-07.",
+      "CSS: адаптивная сетка по рубрике CSS-07.",
+      "JavaScript: доступный фильтр и счётчик по рубрике JavaScript-07.",
+      "Python: plan_trip по рубрике Python-07.",
+      "Все четыре исходника проверяются вместе; preview и старые зачёты не заменяют проверку."
+    ],
+    "difficulty": "advanced"
+  }
+}

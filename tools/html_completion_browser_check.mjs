@@ -166,7 +166,15 @@ try {
     const directory = path.dirname(process.env.DJANGO_DB_PATH);
     for (const file of await readdir(directory)) {
       if (file.startsWith('gate.sqlite3') || file.startsWith('server-')) {
-        assert.equal((await readFile(path.join(directory, file))).includes(Buffer.from('final03-document-source-sentinel')), false,
+        let bytes;
+        try { bytes = await readFile(path.join(directory, file)); }
+        catch (error) {
+          // SQLite removes its rollback journal when a concurrent transaction ends.
+          // Only that exact transient file may disappear; DB/log read errors still fail.
+          if (error.code === 'ENOENT' && file === `${path.basename(process.env.DJANGO_DB_PATH)}-journal`) continue;
+          throw error;
+        }
+        assert.equal(bytes.includes(Buffer.from('final03-document-source-sentinel')), false,
           'synthetic submitted document must not persist in DB/logs');
       }
     }

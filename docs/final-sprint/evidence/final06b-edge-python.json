@@ -1,0 +1,12 @@
+{
+  "browser": "edge",
+  "version": "159.0.4402.78",
+  "status": "PASS",
+  "disposable_db": true,
+  "runtime": "28/29 after normal atomic publication",
+  "python": "7/7",
+  "fixtures": 43,
+  "layouts": 10,
+  "checks": "Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads",
+  "manual": "NOT RUN"
+}

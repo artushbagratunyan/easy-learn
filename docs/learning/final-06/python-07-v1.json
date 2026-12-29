@@ -1,0 +1,70 @@
+{
+  "approved_contract": "a6d5d6af9d106d3846f04f9e670bc4ea7c345e58",
+  "status": "APPROVED_V1_CONTENT",
+  "mission": {
+    "id": "python-07",
+    "track": "python",
+    "lesson": "python-foundations",
+    "title": "Функция проводника",
+    "objective": "написать функцию, объединяющую параметры, словарь, список, цикл,\nпроверку отсутствующего маршрута и бюджет.",
+    "description": "Практика Python Universe: Функция проводника.",
+    "instructions": "самостоятельно напиши `plan_trip(stops, costs, budget)`.\nДля каждого stop из списка прибавь costs[stop]. Если ключ неизвестен,\nверни -1. Если итог больше budget, верни -1; иначе верни итог.\nНужны def, for с накоплением, membership guard и условия, return.\nНе меняй аргументы и не печатай внутри функции. Все distances и budget —\nцелые неотрицательные; stops — строки, costs — словарь строка->число.",
+    "explanation": "`def plan_trip(stops, costs, budget):` объявляет функцию.\nАргументы передают данные параметрам; локальная переменная total принадлежит\nвызову. `return` возвращает результат и сразу заканчивает вызов, `print`\nтолько выводит текст и не заменяет return. Сначала проверяй `stop in costs`,\nпотом читай `costs[stop]`. В Python блок if/for не создаёт отдельную область\nвидимости, а присваивание внутри функции делает имя локальным во всей функции.\nПустой маршрут имеет сумму0. Списки/словари передаются по ссылке на объект;\nв этой задаче их надо только читать. Каждый повторный вызов начинает total с0.",
+    "starter_code": "def plan_trip(stops, costs, budget):\n    return 0",
+    "hints": [
+      "Внутри функции начни с total=0 и for по stops.",
+      "До чтения costs[stop] проверь `if stop not in costs: return -1`.",
+      "Прибавь стоимость, после цикла сравни total с budget и верни ответ."
+    ],
+    "expected_behavior": "`function` — одна экспортируемая функция plan_trip,\nровно3 позиционных параметра, без defaults/decorators; до одного дополнительного\nacyclic helper с максимум3 параметрами; `integration` — выполненный for,\nнакопление и conditional-return на релевантных fixtures, membership/get guard;\n`cases` — точный int (bool не принимается), без stdout;\n`preserve` — аргументы и globals не изменены, нет function state между вызовами.\n\n| stops | costs | budget | result |\n| --- | --- | --- | --- |\n| [] | {} | 0 | 0 |\n| ['Порт'] | {'Порт':4} | 4 | 4 |\n| ['Порт'] | {'Порт':4} | 3 | -1 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 5 | -1 |\n| ['Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Порт'] | {'Порт':4} | 8 | 8 |\n| ['Музей','Порт'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Лагерь'] | {'Лагерь':0} | 0 | 0 |\n| [] | {'Порт':4} | 10 | 0 |\n| 32 повтора 'Лагерь' | {'Лагерь':1} | 32 | 32 |\n\nВызовы в обратном порядке и два подряд с разными аргументами обязательны.\nПовтор с одним и тем же объектом внутри одного fixture проверяет отсутствие\nмутации. Profile-only отрицательный budget/тип не считается rubric fixture\nиз области допустимых входов. В runtime — понятный type/limit отказ.",
+    "check_type": "python_bounded",
+    "public_criteria": [
+      "Определи plan_trip с тремя позиционными параметрами.",
+      "Соедини for, накопление, словарь и условия с return.",
+      "Верни сумму, если все маршруты известны и сумма не больше budget; иначе -1.",
+      "Не печатай и не изменяй входные коллекции или globals; каждый вызов независим."
+    ],
+    "order": 7,
+    "difficulty": "advanced",
+    "content_version": 1,
+    "prerequisites": [
+      "python-02",
+      "python-03",
+      "python-04",
+      "python-05",
+      "python-06"
+    ]
+  },
+  "lessonContent": "## Функция проводника\n\n`def plan_trip(stops, costs, budget):` объявляет функцию.\nАргументы передают данные параметрам; локальная переменная total принадлежит\nвызову. `return` возвращает результат и сразу заканчивает вызов, `print`\nтолько выводит текст и не заменяет return. Сначала проверяй `stop in costs`,\nпотом читай `costs[stop]`. В Python блок if/for не создаёт отдельную область\nвидимости, а присваивание внутри функции делает имя локальным во всей функции.\nПустой маршрут имеет сумму0. Списки/словари передаются по ссылке на объект;\nв этой задаче их надо только читать. Каждый повторный вызов начинает total с0.\n\nсамостоятельно напиши `plan_trip(stops, costs, budget)`.\nДля каждого stop из списка прибавь costs[stop]. Если ключ неизвестен,\nверни -1. Если итог больше budget, верни -1; иначе верни итог.\nНужны def, for с накоплением, membership guard и условия, return.\nНе меняй аргументы и не печатай внутри функции. Все distances и budget —\nцелые неотрицательные; stops — строки, costs — словарь строка->число.",
+  "reference_solution": "def plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        if stop not in costs:\n            return -1\n        total += costs[stop]\n    if total > budget:\n        return -1\n    return total",
+  "alternative_sources": [
+    "def plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        distance = costs.get(stop, -1)\n        if distance == -1:\n            return -1\n        total += distance\n    if total > budget:\n        return -1\n    return total",
+    "def plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        if stop not in costs:\n            return -1\n        total += costs[stop]\n        if total > budget:\n            return -1\n    return total"
+  ],
+  "server_criteria": "`function` — одна экспортируемая функция plan_trip,\nровно3 позиционных параметра, без defaults/decorators; до одного дополнительного\nacyclic helper с максимум3 параметрами; `integration` — выполненный for,\nнакопление и conditional-return на релевантных fixtures, membership/get guard;\n`cases` — точный int (bool не принимается), без stdout;\n`preserve` — аргументы и globals не изменены, нет function state между вызовами.\n\n| stops | costs | budget | result |\n| --- | --- | --- | --- |\n| [] | {} | 0 | 0 |\n| ['Порт'] | {'Порт':4} | 4 | 4 |\n| ['Порт'] | {'Порт':4} | 3 | -1 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 5 | -1 |\n| ['Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Порт'] | {'Порт':4} | 8 | 8 |\n| ['Музей','Порт'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Лагерь'] | {'Лагерь':0} | 0 | 0 |\n| [] | {'Порт':4} | 10 | 0 |\n| 32 повтора 'Лагерь' | {'Лагерь':1} | 32 | 32 |\n\nВызовы в обратном порядке и два подряд с разными аргументами обязательны.\nПовтор с одним и тем же объектом внутри одного fixture проверяет отсутствие\nмутации. Profile-only отрицательный budget/тип не считается rubric fixture\nиз области допустимых входов. В runtime — понятный type/limit отказ.",
+  "negative_specification": "starter0; только сумма без budget; `>=` вместо `>`;\nнет проверки неизвестного ключа; return внутри первого прохода; set(stops)\nтеряет повторы; print вместо return; bool вместо int; изменение costs/stops;\nтолько sum/comprehension без изученного for; константный ответ на baseline.",
+  "adversarial_specification": "прямая/взаимная рекурсия, helper cycle через мёртвую ветвь,\nmutable default, global/nonlocal, closure, функция как значение, import,\ndunder, return вне def, local use-before-assignment, блоки/функции сверх лимита.",
+  "preview_specification": "выбор ровно табличных входов, подпись аргументов и возвращённый\nint, bounded шаги цикла, копии до/после. Пример вызова принадлежит платформе;\nне дописывается как исполняемый Python к source ученика.",
+  "supported_profile": "union02–06, top-level def/return и прямые именованные calls,\nпозиционные аргументы, до2 функций в07, ацикличный граф. Нет рекурсии,\nзамыканий, defaults, decorators, keyword arguments, *args/**kwargs, class,\nисключений, модулей и host callable. Входные коллекции read-only по рубрике.",
+  "approved_section": "Функция проводника\n\n**Цель:** написать функцию, объединяющую параметры, словарь, список, цикл,\nпроверку отсутствующего маршрута и бюджет.\n**Prerequisites:** `python-02, python-03, python-04, python-05, python-06`.\n\n**Теория ученику.** `def plan_trip(stops, costs, budget):` объявляет функцию.\nАргументы передают данные параметрам; локальная переменная total принадлежит\nвызову. `return` возвращает результат и сразу заканчивает вызов, `print`\nтолько выводит текст и не заменяет return. Сначала проверяй `stop in costs`,\nпотом читай `costs[stop]`. В Python блок if/for не создаёт отдельную область\nвидимости, а присваивание внутри функции делает имя локальным во всей функции.\nПустой маршрут имеет сумму0. Списки/словари передаются по ссылке на объект;\nв этой задаче их надо только читать. Каждый повторный вызов начинает total с0.\n\n**Задание:** самостоятельно напиши `plan_trip(stops, costs, budget)`.\nДля каждого stop из списка прибавь costs[stop]. Если ключ неизвестен,\nверни -1. Если итог больше budget, верни -1; иначе верни итог.\nНужны def, for с накоплением, membership guard и условия, return.\nНе меняй аргументы и не печатай внутри функции. Все distances и budget —\nцелые неотрицательные; stops — строки, costs — словарь строка->число.\n\n**Starter:**\n\n```python\ndef plan_trip(stops, costs, budget):\n    return 0\n```\n\n**Подсказки:** 1. Внутри функции начни с total=0 и for по stops.\n2. До чтения costs[stop] проверь `if stop not in costs: return -1`.\n3. Прибавь стоимость, после цикла сравни total с budget и верни ответ.\n\n**Эталон:**\n\n```python\ndef plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        if stop not in costs:\n            return -1\n        total += costs[stop]\n    if total > budget:\n        return -1\n    return total\n```\n\n**Допустимая альтернатива с get:**\n\n```python\ndef plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        distance = costs.get(stop, -1)\n        if distance == -1:\n            return -1\n        total += distance\n    if total > budget:\n        return -1\n    return total\n```\n\n**Допустимая альтернатива с ранней проверкой бюджета:**\n\n```python\ndef plan_trip(stops, costs, budget):\n    total = 0\n    for stop in stops:\n        if stop not in costs:\n            return -1\n        total += costs[stop]\n        if total > budget:\n            return -1\n    return total\n```\n\nТакже разрешена обратная проверка после цикла: если total<=budget,\nвернуть total, иначе -1. Неотрицательность стоимостей — явное предусловие\nраннего budget guard. Параметры разрешено переименовать позиционно;\nимя/arity функции фиксированы.\n\n**Серверные критерии:** `function` — одна экспортируемая функция plan_trip,\nровно3 позиционных параметра, без defaults/decorators; до одного дополнительного\nacyclic helper с максимум3 параметрами; `integration` — выполненный for,\nнакопление и conditional-return на релевантных fixtures, membership/get guard;\n`cases` — точный int (bool не принимается), без stdout;\n`preserve` — аргументы и globals не изменены, нет function state между вызовами.\n\n| stops | costs | budget | result |\n| --- | --- | --- | --- |\n| [] | {} | 0 | 0 |\n| ['Порт'] | {'Порт':4} | 4 | 4 |\n| ['Порт'] | {'Порт':4} | 3 | -1 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Порт','Музей'] | {'Порт':4,'Музей':2} | 5 | -1 |\n| ['Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Озеро'] | {'Порт':4} | 100 | -1 |\n| ['Порт','Порт'] | {'Порт':4} | 8 | 8 |\n| ['Музей','Порт'] | {'Порт':4,'Музей':2} | 6 | 6 |\n| ['Лагерь'] | {'Лагерь':0} | 0 | 0 |\n| [] | {'Порт':4} | 10 | 0 |\n| 32 повтора 'Лагерь' | {'Лагерь':1} | 32 | 32 |\n\nВызовы в обратном порядке и два подряд с разными аргументами обязательны.\nПовтор с одним и тем же объектом внутри одного fixture проверяет отсутствие\nмутации. Profile-only отрицательный budget/тип не считается rubric fixture\nиз области допустимых входов. В runtime — понятный type/limit отказ.\n\n**Отрицательные:** starter0; только сумма без budget; `>=` вместо `>`;\nнет проверки неизвестного ключа; return внутри первого прохода; set(stops)\nтеряет повторы; print вместо return; bool вместо int; изменение costs/stops;\nтолько sum/comprehension без изученного for; константный ответ на baseline.\n**Adversarial:** прямая/взаимная рекурсия, helper cycle через мёртвую ветвь,\nmutable default, global/nonlocal, closure, функция как значение, import,\ndunder, return вне def, local use-before-assignment, блоки/функции сверх лимита.\n**Preview:** выбор ровно табличных входов, подпись аргументов и возвращённый\nint, bounded шаги цикла, копии до/после. Пример вызова принадлежит платформе;\nне дописывается как исполняемый Python к source ученика.\n**Профиль:** union02–06, top-level def/return и прямые именованные calls,\nпозиционные аргументы, до2 функций в07, ацикличный граф. Нет рекурсии,\nзамыканий, defaults, decorators, keyword arguments, *args/**kwargs, class,\nисключений, модулей и host callable. Входные коллекции read-only по рубрике.\n",
+  "feedback_criteria": [
+    "syntax",
+    "unsupported",
+    "complexity",
+    "runtime",
+    "function",
+    "integration",
+    "cases",
+    "preserve"
+  ],
+  "feedback_messages": {
+    "syntax": "Проверь синтаксис Python: скобки, двоеточия и отступы.",
+    "unsupported": "Эта запись не поддерживается учебным профилем. Это не обязательно ошибка синтаксиса Python.",
+    "complexity": "Превышен лимит учебной модели. Сократи программу, данные или вычисления.",
+    "runtime": "Проверь типы, индексы, ключи и порядок вычислений.",
+    "function": "Определи plan_trip с тремя позиционными параметрами.",
+    "integration": "Соедини for, накопление, словарь и условия с return.",
+    "cases": "Верни сумму, если все маршруты известны и сумма не больше budget; иначе -1.",
+    "preserve": "Не печатай и не изменяй входные коллекции или globals; каждый вызов независим."
+  }
+}

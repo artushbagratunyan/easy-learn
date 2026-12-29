@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import { isMissionId } from "../services/catalogSchema.js";
@@ -17,6 +17,10 @@ import ProgressStatus, { useReturnMission } from "../components/ProgressStatus.j
 import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
+import CssPreview from '../components/CssPreview.jsx';
+import FinalWorkspace from '../components/FinalWorkspace.jsx';
+const JsPreview = lazy(() => import('../components/JsPreview.jsx'));
+const PythonPreview = lazy(() => import('../components/PythonPreview.jsx'));
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
@@ -176,16 +180,20 @@ function MissionWorkspace({ mission, progress }) {
       if (current === sequence.current) { active.current = null; setPending(false); }
     }
   };
-  const oversized = byteLength(code) > MAX_CODE_BYTES;
+  const boundedPython = support.previewProfile === 'python_bounded_v1';
+  const oversized = byteLength(code) > (boundedPython ? 8192 : MAX_CODE_BYTES);
   const guest = progress.error?.status === 401;
+  const boundedJs = support.previewProfile === 'js_bounded_v1';
+  const checkControl = guest ? <ProgressStatus progress={progress} mission={mission} /> :
+    <button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || requiresPageReload || oversized || !code.trim() || !(allowed || legacy)}>
+      {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>;
   return <>
     <section className={`learning-panel code-zone${passed ? " mission-validated" : ""}`} aria-labelledby="code-title"><span className="zone-label">02 · ПОПРОБУЙ</span>
       <h2 id="code-title">{support.codeTitle || "Преврати приветствие в абзац"}</h2>
       <ContentText text={mission.instructions} />
-      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} />
+      <CodeEditor value={code} onChange={changeCode} sizing={support.editor} language={support.language} filename={support.filename} firstWords={support.layout === "first_words"} maxBytes={boundedJs || boundedPython ? 8192 : undefined} />
       <div className="editor-actions">
-        {guest ? <ProgressStatus progress={progress} mission={mission} /> : <button className="button button-primary" type="button" onClick={check} disabled={fixture || pending || requiresPageReload || oversized || !code.trim() || !(allowed || legacy)}>
-          {pending ? "Проверяем…" : submission.current ? "Повторить ту же попытку" : "Проверить решение"}</button>}
+        {!boundedJs && !boundedPython && checkControl}
         <HintButton hints={mission.hints} controls={hints} />
         <button className="button button-quiet reset-code" type="button" aria-label="Восстановить заготовку"
           title="Восстановить заготовку" onClick={reset} disabled={code === mission.starter_code && !result && !error}>
@@ -210,11 +218,15 @@ function MissionWorkspace({ mission, progress }) {
         </Link> : next && nextAvailable && <Link className="button button-primary" to={`/missions/${next}`}
           state={returnMission ? { returnMission } : null}>Следующая доступная миссия →</Link>}
         <Link className="continue-lesson" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
+        {mission.id.endsWith('-07') && <Link className="button button-quiet final-mission-link" to="/missions/final-01">К финальной миссии →</Link>}
       </div>}
       {mission.track === "html" ? <>
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
         <HtmlPreview code={code} mission={mission} />
-      </> : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
+      </> : support.previewProfile === 'css_finite_v1' ? <CssPreview mission={mission} code={code} />
+        : boundedJs ? <><Suspense fallback={<p role="status">Загружаем учебную модель…</p>}><JsPreview mission={mission} code={code} /></Suspense><div className="editor-actions">{checkControl}</div></>
+        : boundedPython ? <><Suspense fallback={<p role="status">Загружаем модель Python…</p>}><PythonPreview mission={mission} code={code}/></Suspense><div className="editor-actions">{checkControl}</div></>
+        : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
     </section>
   </>;
 }
@@ -250,7 +262,7 @@ export function MissionContent({ mission }) {
     {!support && <p className="stage-note">Для этого типа задания редактор и проверка пока недоступны.</p>}
     {mission.related_tracks && <nav className="related-worlds" aria-label="Связанные миры">{mission.related_tracks.map((slug) =>
       <Link key={slug} to={`/worlds/${slug}`}>{worlds.find((w) => w.slug === slug).title}</Link>)}</nav>}
-    {support?.layout === "first_words" ? <div className="first-words-path">
+    {support?.layout === 'final_portfolio' && !blocked ? <FinalWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /> : support?.layout === "first_words" ? <div className="first-words-path">
       <FirstWordsTheory />
       <div className="mission-workspace starter-workspace"><MissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /></div>
       <details className="learning-panel mission-notes"><summary>Подробнее о задании</summary>

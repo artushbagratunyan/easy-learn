@@ -1,0 +1,68 @@
+{
+  "approved_contract": "a6d5d6af9d106d3846f04f9e670bc4ea7c345e58",
+  "status": "APPROVED_V1_CONTENT",
+  "mission": {
+    "id": "python-06",
+    "track": "python",
+    "lesson": "python-foundations",
+    "title": "Карта маршрутов",
+    "objective": "найти и изменить значение по ключу словаря, обработать неизвестный ключ.",
+    "description": "Практика Python Universe: Карта маршрутов.",
+    "instructions": "сохрани routes и query из starter. Обнови расстояние до Порта\nна 6, остальные пары сохрани. Выведи routes.get(query, -1), затем len(routes).\nДля query=`Порт` ожидается 6 и 2; для неизвестного маршрута -1 и 2.",
+    "explanation": "Словарь хранит пары ключ/значение:\n`routes = {\"Порт\": 4, \"Музей\": 2}`. Выражение `routes[\"Порт\"]` равно 4;\n`routes[\"Порт\"] = 6` обновляет только этот ключ. Прямое чтение неизвестного\nключа в Python даёт KeyError. Метод `routes.get(query, -1)` возвращает\nзначение известного ключа или default -1, не меняя словарь. В отличие от\nсписка, здесь выбирают по имени ключа, а не по позиции. Dict сохраняет\nпорядок вставки; перезапись ключа не перемещает его. `.get` объясняется здесь,\nпоэтому навык if из03 не становится скрытым prerequisite.",
+    "starter_code": "routes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 0\nprint(routes.get(query, -1))\nprint(len(routes))",
+    "hints": [
+      "Найди присваивание по ключу Порт.",
+      "Новое расстояние — 6.",
+      "`.get(query, -1)` и len уже верны, их менять не нужно."
+    ],
+    "expected_behavior": "`inputs` — точные два baseline;\n`update` — одна выполненная запись существующего ключа Порт, значение6;\n`preserve` — dict `[('Порт',6),('Музей',2)]`, query и прочие ключи неизменны;\n`lookup` — вывод зависит от query через get/index+membership;\n`output` — ответы для `Порт->6`, `Музей->2`, `Озеро->-1`, `\"\"->-1`,\n`порт->-1`, `__class__->-1`, затем всегда2. Последний ключ — обычная строка\nданных, никогда getattr. Для model-only case добавление нового ключа проверяет\ndict semantics, но rubric не разрешает лишние записи.",
+    "check_type": "python_bounded",
+    "public_criteria": [
+      "Сохрани routes={Порт:4,Музей:2} и query=Порт.",
+      "Одной записью по ключу обнови Порт до6.",
+      "Сохрани остальные ключи, порядок, длину2 и query.",
+      "Ищи по query через get с default -1 или membership и index.",
+      "Выведи найденное значение/default, затем len(routes)."
+    ],
+    "order": 6,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "python-04"
+    ]
+  },
+  "lessonContent": "## Карта маршрутов\n\nСловарь хранит пары ключ/значение:\n`routes = {\"Порт\": 4, \"Музей\": 2}`. Выражение `routes[\"Порт\"]` равно 4;\n`routes[\"Порт\"] = 6` обновляет только этот ключ. Прямое чтение неизвестного\nключа в Python даёт KeyError. Метод `routes.get(query, -1)` возвращает\nзначение известного ключа или default -1, не меняя словарь. В отличие от\nсписка, здесь выбирают по имени ключа, а не по позиции. Dict сохраняет\nпорядок вставки; перезапись ключа не перемещает его. `.get` объясняется здесь,\nпоэтому навык if из03 не становится скрытым prerequisite.\n\nсохрани routes и query из starter. Обнови расстояние до Порта\nна 6, остальные пары сохрани. Выведи routes.get(query, -1), затем len(routes).\nДля query=`Порт` ожидается 6 и 2; для неизвестного маршрута -1 и 2.",
+  "reference_solution": "routes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 6\nprint(routes.get(query, -1))\nprint(len(routes))",
+  "alternative_sources": [
+    "routes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 6\nif query in routes:\n    print(routes[query])\nelse:\n    print(-1)\nprint(len(routes))"
+  ],
+  "server_criteria": "`inputs` — точные два baseline;\n`update` — одна выполненная запись существующего ключа Порт, значение6;\n`preserve` — dict `[('Порт',6),('Музей',2)]`, query и прочие ключи неизменны;\n`lookup` — вывод зависит от query через get/index+membership;\n`output` — ответы для `Порт->6`, `Музей->2`, `Озеро->-1`, `\"\"->-1`,\n`порт->-1`, `__class__->-1`, затем всегда2. Последний ключ — обычная строка\nданных, никогда getattr. Для model-only case добавление нового ключа проверяет\ndict semantics, но rubric не разрешает лишние записи.",
+  "negative_specification": "starter0; print(6) вместо поиска; отсутствие fallback;\nизменение Музея; новый ключ; два обновления; пересоздание готового словаря;\nlen константой; перезапись query.",
+  "adversarial_specification": "__class__ как attribute, .keys/.items/вычисляемый method,\nчисловой/bool/unhashable ключ, duplicate literal keys, вложенные значения,\ncollection alias leak между fixtures, неизвестный прямой ключ без guard.",
+  "preview_specification": "фиксированная таблица строковых ключей/целых значений в порядке\nвставки, выбор query из fixtures, вывод; обычный текст query не становится\nименем свойства JS object. Client dict — Map/typed entries, не prototype map.",
+  "supported_profile": "04, dict string->int, index read/write, len, `in/not in`,\nточный вызов `dict.get(key, default)` с двумя scalar arguments, conditions03.\nБез циклов, пользовательских функций, arbitrary attributes или иных methods.",
+  "approved_section": "Карта маршрутов\n\n**Цель:** найти и изменить значение по ключу словаря, обработать неизвестный ключ.\n**Prerequisites:** `python-04`; условия03 не требуются.\n\n**Теория ученику.** Словарь хранит пары ключ/значение:\n`routes = {\"Порт\": 4, \"Музей\": 2}`. Выражение `routes[\"Порт\"]` равно 4;\n`routes[\"Порт\"] = 6` обновляет только этот ключ. Прямое чтение неизвестного\nключа в Python даёт KeyError. Метод `routes.get(query, -1)` возвращает\nзначение известного ключа или default -1, не меняя словарь. В отличие от\nсписка, здесь выбирают по имени ключа, а не по позиции. Dict сохраняет\nпорядок вставки; перезапись ключа не перемещает его. `.get` объясняется здесь,\nпоэтому навык if из03 не становится скрытым prerequisite.\n\n**Задание:** сохрани routes и query из starter. Обнови расстояние до Порта\nна 6, остальные пары сохрани. Выведи routes.get(query, -1), затем len(routes).\nДля query=`Порт` ожидается 6 и 2; для неизвестного маршрута -1 и 2.\n\n**Starter:**\n\n```python\nroutes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 0\nprint(routes.get(query, -1))\nprint(len(routes))\n```\n\n**Подсказки:** 1. Найди присваивание по ключу Порт. 2. Новое расстояние — 6.\n3. `.get(query, -1)` и len уже верны, их менять не нужно.\n\n**Эталон:**\n\n```python\nroutes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 6\nprint(routes.get(query, -1))\nprint(len(routes))\n```\n\n**Допустимые альтернативы:** строка `distance = routes.get(query, -1)`, затем\nотдельная строка `print(distance)`; строка `new_distance = 6`, затем отдельная\nстрока `routes[\"Порт\"] = new_distance`; alias того же routes.\nЕсли ученик уже освоил03, допускается следующая альтернатива. Теория\nне требует этого пути; профиль06 включает conditions для неё:\n\n```python\nroutes = {\"Порт\": 4, \"Музей\": 2}\nquery = \"Порт\"\nroutes[\"Порт\"] = 6\nif query in routes:\n    print(routes[query])\nelse:\n    print(-1)\nprint(len(routes))\n```\n\n**Серверные критерии:** `inputs` — точные два baseline;\n`update` — одна выполненная запись существующего ключа Порт, значение6;\n`preserve` — dict `[('Порт',6),('Музей',2)]`, query и прочие ключи неизменны;\n`lookup` — вывод зависит от query через get/index+membership;\n`output` — ответы для `Порт->6`, `Музей->2`, `Озеро->-1`, `\"\"->-1`,\n`порт->-1`, `__class__->-1`, затем всегда2. Последний ключ — обычная строка\nданных, никогда getattr. Для model-only case добавление нового ключа проверяет\ndict semantics, но rubric не разрешает лишние записи.\n**Отрицательные:** starter0; print(6) вместо поиска; отсутствие fallback;\nизменение Музея; новый ключ; два обновления; пересоздание готового словаря;\nlen константой; перезапись query.\n**Adversarial:** __class__ как attribute, .keys/.items/вычисляемый method,\nчисловой/bool/unhashable ключ, duplicate literal keys, вложенные значения,\ncollection alias leak между fixtures, неизвестный прямой ключ без guard.\n**Preview:** фиксированная таблица строковых ключей/целых значений в порядке\nвставки, выбор query из fixtures, вывод; обычный текст query не становится\nименем свойства JS object. Client dict — Map/typed entries, не prototype map.\n**Профиль:** 04, dict string->int, index read/write, len, `in/not in`,\nточный вызов `dict.get(key, default)` с двумя scalar arguments, conditions03.\nБез циклов, пользовательских функций, arbitrary attributes или иных methods.\n",
+  "feedback_criteria": [
+    "syntax",
+    "unsupported",
+    "complexity",
+    "runtime",
+    "inputs",
+    "update",
+    "preserve",
+    "lookup",
+    "output"
+  ],
+  "feedback_messages": {
+    "syntax": "Проверь синтаксис Python: скобки, двоеточия и отступы.",
+    "unsupported": "Эта запись не поддерживается учебным профилем. Это не обязательно ошибка синтаксиса Python.",
+    "complexity": "Превышен лимит учебной модели. Сократи программу, данные или вычисления.",
+    "runtime": "Проверь типы, индексы, ключи и порядок вычислений.",
+    "inputs": "Сохрани routes={Порт:4,Музей:2} и query=Порт.",
+    "update": "Одной записью по ключу обнови Порт до6.",
+    "preserve": "Сохрани остальные ключи, порядок, длину2 и query.",
+    "lookup": "Ищи по query через get с default -1 или membership и index.",
+    "output": "Выведи найденное значение/default, затем len(routes)."
+  }
+}

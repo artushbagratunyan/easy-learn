@@ -1,5 +1,37 @@
 # Последовательность до полноценного релиза
 
+> Исторический снимок до FINAL-07B. Актуальный статус29/29, gates и последовательный план интеграции находятся в [report35](35-final-07b-completion.md); нижние прежние статусы сохранены как история.
+
+**Текущая контрольная точка FINAL-06-PRE/A,29.12.2026:**
+[контракты22](22-python-universe-contract.md),
+[P-A threat model](../security/final-06-python-threat-model.md),
+[validation/implementation plan23](23-final-06-validation-plan.md),
+[сдача24](24-final-06-checkpoint.md). Runtime22/29,Python1/7.
+После явного approval —06B,полная проверка28/29 и06D. Затем отдельный FINAL-07
+только по новому разрешению: контракт final01,четыре языковые рубрики/общий
+Completion,threat model и checkpoint до реализации. Это план FINAL-07,
+не начало работ. Merge/deployment/Release не разрешены. Ниже — история roadmap.
+
+**FINAL-05B — текущий срез:** J-A APPROVED на30b96be, JS02–07 реализованы;
+после публикации22/29, JS7/7. [Report20](20-javascript-city-implementation.md)
+и security review содержат actual gates. Следующий FINAL-06 — только будущий
+план Python02–07 после отдельного задания; сейчас не начинается. Следующие
+снимки05-A/04 и старые оценки сохранены как история.
+
+**Текущий FINAL-05A:** runtime16/29 (HTML7/CSS7/JS1/Python1).
+[Контракты JS02–07](17-javascript-city-contract.md) и
+[threat model](../security/final-05-javascript-threat-model.md) готовы как
+PROPOSED; новая модель доверия ждёт решения владельца, 05-B не начат.
+[Фактические проверки](18-final-05-delivery.md), [продолжение/FINAL-06](19-final-05-continuation.md).
+Следующий блок04A и исходные оценки ниже — история.
+
+**Актуализация FINAL-04A:** HTML7/7, всего10/29; PR42/43 merged как внутренний
+milestone, не публичный релиз. Сейчас — [точный CSS contract](11-css-kingdom-contract.md)
+и [план](12-css-implementation-plan.md), затем одно owner approval и FINAL-04B.
+Новых runtime миссий в 04A нет; будущая цель CSS7/7 =16/29, остальные13 останутся.
+Таблица/цифры исходного FINAL-01 ниже — историческая оценка. Ручная приёмка
+новых миссий NOT RUN (owner-deferred); FINAL-05 сейчас не начинается.
+
 План FINAL-01, 27.12.2026. COUnT самостоятельно выполняет оставшуюся реализацию.
 Историческое авторство и административные права участников не меняются.
 Оценки — инженерные диапазоны в рабочих днях одного разработчика, без ожидания

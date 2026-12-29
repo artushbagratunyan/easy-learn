@@ -1,0 +1,52 @@
+{
+  "status": "PASS_OWNER_APPROVED_DERIVED_QUOTA_PROOF",
+  "source_execution": "Typed data models only; no native source execution",
+  "limits_changed": false,
+  "publication": "Pending complete runtime acceptance",
+  "string_bytes": {
+    "limit": 512,
+    "positive_source_scalars": 128,
+    "positive_utf8_bytes": 512,
+    "next_source_scalars": 129,
+    "next_source_utf8_bytes": 513,
+    "observed_server_client_rejection": {
+      "kind": "complexity",
+      "resource": "string",
+      "value": 129,
+      "limit": 128
+    },
+    "proof": "For every valid scalar string s: utf8_bytes(s) <=4*scalar_count(s) <=4*128=512. Therefore513 bytes with <=128 scalars does not exist."
+  },
+  "attempt_steps": {
+    "limit": 131072,
+    "positive_fixture_steps": [
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192,
+      8192
+    ],
+    "positive_total": 131072,
+    "source": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx=\"aaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaaa\"\nfor iiiii in range(31):\n    if xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx==xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx:\n        y=0",
+    "elapsed_attempt_ms": 73.17230000626296,
+    "all_fixture_and_attempt_clock_guards_enabled": true,
+    "source_n_plus_one_rejection": {
+      "resource": "steps",
+      "value": 8193,
+      "limit": 8192
+    },
+    "proof": "For F<=16 fixtures and each nonnegative fuel_i<=8192, sum(fuel_i)<=16*8192=131072. A total131073 requires violating fixture count or per-fixture fuel first."
+  },
+  "owner_approved_rule": "Owner explicitly approved implication proof + reachable source N + direct guard N/N+1 + actual source N+1 rejection identifying the applicable guard for proven redundant quotas. Numerical caps and protections unchanged."
+}

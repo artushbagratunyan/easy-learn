@@ -1,5 +1,40 @@
 # Безопасность Easy Learn
 
+**Текущий security snapshot — FINAL-07B.** Контракт33 утверждён владельцем на
+ e4cc25c/PR48. Реализована композиция четырёх существующих07validators и
+ независимых preview; численные caps/CSP/sandbox/CSRF/Origin/rates/ownership
+ не ослаблены. [Scoped self-review](docs/security/final-07-implementation-review.md)
+ и [фактический gate report35](docs/final-sprint/35-final-07b-completion.md)
+ имеют приоритет над историческими proposal/status ниже. Это не независимый
+ аудит или production acceptance. Хостинг/домен/PostgreSQL/production явно
+ отложены владельцем; работа над ними не начинается.
+
+
+**FINAL-06A — proposal, не разрешение нового runtime.**
+[P-A threat model](docs/security/final-06-python-threat-model.md) задаёт
+pre-parse/AST/type/loop/fuel/call/heap/output limits и parser supply-chain gate.
+Контракты Python02–07 ждут явного owner approval; нет eval/exec/исполняющего
+compile/subprocess с learner source,imports или host handles.
+Python01/v1 и прежние CSP/sandbox/CSRF/Origin/progress protections сохраняются.
+[Независимое ревью05B](docs/final-sprint/21-final-06-independent-review.md).
+
+> **FINAL-05B:** [модель угроз JavaScript](docs/security/final-05-javascript-threat-model.md)
+> и [точный язык/миссии](docs/final-sprint/17-javascript-city-contract.md) APPROVED
+> на HEAD30b96be. Новый evaluator интерпретирует bounded typed AST data, не
+> исполняет learner source через JS/Python runtime. Client illustration получает
+> только виртуальные controls; нет DOM/network/storage capabilities или bridge.
+> Old JS01/CSP/sandbox/progress сохраняются. [Implementation review](docs/security/final-05-javascript-implementation-review.md)
+> · [Результаты](docs/final-sprint/20-javascript-city-implementation.md).
+
+> **FINAL-04B:** новые CSS AST/finite IR и fixed-template/hash-only preview
+> проверяются отдельно от прежнего HTML/introCSS01. CSP/sandbox/CSRF/Origin/rates
+> и server-owned progress не ослаблены. [Review](docs/security/final-04-css-implementation-review.md).
+> `private_criteria` и reference публичного repo не секретны; исключение из API
+> является payload minimization, не anti-cheat или доказательством самостоятельности.
+> Native style integrity fail-closed: без Web Crypto (HTTPS/localhost) preview
+> недоступен; raw CSS/unsafe-inline fallback отсутствует.
+
+
 > **FINAL-03 / HTML-05–07:** точные рубрики и bounded HTML5 fragment/document
 > parsing; явные закрытия, namespace/unknown attrs/duplicate attrs/repair reject.
 > Для HTML-07 новый scoped typed document preview без DOMParser/innerHTML.
@@ -17,7 +52,7 @@
 > CSRF/Origin, owner lock, version guard, replay/429/413 и лимиты исходника.
 > [Threat checks, evidence и manual gaps](docs/final-sprint/10-html-island-implementation.md).
 
-> **FINAL-01, 27.12.2026:** текущий каталог дополнен вводными CSS-01,
+> **Исторический снимок FINAL-01, 27.12.2026:** каталог был дополнен вводными CSS-01,
 > JavaScript-01 и Python-01. Их грамматики проверяются как данные, произвольный
 > код не исполняется: CSS ограничен двумя свойствами, JS — литеральным
 > console.log, Python — AST одной print-команды. Пустой HTML sandbox и CSP

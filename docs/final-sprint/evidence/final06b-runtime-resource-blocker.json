@@ -1,0 +1,33 @@
+{
+  "status": "PASS_SAMPLED_BOUNDARY_NOT_FULL_ACCEPTANCE",
+  "case": "valid1024-iteration boundary",
+  "source": "for i in range(32):\n    for j in range(31):\n        len(\"\")",
+  "expected_iterations": 1024,
+  "iteration_formula": "32 + 32*31 =1024",
+  "fixture_deadline_ms": 50,
+  "fuel_limit": 8192,
+  "samples": [
+    {
+      "status": "PASS",
+      "elapsed_ms": 31.84,
+      "iterations_reached": 1024,
+      "steps_reached": 4123
+    },
+    {
+      "status": "PASS",
+      "elapsed_ms": 32.368,
+      "iterations_reached": 1024,
+      "steps_reached": 4123
+    },
+    {
+      "status": "PASS",
+      "elapsed_ms": 29.689,
+      "iterations_reached": 1024,
+      "steps_reached": 4123
+    }
+  ],
+  "limits_changed": false,
+  "publication": "BLOCKED: full resource/security/oracle/browser acceptance incomplete",
+  "note": "Real production clock guards remained enabled in every sample. No native execution of source.",
+  "history": "Earlier pre-optimization run hit50ms. After caching scalar/heap metadata all three recorded production-clock samples completed. This is one boundary, not the full N/N+1 gate."
+}

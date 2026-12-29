@@ -1,0 +1,77 @@
+{
+  "status": "PASS_PRE_INTEGRATION",
+  "approved_sha": "a6d5d6af9d106d3846f04f9e670bc4ea7c345e58",
+  "source_execution": false,
+  "package_security_audit": "0 known vulnerabilities",
+  "static_packages": [
+    {
+      "package": "@lezer/common",
+      "version": "1.5.7",
+      "integrity": "sha512-3+3PN+M/3xSjrlQz8/wBPOl+JYGJ+G37ZszHfnhphFwj41qPUPxsz4WEic3ZyVpL23rX1qefaGqz0lA7jGUqwg==",
+      "license": "MIT",
+      "archive_bytes": 59201,
+      "integrity_verified": true,
+      "lifecycle_install_hooks": false,
+      "symlink_entries": false
+    },
+    {
+      "package": "@lezer/highlight",
+      "version": "1.2.5",
+      "integrity": "sha512-O1GMVKgtf5YspFaRzpmqkVgMtIk2HG9uMAbH6wdAIdNh3TVzCsch/+cRi+6l2//UGDKe6NB9BW3cvuR5ezMQ0w==",
+      "license": "MIT",
+      "archive_bytes": 17085,
+      "integrity_verified": true,
+      "lifecycle_install_hooks": false,
+      "symlink_entries": false
+    },
+    {
+      "package": "@lezer/lr",
+      "version": "1.4.14",
+      "integrity": "sha512-f1RBJ41YrcpBXZZyQ29T47mF0QiMlkyPzmAfjejqBIl4pbtsF2lXMVcxI6KR4JjDvT4Jn3Jl2KlQECP74L8r3Q==",
+      "license": "MIT",
+      "archive_bytes": 42847,
+      "integrity_verified": true,
+      "lifecycle_install_hooks": false,
+      "symlink_entries": false
+    },
+    {
+      "package": "@lezer/python",
+      "version": "1.1.19",
+      "integrity": "sha512-MhQIURHRytsNzP/YXnqpYKW6la6voAH3kyplTOOiCdjyFY6cWWGFVmYVdHIPrElqSDf4iCDktQCockB9FxuhzQ==",
+      "license": "MIT",
+      "archive_bytes": 47608,
+      "integrity_verified": true,
+      "lifecycle_install_hooks": false,
+      "symlink_entries": false
+    }
+  ],
+  "conformance": {
+    "status": "PASS",
+    "cases": 310,
+    "ast_data_equal": true,
+    "python_parse_max_ms": 1.128,
+    "python_allocation_max_bytes": 82630,
+    "source_execution": false,
+    "scope": "Parser gate only, not runtime/rubrics/resource completeness."
+  },
+  "node_resources": {
+    "status": "PASS",
+    "boundary_pairs": 11,
+    "malformed_rejected": 4,
+    "outside_rejected": 9,
+    "runs": 81,
+    "node_parse_adapter_max_ms": 16.4298,
+    "node_heap_delta_max_bytes": 1433640,
+    "note": "Node resource probe only; browser heap and full evaluator resource proof are separate gates."
+  },
+  "browser_resources": {
+    "status": "PASS",
+    "browser": "159.0.8154.113",
+    "runs": 51,
+    "parser_adapter_max_ms": 14.399999991059303,
+    "heap_delta_max_bytes": 811220,
+    "source_execution": false,
+    "scope": "Isolated parser only, no application integration/evaluator"
+  },
+  "normalization_note": "Concrete Lezer tree grouping of not/and/or is normalized using Python operator precedence, preserving explicit parentheses; 310 exact AST comparisons include these cases."
+}

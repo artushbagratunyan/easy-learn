@@ -1,0 +1,213 @@
+{
+  "schema": "easy-learn/final07-acceptance/1",
+  "status": "PASS_LOCAL_AND_IMPLEMENTATION_CI",
+  "baseline_sha": "1f71d374165704b07d2e8ca457bfd1fe0fe21ba1",
+  "approved_contract_sha": "e4cc25c31938953ccc8baf82e21607149cfdef42",
+  "validation_head": "bc37485c9f7b8cc12fa07f63e8ec2f47a9721462",
+  "runtime": {
+    "html": 7,
+    "css": 7,
+    "javascript": 7,
+    "python": 7,
+    "final": 1,
+    "total": 29,
+    "publication_scope": "normal registry and publishers in owned disposable databases only"
+  },
+  "local": {
+    "django_tests": 146,
+    "frontend_tests": 96,
+    "production_build": "PASS",
+    "full_security_gate_exit": 0,
+    "final_browser_gate_exit": 0,
+    "python_browser_gate_exit": 0,
+    "npm_audit_known_advisories": 0,
+    "python_audit_known_advisories": 0,
+    "system_check": "PASS",
+    "migration_drift": "NONE",
+    "pip_check": "PASS",
+    "legacy_upgrade": "PASS",
+    "production_settings_synthetic_check": "PASS; existing HSTS subdomains/preload policies deferred"
+  },
+  "browsers": {
+    "chromium": {
+      "final": {
+        "browser": "chromium",
+        "version": "159.0.8154.113",
+        "status": "PASS",
+        "publication": "29/29 normal registry",
+        "oldAttempts": 28,
+        "final": "one Attempt/Completion, replay/reload/retry",
+        "layouts": 10,
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "keyboard": "PASS",
+        "security": "PASS",
+        "physicalDevice": "NOT RUN",
+        "sha256": "ff5c4cbb8c8d4755e834dc6c4bfd11d138cc9db1c2b4d77aa424e2448e6f2621"
+      },
+      "python": {
+        "browser": "chromium",
+        "version": "159.0.8154.113",
+        "status": "PASS",
+        "disposable_db": true,
+        "runtime": "28/29 after normal atomic publication",
+        "python": "7/7",
+        "fixtures": 43,
+        "layouts": 10,
+        "checks": "Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads",
+        "manual": "NOT RUN"
+      },
+      "css": {
+        "status": "PASS",
+        "ui_cases": 768,
+        "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy"
+      },
+      "javascript": {
+        "status": "PASS",
+        "ui_cases": 982,
+        "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion"
+      }
+    },
+    "firefox": {
+      "final": {
+        "browser": "firefox",
+        "version": "159.0",
+        "status": "PASS",
+        "publication": "29/29 normal registry",
+        "oldAttempts": 28,
+        "final": "one Attempt/Completion, replay/reload/retry",
+        "layouts": 10,
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "keyboard": "PASS",
+        "security": "PASS",
+        "physicalDevice": "NOT RUN",
+        "sha256": "ff5c4cbb8c8d4755e834dc6c4bfd11d138cc9db1c2b4d77aa424e2448e6f2621"
+      },
+      "python": {
+        "browser": "firefox",
+        "version": "159.0",
+        "status": "PASS",
+        "disposable_db": true,
+        "runtime": "28/29 after normal atomic publication",
+        "python": "7/7",
+        "fixtures": 43,
+        "layouts": 10,
+        "checks": "Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads",
+        "manual": "NOT RUN"
+      },
+      "css": {
+        "status": "PASS",
+        "ui_cases": 768,
+        "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy"
+      },
+      "javascript": {
+        "status": "PASS",
+        "ui_cases": 982,
+        "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion"
+      }
+    },
+    "edge": {
+      "final": {
+        "browser": "edge",
+        "version": "159.0.4402.78",
+        "status": "PASS",
+        "publication": "29/29 normal registry",
+        "oldAttempts": 28,
+        "final": "one Attempt/Completion, replay/reload/retry",
+        "layouts": 10,
+        "themes": [
+          "light",
+          "dark"
+        ],
+        "keyboard": "PASS",
+        "security": "PASS",
+        "physicalDevice": "NOT RUN",
+        "sha256": "ff5c4cbb8c8d4755e834dc6c4bfd11d138cc9db1c2b4d77aa424e2448e6f2621"
+      },
+      "python": {
+        "browser": "edge",
+        "version": "159.0.4402.78",
+        "status": "PASS",
+        "disposable_db": true,
+        "runtime": "28/29 after normal atomic publication",
+        "python": "7/7",
+        "fixtures": 43,
+        "layouts": 10,
+        "checks": "Real guest/unlock/7 Python completions, old progress preservation, all preview fixtures, stale-state reset, source-only Attempt, exact lost-response replay,409/413/Origin/forged trace, two themes/five viewports, keyboard, escaped markup/no external requests/popups/downloads",
+        "manual": "NOT RUN"
+      },
+      "css": {
+        "status": "PASS",
+        "ui_cases": 768,
+        "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy"
+      },
+      "javascript": {
+        "status": "PASS",
+        "ui_cases": 982,
+        "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion"
+      }
+    }
+  },
+  "implementation_ci": {
+    "run_id": 52585783518,
+    "url": "https://github.com/artushbagratunyan/easy-learn/actions/runs/52585783518",
+    "sha": "bc37485c9f7b8cc12fa07f63e8ec2f47a9721462",
+    "jobs": {
+      "Backend": "SUCCESS",
+      "Frontend": "SUCCESS",
+      "Chromium security and Wave 2.1 regression": "SUCCESS"
+    },
+    "python_resource_regression": "PASS:312parser,1200differential,79native fixtures/10trusted sources,40quota records/76source cases,577heap oracle comparisons,allocation and30-run8192fuel benchmark",
+    "cold_client_resource_gate": {
+      "runs": 33,
+      "p95_ms": 27,
+      "max_ms": 27.600000000034925,
+      "max_heap_delta_bytes": 1544408
+    }
+  },
+  "final_delivery_ci": "Exact final delivery SHA/run/3 job conclusions are recorded in PR48 after completion; previous green SHA is not substituted.",
+  "manual_physical": "NOT RUN",
+  "independent_a11y_pedagogy_security": "NOT RUN",
+  "production_infrastructure": "DEFERRED_BY_OWNER_NOT_STARTED",
+  "merge_release_deployment": "NOT_RUN_NOT_AUTHORISED",
+  "source_sha256": {
+    "backend/apps/learning/final_check.py": "ff5c4cbb8c8d4755e834dc6c4bfd11d138cc9db1c2b4d77aa424e2448e6f2621",
+    "backend/apps/learning/management/commands/publish_final_mission.py": "364f88875d28a464c0254c63bb833cc23b8cf96c0b9f53d9fe12d7a4639b4082",
+    "backend/apps/learning/progress.py": "b2a903074820b6b061ea23f02295024c35e324158204ae9d95d598f71bc3044d",
+    "backend/apps/learning/registry.py": "7b568d1c36932c928e46c698094253ea2c20bd17ddf5cec24986657826f5d30c",
+    "backend/apps/learning/test_final_mission.py": "cbbabf59190935a78142376e0aaaf7410e6eafc88356f351223b9829037091a4",
+    "backend/apps/learning/tests.py": "187c0a35427f722abffd234b2e23e55a205483024034fba41be61da8608e3e57",
+    "backend/apps/learning/validators.py": "7d6f3ddf671b6660bf51786fd4926b52a5d877db2210c0ab4c324b22962aadd8",
+    "frontend/src/components/CodeEditor.jsx": "9c2ca02114d9d191a6722e20645bb9b62411ec8c882dda88d0b6913c80d4bc98",
+    "frontend/src/components/FinalMissionCard.jsx": "ba05061cd51c2d33746f8e1d8430cabdc97c2ab488ed9b76925017722ddac680",
+    "frontend/src/components/FinalWorkspace.jsx": "a28a9a9c8445976ce3c7be81b427b56aa27fa3735216dcf0e7ead5784c3e9ffb",
+    "frontend/src/components/Header.jsx": "455f749c05b11b2d552692558c2d7e10b3ca19329569dcca5113987069d30afe",
+    "frontend/src/pages/MissionPage.jsx": "88f84d40f0e90729c6d7a5ca3a1191c9fff20469b150c5f03a943a68eba472b8",
+    "frontend/src/pages/WorldsPage.jsx": "35732df8608f16447ff62c5d8e870247141fe5fc0248b997d936d6dac47f94e8",
+    "frontend/src/services/finalMission.js": "bc7dc6048c12ab7db94ac0b2ec60fed7026556ea097a33f73d5820c69422d09b",
+    "frontend/src/services/missionCapabilities.js": "554ea48f7b07a578cd5d1187a0bf603a3d96ba1a880fda84f959aa7ff45e2b09",
+    "frontend/src/services/progressApi.js": "0a13804150de5b77ee18c2cbd16b24a864f59b49c506ee6ec29fa9242b7d6312",
+    "frontend/src/styles.css": "9124573f2f0c70013a935129082c103840360a2133cb21136cd1e17e0b763d13",
+    "frontend/src/styles/final-mission.css": "e5aafd0784819eada5d4b9dc1a66d427661192bdfd58a4be419ef16d4a5d615c",
+    "frontend/tests/finalMission.test.mjs": "a04fd5a09d6e22a1b57940ef119392a9f0e75341fc94fb4491495769cb472a68",
+    "tools/final_mission_browser_check.mjs": "71c28133219cf382b6cf7fcb788c4a3a845da4e1540cf769852c8338ac20693c",
+    "tools/presentation_browser_check.mjs": "d9a9c903615532599f941fa07bed8a61be1f071eba41c2be01c2310e90e926b9",
+    "tools/run_python_browser_gate.py": "c6c701dcf8441db6990b75d3853ec82e42f2763264aa37e531ad79c2c6f10608",
+    "tools/run_security_gate.py": "76b4305adec6bceb3b2c0d4345d7f7fb53d0df2d6d5827bbe164b9062178144b"
+  },
+  "protected_unchanged_since_baseline": [
+    "backend/apps/learning/check_rate.py",
+    "backend/apps/learning/submissions.py",
+    "backend/apps/learning/python_bounded.py",
+    "backend/apps/learning/python_syntax.py",
+    "backend/apps/learning/js_bounded.py",
+    "backend/requirements.lock",
+    "backend/requirements-ci.lock",
+    "frontend/package-lock.json"
+  ]
+}

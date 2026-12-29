@@ -1,0 +1,23 @@
+{
+  "status": "PASS",
+  "trusted_sources": 10,
+  "fixture_runs": 79,
+  "compared_models": [
+    "server",
+    "client"
+  ],
+  "native_version": "3.14.5",
+  "scope": "Only static approved positive references/alternatives. No learner source, fuzz mutation, or arbitrary corpus is executed natively.",
+  "source_hashes": {
+    "python-02/0": "cdf451664df30a42c785b7d6d13af020f1d63c067e9fc0f8439c108688c12d1d",
+    "python-03/0": "f636cdbbd55e3e302554fe4fa06d2a6c464bdcd2993066fa2347c9e0f05f75d6",
+    "python-04/0": "be1b2a0bd1dfd08de68d4903e8d10c98802184982d03590f1485d609808765f5",
+    "python-05/0": "37b33e239c6aca28f38706d382edb211e8df8f11e17ad3d1b2558886aab8ea09",
+    "python-05/1": "fc5e963b06d8c9d5450bb62d9a0f0e257062cb86d7408f35da7dbc82577c5f46",
+    "python-06/0": "a7237923f24d2a761e522722c99b9bb2eaa98fc6bc09f6bb1484f956b3e89e85",
+    "python-06/1": "7f2d08de000b5d99c4a207703a1762bd49bee6daa204d667259f90ca409a836d",
+    "python-07/0": "79703361c86a1a212e2d4fc220544bc2f4b217f5bb57eaf315b6dac425139f71",
+    "python-07/1": "fa974bbd63ecb6c2c52ae47cecdeb4e678dea2e4a63c89e096334b0078e7aa66",
+    "python-07/2": "2727b12b57c5fa709616ed5a8ddb751c8041bb17f0833a9f66f3f515804e78f6"
+  }
+}

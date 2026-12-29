@@ -1,0 +1,79 @@
+{
+  "date": "2026-12-29",
+  "validated_code_commit": "c7a99932b6badd56dff720de70fb50e0f142c3bf",
+  "base_pr45": "7a769fd29aade29f528a90c93f482d32424a2eb1",
+  "gate_exit_code": 0,
+  "runtime": {
+    "html": 7,
+    "css": 7,
+    "javascript": 1,
+    "python": 1,
+    "final": 0,
+    "total": 16,
+    "registry": 29
+  },
+  "reports": {
+    "six_missions": {
+      "source": ".wave30-qa/final-sprint/chromium-browser-results.json",
+      "report": [
+        {
+          "browser": "chromium",
+          "version": "159.0.8154.113",
+          "status": "PASS",
+          "checks": "six live missions, starter rejection, unlock, reload 6/6, HTML sandbox, two themes, eight routes, desktop/mobile, keyboard/names/alt smoke"
+        }
+      ]
+    },
+    "html_island": {
+      "source": ".wave30-qa/final03/completion/chromium-html-island.json",
+      "report": {
+        "browser": "chromium",
+        "version": "159.0.8154.113",
+        "status": "PASS",
+        "corpusCases": 111,
+        "runtime": "HTML 7/7, catalog 10/29",
+        "checks": "locked/unlock01–07, new starters/hints/corpus, real API acceptance, old completion preservation, reload, exact lost-response retry/replay/409, empty sandbox and unchanged CSP, no active learner a/img or external requests/popups/downloads, parent isolation, two themes/four widths including keyboard-height simulation",
+        "humanPC": "NOT RUN (owner-deferred)",
+        "physicalAndroid": "NOT RUN (owner-deferred)"
+      }
+    },
+    "css_chromium": {
+      "source": ".wave30-qa/final04b/chromium-css-kingdom.json",
+      "report": {
+        "browser": "chromium",
+        "version": "159.0.8154.113",
+        "status": "PASS",
+        "uiCorpusCases": 768,
+        "enumThemeGeometryChecks": 210,
+        "adversarialNativeSetterCases": [
+          "css-02/S-append-14",
+          "css-03/S-append-14",
+          "css-04/S-append-14",
+          "css-05/S-append-14",
+          "css-06/S-append-14",
+          "css-07/S-append-14"
+        ],
+        "runtime": "CSS 7/7, catalog 16/29",
+        "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy",
+        "humanPC": "NOT RUN (owner-deferred)",
+        "physicalAndroid": "NOT RUN (owner-deferred)"
+      }
+    },
+    "css_firefox": {
+      "source": ".wave30-qa/final04b/firefox-css-kingdom.json",
+      "report": {
+        "browser": "firefox",
+        "status": "BLOCKED",
+        "reason": "Browser executable not installed"
+      }
+    },
+    "css_edge": {
+      "source": ".wave30-qa/final04b/edge-css-kingdom.json",
+      "report": {
+        "browser": "edge",
+        "status": "BLOCKED",
+        "reason": "browserType.launch: Target page, context or browser has been closed"
+      }
+    }
+  }
+}

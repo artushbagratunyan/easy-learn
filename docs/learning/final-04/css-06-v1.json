@@ -1,0 +1,285 @@
+{
+  "schema_version": "easy-learn/css-content-security-contract/1",
+  "approval_status": "APPROVED_BY_OWNER_AT_16aa445",
+  "runtime_status": "IMPLEMENTED_REQUIRES_EXPLICIT_PUBLICATION",
+  "mission": {
+    "id": "css-06",
+    "track": "css",
+    "lesson": "css-foundations",
+    "title": "Сетка сокровищ",
+    "objective": "Расположить шесть готовых ячеек в двумерной сетке CSS Grid.",
+    "description": "Одна задача CSS Kingdom на фиксированном игровом шаблоне.",
+    "instructions": "Собери шесть сокровищ .treasure-grid в три равные колонки: display grid, grid-template-columns repeat(3, 1fr), gap 12px. Получатся два ряда по три ячейки.",
+    "explanation": "display: grid включает сетку у контейнера. grid-template-columns задаёт колонки. Единица fr делит доступное место на доли; 1fr 1fr — две одинаковые колонки. repeat(3, 1fr) кратко записывает три равные колонки. Следующие ячейки сами переходят в новый ряд, а gap задаёт расстояние между ними. Здесь не нужны новые элементы HTML.",
+    "starter_code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(2,1fr);\n  gap: 0;\n}",
+    "hints": [
+      "Сетку включает display у .treasure-grid.",
+      "Число колонок задаётся grid-template-columns; 1fr означает равную долю.",
+      "repeat помогает повторить одну колонку нужное число раз. Проверь также gap и количество рядов."
+    ],
+    "expected_behavior": "Шесть ячеек идут в DOM-порядке 1–6, в трёх равных колонках и двух рядах с gap 12px; нет горизонтального переполнения.",
+    "check_type": "css_structure",
+    "public_criteria": [
+      "Используй только один указанный класс и перечисленные свойства; без HTML, новых селекторов, URL, CSS-escape и !important.",
+      "Собери шесть сокровищ .treasure-grid в три равные колонки: display grid, grid-template-columns repeat(3, 1fr), gap 12px. Получатся два ряда по три ячейки.",
+      "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+    ],
+    "order": 6,
+    "difficulty": "advanced",
+    "content_version": 1,
+    "prerequisites": [
+      "css-05"
+    ]
+  },
+  "lessonTitle": "Первые стили",
+  "lessonContent": "Глава CSS-06. Сетка сокровищ\n\ndisplay: grid включает сетку у контейнера. grid-template-columns задаёт колонки. Единица fr делит доступное место на доли; 1fr 1fr — две одинаковые колонки. repeat(3, 1fr) кратко записывает три равные колонки. Следующие ячейки сами переходят в новый ряд, а gap задаёт расстояние между ними. Здесь не нужны новые элементы HTML.",
+  "fixed_html": {
+    "id": "css-06-fixture-v1",
+    "source": "<div class=\"treasure-grid\"><div class=\"treasure\">1</div><div class=\"treasure\">2</div><div class=\"treasure\">3</div><div class=\"treasure\">4</div><div class=\"treasure\">5</div><div class=\"treasure\">6</div></div>",
+    "editable": false,
+    "ownership": "Оригинальный учебный шаблон Easy Learn, подготовленный для этого контракта; без стороннего задания, текста или нового asset."
+  },
+  "reference_solution": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+  "private_criteria": {
+    "parser_profile": "css-06-v1",
+    "required_base_selector": ".treasure-grid",
+    "required_base_declarations": {
+      "display": "grid",
+      "grid-template-columns": "repeat(3,1fr)",
+      "gap": "12px"
+    },
+    "media": null,
+    "complete_exact_ir": true,
+    "grading": "Server AST -> canonical finite IR -> exact target equality. Browser/computed-style data from client is never evidence.",
+    "feedback_criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "grid",
+      "gap"
+    ]
+  },
+  "grammar": {
+    "selectors": [
+      ".treasure-grid"
+    ],
+    "rule_count": 1,
+    "top_level_media_count": 0,
+    "base_properties": {
+      "display": {
+        "value_grammar": "keyword",
+        "canonical_values": [
+          "block",
+          "grid"
+        ]
+      },
+      "grid-template-columns": {
+        "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+        "canonical_values": [
+          "repeat(2,1fr)",
+          "repeat(3,1fr)"
+        ]
+      },
+      "gap": {
+        "value_grammar": "px_number_or_zero",
+        "canonical_values": [
+          "0",
+          "8px",
+          "12px"
+        ]
+      }
+    },
+    "aliases": {},
+    "media_properties": {},
+    "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+  },
+  "preview": {
+    "profile": "css-06-finite-preview-v1",
+    "kind": "fixed_html_plus_platform_enum_stylesheet",
+    "learner_css_in_dom": false,
+    "editable_html": false,
+    "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .treasure-grid{width:100%;max-width:480px}.css-preview-root .treasure{box-sizing:border-box;min-width:0;min-height:56px;padding:8px;background:#ede9fe;color:#1f2937;text-align:center}\n.css-preview-root[data-v-display=\"0\"] .treasure-grid{display:block;}\n.css-preview-root[data-v-display=\"1\"] .treasure-grid{display:grid;}\n.css-preview-root[data-v-gap=\"0\"] .treasure-grid{gap:0;}\n.css-preview-root[data-v-gap=\"1\"] .treasure-grid{gap:8px;}\n.css-preview-root[data-v-gap=\"2\"] .treasure-grid{gap:12px;}\n.css-preview-root[data-v-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n.css-preview-root[data-v-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(3,1fr);}\n",
+    "stylesheet_sha256_base64": "7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U=",
+    "wrapper_class": "css-preview-root",
+    "wrapper_theme_attribute": "data-theme: light|dark",
+    "state_attributes": {
+      "data-v-display": {
+        "0": "block",
+        "1": "grid"
+      },
+      "data-v-grid-template-columns": {
+        "0": "repeat(2,1fr)",
+        "1": "repeat(3,1fr)"
+      },
+      "data-v-gap": {
+        "0": "0",
+        "1": "8px",
+        "2": "12px"
+      }
+    },
+    "media_state_attributes": {},
+    "sandbox": "",
+    "referrer_policy": "no-referrer",
+    "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U='; style-src-elem 'sha256-7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+    "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+    "actual_width_label": true,
+    "confirms_completion": false,
+    "minimum_viewport_width_px": 240,
+    "viewport_height_px": 380,
+    "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+  },
+  "visual_assertions": {
+    "cells": 6,
+    "columns": 3,
+    "rows": 2,
+    "gap_px": 12,
+    "cell_min_height_px": 56,
+    "equal_width_tolerance_px": 1,
+    "dom_order": [
+      1,
+      2,
+      3,
+      4,
+      5,
+      6
+    ]
+  },
+  "accessibility": {
+    "fixed_text_and_order": true,
+    "contrast": "Тёмный текст #1f2937 на фиксированных карточках #ffffff/#ede9fe; темы и контраст проверяются до runtime acceptance.",
+    "controls": "Редактор -> Tab -> Проверить; iframe не перехватывает Tab. Подпись ограниченного preview, ошибки текстом, progressive hints.",
+    "mobile": "320/390px; единая прокрутка страницы, отдельная прокрутка кода по необходимости, без внутренней прокрутки панели задания; кнопка достижима при уменьшении высоты viewport.",
+    "editor_rows": [
+      9,
+      20
+    ],
+    "dark_light": true,
+    "reduced_motion": "Никаких анимаций в fixture; платформа уважает prefers-reduced-motion.",
+    "human_status": "NOT RUN (owner-deferred); не запрашивать повторно в текущей фазе."
+  },
+  "test_cases": {
+    "status": "SPECIFIED_NOT_EXECUTED_AS_RUNTIME",
+    "positive": [
+      {
+        "id": "P01-reference",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P02-whitespace-comments",
+        "code": "/* учебный пример */\n.treasure-grid {\n  display :  grid; /* ok */\n  grid-template-columns :  repeat(3,1fr); /* ok */\n  gap :  12px; /* ok */\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P03-property-order",
+        "code": ".treasure-grid {\n  gap: 12px;\n  grid-template-columns: repeat(3,1fr);\n  display: grid;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P04-last-semicolon-optional",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P05-ascii-property-keyword-unit-case",
+        "code": ".treasure-grid {\n  DISPLAY: GRID;\n  GRID-TEMPLATE-COLUMNS: REPEAT(3,1FR);\n  GAP: 12PX;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P06-explicit-tracks",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 12px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01-starter",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(2,1fr);\n  gap: 0;\n}",
+        "expected_passed": false,
+        "expected_preview": "render",
+        "criterion": "grid"
+      },
+      {
+        "id": "N02-selector",
+        "code": ".other {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N03-missing-property",
+        "code": ".treasure-grid {\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N04-duplicate-property",
+        "code": ".treasure-grid {\n  display: grid; display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N05-unknown-property",
+        "code": ".treasure-grid { position: fixed;\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N06-important",
+        "code": ".treasure-grid {\n  display: grid !important;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N07-extra-rule",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n.other { display: block; }",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "complexity"
+      },
+      {
+        "id": "N08-unclosed-block",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N09-selector-list",
+        "code": ".treasure-grid, body {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      }
+    ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .treasure-grid. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "grid": "Проверь display и число равных колонок в grid-template-columns.",
+    "gap": "Одинаковое расстояние между соседями задаёт gap. Проверь значение."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Сокровища ждут свою сетку",
+    "success": "Сокровища собраны в два ряда.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
+  },
+  "approval_reference": "COUnT explicitly approved the complete FINAL-04A packet at HEAD 16aa445ab9a77ef45a5287547cbca6212875637d and authorized FINAL-04B in existing PR #44.",
+  "grading_material_visibility": "PUBLIC_REPOSITORY_NOT_SECRET: references and private_criteria are readable in this public repository. API/bundle exclusion is payload minimization, not confidentiality or anti-cheat."
+}

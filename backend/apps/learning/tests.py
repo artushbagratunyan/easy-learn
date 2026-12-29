@@ -38,6 +38,8 @@ class SeededCatalog(TestCase):
         mission = Challenge.objects.get(pk=self.mission.pk)
         mission.pk = None
         mission.mission_id = mission_id
+        if mission_id == FINAL_MISSION:
+            mission.check_type = 'final_composite'
         mission.lesson = lesson
         mission.order = order
         mission.is_published = False
@@ -442,7 +444,7 @@ class CatalogAPITests(SeededCatalog):
             publish_catalog(missions=[FINAL_MISSION])
         final.related_tracks.set(Track.objects.all())
         self.assert_error("/api/challenges/final-01/", 404, "not_found")
-        with patch.dict(APPROVED_CHECK_TYPES, dict.fromkeys(missions, "html_structure")), patch("apps.learning.publication.get_validator", return_value=True):
+        with patch.dict(APPROVED_CHECK_TYPES, {**dict.fromkeys(missions, "html_structure"), FINAL_MISSION: 'final_composite'}), patch("apps.learning.publication.get_validator", return_value=True):
             publish_catalog(missions=missions)
             result = self.client.get("/api/challenges/final-01/").json()
             self.assertEqual(set(result), set(self.client.get(HTML_MISSION).json()) | {"related_tracks"})

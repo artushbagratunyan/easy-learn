@@ -1,0 +1,601 @@
+{
+  "css-02": {
+    "id": "css-02",
+    "version": 1,
+    "title": "Контуры острова",
+    "introduction": "Понять content-box: ширина содержимого, внутренние отступы и рамка.",
+    "grammar": {
+      "selectors": [
+        ".island-card"
+      ],
+      "rule_count": 1,
+      "top_level_media_count": 0,
+      "base_properties": {
+        "width": {
+          "value_grammar": "px_number",
+          "canonical_values": [
+            "140px",
+            "160px",
+            "180px"
+          ]
+        },
+        "padding": {
+          "value_grammar": "px_number_or_zero",
+          "canonical_values": [
+            "0",
+            "8px",
+            "16px"
+          ]
+        },
+        "border": {
+          "value_grammar": "px_number + solid + hex6",
+          "canonical_values": [
+            "1px solid #6d28d9",
+            "2px solid #6d28d9"
+          ]
+        }
+      },
+      "aliases": {},
+      "media_properties": {},
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "width",
+      "padding",
+      "border"
+    ],
+    "preview": {
+      "profile": "css-02-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .island-card{box-sizing:content-box;background:#ede9fe;color:#1f2937}\n.css-preview-root[data-v-border=\"0\"] .island-card{border:1px solid #6d28d9;}\n.css-preview-root[data-v-border=\"1\"] .island-card{border:2px solid #6d28d9;}\n.css-preview-root[data-v-padding=\"0\"] .island-card{padding:0;}\n.css-preview-root[data-v-padding=\"1\"] .island-card{padding:8px;}\n.css-preview-root[data-v-padding=\"2\"] .island-card{padding:16px;}\n.css-preview-root[data-v-width=\"0\"] .island-card{width:140px;}\n.css-preview-root[data-v-width=\"1\"] .island-card{width:160px;}\n.css-preview-root[data-v-width=\"2\"] .island-card{width:180px;}\n",
+      "stylesheet_sha256_base64": "dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-width": {
+          "0": "140px",
+          "1": "160px",
+          "2": "180px"
+        },
+        "data-v-padding": {
+          "0": "0",
+          "1": "8px",
+          "2": "16px"
+        },
+        "data-v-border": {
+          "0": "1px solid #6d28d9",
+          "1": "2px solid #6d28d9"
+        }
+      },
+      "media_state_attributes": {},
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM='; style-src-elem 'sha256-dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 260,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"island-card\"><h2>Остров команды</h2><p>Здесь начинается маршрут.</p></div>",
+    "editor": {
+      "minRows": 5,
+      "maxRows": 12
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Контуры острова ждут рамку",
+      "success": "Остров получил чёткие границы.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  },
+  "css-03": {
+    "id": "css-03",
+    "version": 1,
+    "title": "Карточки команды",
+    "introduction": "Использовать один класс и одно правило для нескольких готовых карточек.",
+    "grammar": {
+      "selectors": [
+        ".team-card"
+      ],
+      "rule_count": 1,
+      "top_level_media_count": 0,
+      "base_properties": {
+        "background-color": {
+          "value_grammar": "hex6",
+          "canonical_values": [
+            "#ffffff",
+            "#ede9fe"
+          ]
+        },
+        "border-radius": {
+          "value_grammar": "px_number_or_zero",
+          "canonical_values": [
+            "0",
+            "8px",
+            "16px"
+          ]
+        },
+        "padding": {
+          "value_grammar": "px_number",
+          "canonical_values": [
+            "8px",
+            "16px"
+          ]
+        }
+      },
+      "aliases": {
+        "background": "background-color"
+      },
+      "media_properties": {},
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "color",
+      "radius",
+      "padding"
+    ],
+    "preview": {
+      "profile": "css-03-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .team-card{box-sizing:border-box;color:#1f2937;margin-bottom:8px}\n.css-preview-root[data-v-background-color=\"0\"] .team-card{background-color:#ffffff;}\n.css-preview-root[data-v-background-color=\"1\"] .team-card{background-color:#ede9fe;}\n.css-preview-root[data-v-border-radius=\"0\"] .team-card{border-radius:0;}\n.css-preview-root[data-v-border-radius=\"1\"] .team-card{border-radius:8px;}\n.css-preview-root[data-v-border-radius=\"2\"] .team-card{border-radius:16px;}\n.css-preview-root[data-v-padding=\"0\"] .team-card{padding:8px;}\n.css-preview-root[data-v-padding=\"1\"] .team-card{padding:16px;}\n",
+      "stylesheet_sha256_base64": "bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-background-color": {
+          "0": "#ffffff",
+          "1": "#ede9fe"
+        },
+        "data-v-border-radius": {
+          "0": "0",
+          "1": "8px",
+          "2": "16px"
+        },
+        "data-v-padding": {
+          "0": "8px",
+          "1": "16px"
+        }
+      },
+      "media_state_attributes": {},
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI='; style-src-elem 'sha256-bAx7fn8nx6OW+0iiwEiQKKsRNFufM9e3E56bEiIBNxI='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 360,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"team-cards\"><div class=\"team-card\"><h2>Мира</h2><p>Картограф</p></div><div class=\"team-card\"><h2>Лев</h2><p>Проводник</p></div><div class=\"team-card\"><h2>Зара</h2><p>Хранитель маяка</p></div></div>",
+    "editor": {
+      "minRows": 5,
+      "maxRows": 12
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Команда ждёт общие карточки",
+      "success": "Три карточки оформлены одним правилом.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  },
+  "css-04": {
+    "id": "css-04",
+    "version": 1,
+    "title": "Типографика карты",
+    "introduction": "Настроить размер, насыщенность и межстрочный интервал читаемого текста.",
+    "grammar": {
+      "selectors": [
+        ".map-text"
+      ],
+      "rule_count": 1,
+      "top_level_media_count": 0,
+      "base_properties": {
+        "font-size": {
+          "value_grammar": "px_number",
+          "canonical_values": [
+            "16px",
+            "18px",
+            "20px"
+          ]
+        },
+        "font-weight": {
+          "value_grammar": "unitless_integer",
+          "canonical_values": [
+            "400",
+            "600",
+            "700"
+          ]
+        },
+        "line-height": {
+          "value_grammar": "unitless_decimal",
+          "canonical_values": [
+            "1",
+            "1.5",
+            "1.75"
+          ]
+        }
+      },
+      "aliases": {},
+      "media_properties": {},
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "typography"
+    ],
+    "preview": {
+      "profile": "css-04-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root[data-v-font-size=\"0\"] .map-text{font-size:16px;}\n.css-preview-root[data-v-font-size=\"1\"] .map-text{font-size:18px;}\n.css-preview-root[data-v-font-size=\"2\"] .map-text{font-size:20px;}\n.css-preview-root[data-v-font-weight=\"0\"] .map-text{font-weight:400;}\n.css-preview-root[data-v-font-weight=\"1\"] .map-text{font-weight:600;}\n.css-preview-root[data-v-font-weight=\"2\"] .map-text{font-weight:700;}\n.css-preview-root[data-v-line-height=\"0\"] .map-text{line-height:1;}\n.css-preview-root[data-v-line-height=\"1\"] .map-text{line-height:1.5;}\n.css-preview-root[data-v-line-height=\"2\"] .map-text{line-height:1.75;}\n",
+      "stylesheet_sha256_base64": "Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-font-size": {
+          "0": "16px",
+          "1": "18px",
+          "2": "20px"
+        },
+        "data-v-font-weight": {
+          "0": "400",
+          "1": "600",
+          "2": "700"
+        },
+        "data-v-line-height": {
+          "0": "1",
+          "1": "1.5",
+          "2": "1.75"
+        }
+      },
+      "media_state_attributes": {},
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4='; style-src-elem 'sha256-Zn7q8ZHyGZzGwXwN8TRQRMhVgE1g1sKhR6/nUdONBa4='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 300,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"map-copy\"><h2>Записка на карте</h2><p class=\"map-text\">От берега иди к маяку.</p><p class=\"map-text\">У поворота проверь карту.</p></div>",
+    "editor": {
+      "minRows": 5,
+      "maxRows": 12
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Записка ждёт читаемый текст",
+      "success": "Тропа читается без усилий.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  },
+  "css-05": {
+    "id": "css-05",
+    "version": 1,
+    "title": "Гибкая команда",
+    "introduction": "Расположить готовые элементы по одной оси с Flexbox и промежутком.",
+    "grammar": {
+      "selectors": [
+        ".team"
+      ],
+      "rule_count": 1,
+      "top_level_media_count": 0,
+      "base_properties": {
+        "display": {
+          "value_grammar": "keyword",
+          "canonical_values": [
+            "block",
+            "flex"
+          ]
+        },
+        "flex-direction": {
+          "value_grammar": "keyword",
+          "canonical_values": [
+            "column",
+            "row"
+          ]
+        },
+        "gap": {
+          "value_grammar": "px_number_or_zero",
+          "canonical_values": [
+            "0",
+            "8px",
+            "12px"
+          ]
+        }
+      },
+      "aliases": {},
+      "media_properties": {},
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "flex",
+      "gap"
+    ],
+    "preview": {
+      "profile": "css-05-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .member{box-sizing:border-box;width:64px;min-height:64px;flex:none;padding:4px;background:#ede9fe;color:#1f2937}\n.css-preview-root[data-v-display=\"0\"] .team{display:block;}\n.css-preview-root[data-v-display=\"1\"] .team{display:flex;}\n.css-preview-root[data-v-flex-direction=\"0\"] .team{flex-direction:column;}\n.css-preview-root[data-v-flex-direction=\"1\"] .team{flex-direction:row;}\n.css-preview-root[data-v-gap=\"0\"] .team{gap:0;}\n.css-preview-root[data-v-gap=\"1\"] .team{gap:8px;}\n.css-preview-root[data-v-gap=\"2\"] .team{gap:12px;}\n",
+      "stylesheet_sha256_base64": "zyHPWT50YgMl4YLnM4ZEg9xtX8rZihKxexi5a70HGVc=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-display": {
+          "0": "block",
+          "1": "flex"
+        },
+        "data-v-flex-direction": {
+          "0": "column",
+          "1": "row"
+        },
+        "data-v-gap": {
+          "0": "0",
+          "1": "8px",
+          "2": "12px"
+        }
+      },
+      "media_state_attributes": {},
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-zyHPWT50YgMl4YLnM4ZEg9xtX8rZihKxexi5a70HGVc='; style-src-elem 'sha256-zyHPWT50YgMl4YLnM4ZEg9xtX8rZihKxexi5a70HGVc='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 280,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"team\"><div class=\"member\">Мира</div><div class=\"member\">Лев</div><div class=\"member\">Зара</div></div>",
+    "editor": {
+      "minRows": 9,
+      "maxRows": 20
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Команда ждёт построения",
+      "success": "Команда выстроилась в ряд.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  },
+  "css-06": {
+    "id": "css-06",
+    "version": 1,
+    "title": "Сетка сокровищ",
+    "introduction": "Расположить шесть готовых ячеек в двумерной сетке CSS Grid.",
+    "grammar": {
+      "selectors": [
+        ".treasure-grid"
+      ],
+      "rule_count": 1,
+      "top_level_media_count": 0,
+      "base_properties": {
+        "display": {
+          "value_grammar": "keyword",
+          "canonical_values": [
+            "block",
+            "grid"
+          ]
+        },
+        "grid-template-columns": {
+          "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+          "canonical_values": [
+            "repeat(2,1fr)",
+            "repeat(3,1fr)"
+          ]
+        },
+        "gap": {
+          "value_grammar": "px_number_or_zero",
+          "canonical_values": [
+            "0",
+            "8px",
+            "12px"
+          ]
+        }
+      },
+      "aliases": {},
+      "media_properties": {},
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "grid",
+      "gap"
+    ],
+    "preview": {
+      "profile": "css-06-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .treasure-grid{width:100%;max-width:480px}.css-preview-root .treasure{box-sizing:border-box;min-width:0;min-height:56px;padding:8px;background:#ede9fe;color:#1f2937;text-align:center}\n.css-preview-root[data-v-display=\"0\"] .treasure-grid{display:block;}\n.css-preview-root[data-v-display=\"1\"] .treasure-grid{display:grid;}\n.css-preview-root[data-v-gap=\"0\"] .treasure-grid{gap:0;}\n.css-preview-root[data-v-gap=\"1\"] .treasure-grid{gap:8px;}\n.css-preview-root[data-v-gap=\"2\"] .treasure-grid{gap:12px;}\n.css-preview-root[data-v-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n.css-preview-root[data-v-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(3,1fr);}\n",
+      "stylesheet_sha256_base64": "7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-display": {
+          "0": "block",
+          "1": "grid"
+        },
+        "data-v-grid-template-columns": {
+          "0": "repeat(2,1fr)",
+          "1": "repeat(3,1fr)"
+        },
+        "data-v-gap": {
+          "0": "0",
+          "1": "8px",
+          "2": "12px"
+        }
+      },
+      "media_state_attributes": {},
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U='; style-src-elem 'sha256-7ckyG54+V/WnHO/Ynxu/smXgE4qQa+0w1oCSWGoYE7U='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 380,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"treasure-grid\"><div class=\"treasure\">1</div><div class=\"treasure\">2</div><div class=\"treasure\">3</div><div class=\"treasure\">4</div><div class=\"treasure\">5</div><div class=\"treasure\">6</div></div>",
+    "editor": {
+      "minRows": 9,
+      "maxRows": 20
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Сокровища ждут свою сетку",
+      "success": "Сокровища собраны в два ряда.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  },
+  "css-07": {
+    "id": "css-07",
+    "version": 1,
+    "title": "Остров на телефоне",
+    "introduction": "Изменять знакомую сетку при узком viewport с одним media query.",
+    "grammar": {
+      "selectors": [
+        ".treasure-grid"
+      ],
+      "rule_count": 2,
+      "top_level_media_count": 1,
+      "base_properties": {
+        "display": {
+          "value_grammar": "keyword",
+          "canonical_values": [
+            "block",
+            "grid"
+          ]
+        },
+        "grid-template-columns": {
+          "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+          "canonical_values": [
+            "repeat(2,1fr)",
+            "repeat(3,1fr)"
+          ]
+        },
+        "gap": {
+          "value_grammar": "px_number_or_zero",
+          "canonical_values": [
+            "0",
+            "8px",
+            "12px"
+          ]
+        }
+      },
+      "aliases": {},
+      "media_properties": {
+        "grid-template-columns": {
+          "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+          "canonical_values": [
+            "repeat(1,1fr)",
+            "repeat(2,1fr)"
+          ]
+        }
+      },
+      "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+    },
+    "criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "grid",
+      "gap",
+      "media"
+    ],
+    "preview": {
+      "profile": "css-07-finite-preview-v1",
+      "kind": "fixed_html_plus_platform_enum_stylesheet",
+      "learner_css_in_dom": false,
+      "editable_html": false,
+      "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .treasure-grid{width:100%;max-width:480px}.css-preview-root .treasure{box-sizing:border-box;min-width:0;min-height:56px;padding:8px;background:#ede9fe;color:#1f2937;text-align:center}\n.css-preview-root[data-v-display=\"0\"] .treasure-grid{display:block;}\n.css-preview-root[data-v-display=\"1\"] .treasure-grid{display:grid;}\n.css-preview-root[data-v-gap=\"0\"] .treasure-grid{gap:0;}\n.css-preview-root[data-v-gap=\"1\"] .treasure-grid{gap:8px;}\n.css-preview-root[data-v-gap=\"2\"] .treasure-grid{gap:12px;}\n.css-preview-root[data-v-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n.css-preview-root[data-v-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(3,1fr);}\n@media (max-width:600px){\n.css-preview-root[data-m-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(1,1fr);}\n.css-preview-root[data-m-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n}\n",
+      "stylesheet_sha256_base64": "2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM=",
+      "wrapper_class": "css-preview-root",
+      "wrapper_theme_attribute": "data-theme: light|dark",
+      "state_attributes": {
+        "data-v-display": {
+          "0": "block",
+          "1": "grid"
+        },
+        "data-v-grid-template-columns": {
+          "0": "repeat(2,1fr)",
+          "1": "repeat(3,1fr)"
+        },
+        "data-v-gap": {
+          "0": "0",
+          "1": "8px",
+          "2": "12px"
+        }
+      },
+      "media_state_attributes": {
+        "data-m-grid-template-columns": {
+          "0": "repeat(1,1fr)",
+          "1": "repeat(2,1fr)"
+        }
+      },
+      "sandbox": "",
+      "referrer_policy": "no-referrer",
+      "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM='; style-src-elem 'sha256-2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+      "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+      "actual_width_label": true,
+      "confirms_completion": false,
+      "minimum_viewport_width_px": 240,
+      "viewport_height_px": 440,
+      "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+    },
+    "html": "<div class=\"treasure-grid\"><div class=\"treasure\">1</div><div class=\"treasure\">2</div><div class=\"treasure\">3</div><div class=\"treasure\">4</div><div class=\"treasure\">5</div><div class=\"treasure\">6</div></div>",
+    "editor": {
+      "minRows": 9,
+      "maxRows": 20
+    },
+    "scene": {
+      "illustration_key": "css",
+      "initial": "Остров ждёт узкую раскладку",
+      "success": "Остров готов к узкому экрану.",
+      "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+      "new_artwork": false,
+      "xp_or_rewards": false
+    }
+  }
+}

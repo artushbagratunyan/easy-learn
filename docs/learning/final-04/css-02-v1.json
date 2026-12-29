@@ -1,0 +1,280 @@
+{
+  "schema_version": "easy-learn/css-content-security-contract/1",
+  "approval_status": "APPROVED_BY_OWNER_AT_16aa445",
+  "runtime_status": "IMPLEMENTED_REQUIRES_EXPLICIT_PUBLICATION",
+  "mission": {
+    "id": "css-02",
+    "track": "css",
+    "lesson": "css-foundations",
+    "title": "Контуры острова",
+    "objective": "Понять content-box: ширина содержимого, внутренние отступы и рамка.",
+    "description": "Одна задача CSS Kingdom на фиксированном игровом шаблоне.",
+    "instructions": "Укрепи карточку острова: ширина содержимого 180px, одинаковый padding 16px и рамка 2px solid #6d28d9. Меняй значения в одном правиле .island-card. Не задавай box-sizing: здесь изучается content-box.",
+    "explanation": "У карточки есть содержимое, padding вокруг него и border по краю. В обычной модели content-box width задаёт только ширину содержимого. Внешняя ширина равна width плюс левый и правый padding и две стороны border. px — CSS-пиксели, а не физические точки экрана. border: 2px solid #6d28d9 означает толщину, сплошную линию и цвет. Например, у блока width: 100px, padding: 8px и border: 1px solid #6d28d9 внешняя ширина 118px.",
+    "starter_code": ".island-card {\n  width: 140px;\n  padding: 0;\n  border: 1px solid #6d28d9;\n}",
+    "hints": [
+      "Сначала отдели ширину содержимого от padding и рамки.",
+      "width задаёт содержимое, padding — место внутри рамки.",
+      "Рамка записывается одним свойством border: толщина, solid и выданный цвет. Проверь сумму внешней ширины."
+    ],
+    "expected_behavior": "Ширина border-box 216 CSS px: 180 + 16×2 + 2×2. Текст не прижат к рамке.",
+    "check_type": "css_structure",
+    "public_criteria": [
+      "Используй только один указанный класс и перечисленные свойства; без HTML, новых селекторов, URL, CSS-escape и !important.",
+      "Укрепи карточку острова: ширина содержимого 180px, одинаковый padding 16px и рамка 2px solid #6d28d9. Меняй значения в одном правиле .island-card. Не задавай box-sizing: здесь изучается content-box.",
+      "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+    ],
+    "order": 2,
+    "difficulty": "basic",
+    "content_version": 1,
+    "prerequisites": [
+      "css-01"
+    ]
+  },
+  "lessonTitle": "Первые стили",
+  "lessonContent": "Глава CSS-02. Контуры острова\n\nУ карточки есть содержимое, padding вокруг него и border по краю. В обычной модели content-box width задаёт только ширину содержимого. Внешняя ширина равна width плюс левый и правый padding и две стороны border. px — CSS-пиксели, а не физические точки экрана. border: 2px solid #6d28d9 означает толщину, сплошную линию и цвет. Например, у блока width: 100px, padding: 8px и border: 1px solid #6d28d9 внешняя ширина 118px.",
+  "fixed_html": {
+    "id": "css-02-fixture-v1",
+    "source": "<div class=\"island-card\"><h2>Остров команды</h2><p>Здесь начинается маршрут.</p></div>",
+    "editable": false,
+    "ownership": "Оригинальный учебный шаблон Easy Learn, подготовленный для этого контракта; без стороннего задания, текста или нового asset."
+  },
+  "reference_solution": ".island-card {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+  "private_criteria": {
+    "parser_profile": "css-02-v1",
+    "required_base_selector": ".island-card",
+    "required_base_declarations": {
+      "width": "180px",
+      "padding": "16px",
+      "border": "2px solid #6d28d9"
+    },
+    "media": null,
+    "complete_exact_ir": true,
+    "grading": "Server AST -> canonical finite IR -> exact target equality. Browser/computed-style data from client is never evidence.",
+    "feedback_criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "width",
+      "padding",
+      "border"
+    ]
+  },
+  "grammar": {
+    "selectors": [
+      ".island-card"
+    ],
+    "rule_count": 1,
+    "top_level_media_count": 0,
+    "base_properties": {
+      "width": {
+        "value_grammar": "px_number",
+        "canonical_values": [
+          "140px",
+          "160px",
+          "180px"
+        ]
+      },
+      "padding": {
+        "value_grammar": "px_number_or_zero",
+        "canonical_values": [
+          "0",
+          "8px",
+          "16px"
+        ]
+      },
+      "border": {
+        "value_grammar": "px_number + solid + hex6",
+        "canonical_values": [
+          "1px solid #6d28d9",
+          "2px solid #6d28d9"
+        ]
+      }
+    },
+    "aliases": {},
+    "media_properties": {},
+    "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+  },
+  "preview": {
+    "profile": "css-02-finite-preview-v1",
+    "kind": "fixed_html_plus_platform_enum_stylesheet",
+    "learner_css_in_dom": false,
+    "editable_html": false,
+    "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .island-card{box-sizing:content-box;background:#ede9fe;color:#1f2937}\n.css-preview-root[data-v-border=\"0\"] .island-card{border:1px solid #6d28d9;}\n.css-preview-root[data-v-border=\"1\"] .island-card{border:2px solid #6d28d9;}\n.css-preview-root[data-v-padding=\"0\"] .island-card{padding:0;}\n.css-preview-root[data-v-padding=\"1\"] .island-card{padding:8px;}\n.css-preview-root[data-v-padding=\"2\"] .island-card{padding:16px;}\n.css-preview-root[data-v-width=\"0\"] .island-card{width:140px;}\n.css-preview-root[data-v-width=\"1\"] .island-card{width:160px;}\n.css-preview-root[data-v-width=\"2\"] .island-card{width:180px;}\n",
+    "stylesheet_sha256_base64": "dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM=",
+    "wrapper_class": "css-preview-root",
+    "wrapper_theme_attribute": "data-theme: light|dark",
+    "state_attributes": {
+      "data-v-width": {
+        "0": "140px",
+        "1": "160px",
+        "2": "180px"
+      },
+      "data-v-padding": {
+        "0": "0",
+        "1": "8px",
+        "2": "16px"
+      },
+      "data-v-border": {
+        "0": "1px solid #6d28d9",
+        "1": "2px solid #6d28d9"
+      }
+    },
+    "media_state_attributes": {},
+    "sandbox": "",
+    "referrer_policy": "no-referrer",
+    "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM='; style-src-elem 'sha256-dHmnUUG7QBCnh4JgYktlIZgg1/HPQxBtx/Arr1cmEKM='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+    "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+    "actual_width_label": true,
+    "confirms_completion": false,
+    "minimum_viewport_width_px": 240,
+    "viewport_height_px": 260,
+    "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+  },
+  "visual_assertions": {
+    "card_border_box_width_px": 216,
+    "content_width_px": 180,
+    "padding_each_px": 16,
+    "border_each_px": 2,
+    "tolerance_px": 1
+  },
+  "accessibility": {
+    "fixed_text_and_order": true,
+    "contrast": "Тёмный текст #1f2937 на фиксированных карточках #ffffff/#ede9fe; темы и контраст проверяются до runtime acceptance.",
+    "controls": "Редактор -> Tab -> Проверить; iframe не перехватывает Tab. Подпись ограниченного preview, ошибки текстом, progressive hints.",
+    "mobile": "320/390px; единая прокрутка страницы, отдельная прокрутка кода по необходимости, без внутренней прокрутки панели задания; кнопка достижима при уменьшении высоты viewport.",
+    "editor_rows": [
+      5,
+      12
+    ],
+    "dark_light": true,
+    "reduced_motion": "Никаких анимаций в fixture; платформа уважает prefers-reduced-motion.",
+    "human_status": "NOT RUN (owner-deferred); не запрашивать повторно в текущей фазе."
+  },
+  "test_cases": {
+    "status": "SPECIFIED_NOT_EXECUTED_AS_RUNTIME",
+    "positive": [
+      {
+        "id": "P01-reference",
+        "code": ".island-card {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P02-whitespace-comments",
+        "code": "/* учебный пример */\n.island-card {\n  width :  180px; /* ok */\n  padding :  16px; /* ok */\n  border :  2px solid #6d28d9; /* ok */\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P03-property-order",
+        "code": ".island-card {\n  border: 2px solid #6d28d9;\n  padding: 16px;\n  width: 180px;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P04-last-semicolon-optional",
+        "code": ".island-card {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P05-ascii-property-keyword-unit-case",
+        "code": ".island-card {\n  WIDTH: 180PX;\n  PADDING: 16PX;\n  BORDER: 2PX SOLID #6d28d9;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P06-numeric-normalization",
+        "code": ".island-card {\n  width: 0180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01-starter",
+        "code": ".island-card {\n  width: 140px;\n  padding: 0;\n  border: 1px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "render",
+        "criterion": "width"
+      },
+      {
+        "id": "N02-selector",
+        "code": ".other {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N03-missing-property",
+        "code": ".island-card {\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N04-duplicate-property",
+        "code": ".island-card {\n  width: 180px; width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N05-unknown-property",
+        "code": ".island-card { position: fixed;\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N06-important",
+        "code": ".island-card {\n  width: 180px !important;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N07-extra-rule",
+        "code": ".island-card {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}\n.other { display: block; }",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "complexity"
+      },
+      {
+        "id": "N08-unclosed-block",
+        "code": ".island-card {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N09-selector-list",
+        "code": ".island-card, body {\n  width: 180px;\n  padding: 16px;\n  border: 2px solid #6d28d9;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      }
+    ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .island-card. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "width": "Ширину содержимого задаёт width: сверь её с заданием.",
+    "padding": "Место между текстом и рамкой задаёт padding. Проверь выданное значение.",
+    "border": "У border нужны толщина, solid и выданный шестизначный цвет."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Контуры острова ждут рамку",
+    "success": "Остров получил чёткие границы.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
+  },
+  "approval_reference": "COUnT explicitly approved the complete FINAL-04A packet at HEAD 16aa445ab9a77ef45a5287547cbca6212875637d and authorized FINAL-04B in existing PR #44.",
+  "grading_material_visibility": "PUBLIC_REPOSITORY_NOT_SECRET: references and private_criteria are readable in this public repository. API/bundle exclusion is payload minimization, not confidentiality or anti-cheat."
+}

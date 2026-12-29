@@ -1,0 +1,134 @@
+{
+  "samples": [
+    {
+      "ms": 36.478,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.252,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.909,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.981,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.974,
+      "status": "PASS"
+    },
+    {
+      "ms": 38.851,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.932,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.747,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.239,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.969,
+      "status": "PASS"
+    },
+    {
+      "ms": 33.729,
+      "status": "PASS"
+    },
+    {
+      "ms": 39.875,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.873,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.009,
+      "status": "PASS"
+    },
+    {
+      "ms": 40.758,
+      "status": "PASS"
+    },
+    {
+      "ms": 39.438,
+      "status": "PASS"
+    },
+    {
+      "ms": 38.249,
+      "status": "PASS"
+    },
+    {
+      "ms": 38.384,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.34,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.25,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.611,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.471,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.434,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.015,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.899,
+      "status": "PASS"
+    },
+    {
+      "ms": 37.916,
+      "status": "PASS"
+    },
+    {
+      "ms": 34.735,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.675,
+      "status": "PASS"
+    },
+    {
+      "ms": 35.578,
+      "status": "PASS"
+    },
+    {
+      "ms": 36.828,
+      "status": "PASS"
+    }
+  ],
+  "passed": 30,
+  "p50": 36.7195,
+  "p95": 39.875,
+  "max": 40.758,
+  "status": "PASS_SAMPLED_NOT_FULL_ACCEPTANCE",
+  "fixture_fuel": 8192,
+  "guard_ms": 50,
+  "clock_enabled": true,
+  "limits_changed": false,
+  "scope": "Thirty local repetitions after caching immutable scope metadata; does not guarantee hosted CPU/load performance."
+}

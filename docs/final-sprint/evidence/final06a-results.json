@@ -1,0 +1,328 @@
+{
+  "stage": "FINAL-06-PRE/A; architecture approval checkpoint",
+  "recorded_utc": "2026-12-29T12:35:42.190509+00:00",
+  "baseline_sha": "1f1236d23a7b2aa83aefd02a327884f8b58b21db",
+  "scope": "No Python02–07 runtime, new validators, graph updates or publisher. Application source and dependency locks unchanged.",
+  "runtime": {
+    "html": 7,
+    "css": 7,
+    "javascript": 7,
+    "python": 1,
+    "final": 0,
+    "total": 22,
+    "planned_after_approval": 28
+  },
+  "checks": {
+    "django": {
+      "status": "PASS",
+      "tests": 117,
+      "seconds": 29.577,
+      "log": ".wave30-qa/final06-django.log"
+    },
+    "frontend": {
+      "status": "PASS",
+      "tests": 83,
+      "log": ".wave30-qa/final06-frontend.log"
+    },
+    "build": {
+      "status": "PASS",
+      "modules": 186,
+      "log": ".wave30-qa/final06-build.log"
+    },
+    "system_migration_pip_production_legacy_upgrade": "PASS; HSTS domain policy deferred",
+    "npm_audit": "PASS; 0 known advisories; network-approved retry after sandbox DNS failure",
+    "python_audit": "PASS; 11 installed distributions/0 known advisories on Windows; network-approved PyPI/OSV retry",
+    "css_parity": {
+      "status": "PASS",
+      "golden": 768,
+      "mutations": 1800,
+      "total": 2568
+    },
+    "js_parity": {
+      "status": "PASS",
+      "inputs": 1040,
+      "standalone_grading_max_ms": 17.26
+    },
+    "js_native": {
+      "status": "PASS",
+      "trusted_references_alternatives": 31,
+      "fresh_process_scenarios": 96
+    },
+    "benchmark": {
+      "status": "PASS",
+      "cpu": "Intel64 Family 6 Model 154 Stepping 4, GenuineIntel",
+      "logical_cpus": 12,
+      "python": "3.14.5",
+      "platform": "Windows-11-10.0.26300-SP0",
+      "attempts": 93,
+      "fixtures": 93,
+      "attempt_max_ms": 9.786,
+      "fixture_max_ms": 5.262,
+      "attempt_target_ms": 500,
+      "fixture_target_ms": 50
+    },
+    "contract_syntax": "PASS; 6 proposed sections/16 fenced starter-reference-alternative blocks; AST-only/no execution",
+    "parser_research": "See final06-parser-research.json; isolated parser-only, not application integration"
+  },
+  "full_gate": {
+    "status": "PASS",
+    "exit_code": 0,
+    "command": "tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom --javascript-city",
+    "log": ".wave30-qa/final06-security-gate-final.log",
+    "log_sha256": "74b15849f445e4d556004c003e44b83eef9181c98f29969aa4ceb56e54baa588",
+    "started_utc": "2026-12-29T12:20:00.420125+00:00",
+    "browsers": {
+      "chromium": {
+        "six_missions": {
+          "source": ".wave30-qa/final-sprint/chromium-browser-results.json",
+          "report": {
+            "browser": "chromium",
+            "version": "159.0.8154.113",
+            "status": "PASS",
+            "checks": "six live missions, starter rejection, unlock, reload 6/6, HTML sandbox, two themes, eight routes, desktop/mobile, keyboard/names/alt smoke"
+          }
+        },
+        "html04": {
+          "source": ".wave30-qa/final03/chromium-html04.json",
+          "report": {
+            "browser": "chromium",
+            "version": "159.0.8154.113",
+            "status": "PASS",
+            "checks": "locked/unlock, starter/hints, P01–P06/N01–N16 preview corpus, no external URLs/active learner a/img, CSP/sandbox, live acceptance/lost-response/replay/409, 4 HTML completions preserved, 7 total runtime, approved asset hash/MIME, reload, both themes/3 widths/keyboard/reduced motion",
+            "physicalAndroid": "NOT RUN"
+          }
+        },
+        "html_island": {
+          "source": ".wave30-qa/final03/completion/chromium-html-island.json",
+          "report": {
+            "browser": "chromium",
+            "version": "159.0.8154.113",
+            "status": "PASS",
+            "corpusCases": 111,
+            "runtime": "HTML 7/7, catalog 10/29",
+            "checks": "locked/unlock01–07, new starters/hints/corpus, real API acceptance, old completion preservation, reload, exact lost-response retry/replay/409, empty sandbox and unchanged CSP, no active learner a/img or external requests/popups/downloads, parent isolation, two themes/four widths including keyboard-height simulation",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "css_kingdom": {
+          "source": ".wave30-qa/final04b/chromium-css-kingdom.json",
+          "report": {
+            "browser": "chromium",
+            "version": "159.0.8154.113",
+            "status": "PASS",
+            "uiCorpusCases": 768,
+            "enumThemeGeometryChecks": 210,
+            "adversarialNativeSetterCases": [
+              "css-02/S-append-14",
+              "css-03/S-append-14",
+              "css-04/S-append-14",
+              "css-05/S-append-14",
+              "css-06/S-append-14",
+              "css-07/S-append-14"
+            ],
+            "runtime": "CSS 7/7, catalog 16/29",
+            "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "javascript_city": {
+          "source": ".wave30-qa/final05/chromium-javascript-city.json",
+          "report": {
+            "browser": "chromium",
+            "version": "159.0.8154.113",
+            "status": "PASS",
+            "runtime": "HTML7/CSS7/JS7/Python1 = 22/29",
+            "uiCorpusCases": 982,
+            "responsiveThemeChecks": 10,
+            "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalDevice": "NOT RUN (owner-deferred)"
+          }
+        }
+      },
+      "firefox": {
+        "six_missions": {
+          "source": ".wave30-qa/final-sprint/firefox-browser-results.json",
+          "report": {
+            "browser": "firefox",
+            "version": "159.0",
+            "status": "PASS",
+            "checks": "six live missions, starter rejection, unlock, reload 6/6, HTML sandbox, two themes, eight routes, desktop/mobile, keyboard/names/alt smoke"
+          }
+        },
+        "html04": {
+          "source": ".wave30-qa/final03/firefox-html04.json",
+          "report": {
+            "browser": "firefox",
+            "version": "159.0",
+            "status": "PASS",
+            "checks": "locked/unlock, starter/hints, P01–P06/N01–N16 preview corpus, no external URLs/active learner a/img, CSP/sandbox, live acceptance/lost-response/replay/409, 4 HTML completions preserved, 7 total runtime, approved asset hash/MIME, reload, both themes/3 widths/keyboard/reduced motion",
+            "physicalAndroid": "NOT RUN"
+          }
+        },
+        "html_island": {
+          "source": ".wave30-qa/final03/completion/firefox-html-island.json",
+          "report": {
+            "browser": "firefox",
+            "version": "159.0",
+            "status": "PASS",
+            "corpusCases": 111,
+            "runtime": "HTML 7/7, catalog 10/29",
+            "checks": "locked/unlock01–07, new starters/hints/corpus, real API acceptance, old completion preservation, reload, exact lost-response retry/replay/409, empty sandbox and unchanged CSP, no active learner a/img or external requests/popups/downloads, parent isolation, two themes/four widths including keyboard-height simulation",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "css_kingdom": {
+          "source": ".wave30-qa/final04b/firefox-css-kingdom.json",
+          "report": {
+            "browser": "firefox",
+            "version": "159.0",
+            "status": "PASS",
+            "uiCorpusCases": 768,
+            "enumThemeGeometryChecks": 210,
+            "adversarialNativeSetterCases": [
+              "css-02/S-append-11",
+              "css-02/S-append-12",
+              "css-02/S-append-13",
+              "css-03/S-append-11",
+              "css-03/S-append-12",
+              "css-03/S-append-13",
+              "css-04/S-append-11",
+              "css-04/S-append-12",
+              "css-04/S-append-13",
+              "css-05/S-append-11",
+              "css-05/S-append-12",
+              "css-05/S-append-13",
+              "css-06/S-append-11",
+              "css-06/S-append-12",
+              "css-06/S-append-13",
+              "css-07/S-append-11",
+              "css-07/S-append-12",
+              "css-07/S-append-13"
+            ],
+            "runtime": "CSS 7/7, catalog 16/29",
+            "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "javascript_city": {
+          "source": ".wave30-qa/final05/firefox-javascript-city.json",
+          "report": {
+            "browser": "firefox",
+            "version": "159.0",
+            "status": "PASS",
+            "runtime": "HTML7/CSS7/JS7/Python1 = 22/29",
+            "uiCorpusCases": 982,
+            "responsiveThemeChecks": 10,
+            "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalDevice": "NOT RUN (owner-deferred)"
+          }
+        }
+      },
+      "edge": {
+        "six_missions": {
+          "source": ".wave30-qa/final-sprint/edge-browser-results.json",
+          "report": {
+            "browser": "edge",
+            "version": "159.0.4402.78",
+            "status": "PASS",
+            "checks": "six live missions, starter rejection, unlock, reload 6/6, HTML sandbox, two themes, eight routes, desktop/mobile, keyboard/names/alt smoke"
+          }
+        },
+        "html04": {
+          "source": ".wave30-qa/final03/edge-html04.json",
+          "report": {
+            "browser": "edge",
+            "version": "159.0.4402.78",
+            "status": "PASS",
+            "checks": "locked/unlock, starter/hints, P01–P06/N01–N16 preview corpus, no external URLs/active learner a/img, CSP/sandbox, live acceptance/lost-response/replay/409, 4 HTML completions preserved, 7 total runtime, approved asset hash/MIME, reload, both themes/3 widths/keyboard/reduced motion",
+            "physicalAndroid": "NOT RUN"
+          }
+        },
+        "html_island": {
+          "source": ".wave30-qa/final03/completion/edge-html-island.json",
+          "report": {
+            "browser": "edge",
+            "version": "159.0.4402.78",
+            "status": "PASS",
+            "corpusCases": 111,
+            "runtime": "HTML 7/7, catalog 10/29",
+            "checks": "locked/unlock01–07, new starters/hints/corpus, real API acceptance, old completion preservation, reload, exact lost-response retry/replay/409, empty sandbox and unchanged CSP, no active learner a/img or external requests/popups/downloads, parent isolation, two themes/four widths including keyboard-height simulation",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "css_kingdom": {
+          "source": ".wave30-qa/final04b/edge-css-kingdom.json",
+          "report": {
+            "browser": "edge",
+            "version": "159.0.4402.78",
+            "status": "PASS",
+            "uiCorpusCases": 768,
+            "enumThemeGeometryChecks": 210,
+            "adversarialNativeSetterCases": [
+              "css-02/S-append-14",
+              "css-03/S-append-14",
+              "css-04/S-append-14",
+              "css-05/S-append-14",
+              "css-06/S-append-14",
+              "css-07/S-append-14"
+            ],
+            "runtime": "CSS 7/7, catalog 16/29",
+            "checks": "live 01→07, starters/hints, whole shared corpus, all finite IR states, server completion/reload/preserved old progress, lost response exact retry/replay/409, static stylesheet hashes/empty sandbox/zero external requests, parent-cookie-storage-popup isolation, responsive 600/601 boundary, inherited CSP, both themes/keyboard/mobile-height/source privacy",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalAndroid": "NOT RUN (owner-deferred)"
+          }
+        },
+        "javascript_city": {
+          "source": ".wave30-qa/final05/edge-javascript-city.json",
+          "report": {
+            "browser": "edge",
+            "version": "159.0.4402.78",
+            "status": "PASS",
+            "runtime": "HTML7/CSS7/JS7/Python1 = 22/29",
+            "uiCorpusCases": 982,
+            "responsiveThemeChecks": 10,
+            "checks": "all seven JS learning cycles, starters/hints/reference, independent preview corpus, real server completions/unlock/HTML05 prerequisite/reload, exact lost-response retry, version/CSRF/Origin/413/forged fields, input/filter/count/empty/reset/focus, 128/129 query and16/17 events, escaped markup/no host capabilities/no external requests, both themes/mobile/reduced motion",
+            "humanPC": "NOT RUN (owner-deferred)",
+            "physicalDevice": "NOT RUN (owner-deferred)"
+          }
+        }
+      }
+    },
+    "privacy": "PASS synthetic learner source absent from disposable SQLite/server logs",
+    "environment": "Headless Chrome/Firefox/Edge temporary profiles outside filesystem sandbox; disposable owned DB/servers only"
+  },
+  "previous_attempts": [
+    {
+      "status": "BLOCKED",
+      "exit_code": 1,
+      "reason": "Default sandbox Chromium path absent",
+      "log": ".wave30-qa/final06-security-gate.log"
+    },
+    {
+      "status": "PARTIAL",
+      "exit_code": 0,
+      "reason": "Explicit cached Chromium151 PASS; Firefox/Edge blocked by sandbox",
+      "log": ".wave30-qa/final06-security-gate-paths.log"
+    }
+  ],
+  "baseline_hosted_ci": {
+    "sha": "1f1236d23a7b2aa83aefd02a327884f8b58b21db",
+    "status": "SUCCESS",
+    "jobs": 3,
+    "run_id": 52514484881,
+    "note": "Exact SHA and full logs independently read; hosted Firefox/Edge BLOCKED, Chromium159.0.8154.6 PASS"
+  },
+  "final_hosted_ci": {
+    "exact_head": "Recorded after delivery commit in Draft PR47 description to avoid recursive documentation-only commits",
+    "url": "https://github.com/artushbagratunyan/easy-learn/pull/47/checks"
+  },
+  "manual_physical_accessibility_pedagogy": "NOT RUN; headless is not physical acceptance",
+  "approval": "REQUIRED by user task section5; P-A + contract22 before Python runtime implementation"
+}
