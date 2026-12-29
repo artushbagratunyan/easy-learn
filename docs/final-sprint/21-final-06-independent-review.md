@@ -5,8 +5,9 @@
 
 ## Проверенная исходная точка
 
-GitHub connector: metadata и полные file patches PR44/45/46 прочитаны
-непосредственно перед работой. Все три PR OPEN/Draft; цепочка:
+GitHub connector: получены metadata и полные file patches PR44/45/46;
+выбранные реализации проверены в соответствующем локальном дереве.
+Все три PR OPEN/Draft; цепочка:
 
 | PR | Head SHA | Head → base | Files |
 | --- | --- | --- | --- |

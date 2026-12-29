@@ -37,7 +37,7 @@ API, eval, exec, compile для исполнения, subprocess с learner sour
 | Вариант | Безопасность, лицензия, ограничения | Предложение |
 | --- | --- | --- |
 | CPython3.14 `ast.parse`, server | Штатная PSF-лицензия в существующем Python; не новая pip dependency. Parser сам по себе не sandbox. AST не проверяет все context/scope errors; глубокий ввод опасен. Нужны лимиты **до** parse и полный context check после. | Выбрать AST-only, mode exec, без optimize/исполняющего compile. Версию Python фиксирует существующий CI. |
-| `@lezer/python`, client | Независимый Python grammar/CST, MIT. Npm показывает1.1.19, старый archived GitHub package.json1.1.18; это разные снимки. Требует common/lr/highlight, transitive versions/integrities надо зафиксировать. По умолчанию error recovery, поэтому strict mode и отказ при любом error/recovery node обязательны. CST не является валидатором семантики Python. | Предпочтительный кандидат, **ещё не установлен и не принят supply-chain gate**. После approval разрешено package-only исследование: exact registry metadata, tarball/integrity/license/export review, audits и parser conformance corpus. При провале — остановить runtime integration и представить замену владельцу. |
+| `@lezer/python`, client | Независимый Python grammar/CST, MIT. Npm показывает1.1.19, старый archived GitHub package.json1.1.18; это разные снимки. Требует common/lr/highlight, transitive versions/integrities надо зафиксировать. По умолчанию error recovery, поэтому strict mode и отказ при любом error/recovery node обязательны. CST не является валидатором семантики Python. | Предпочтительный кандидат, **не подключён к приложению**. Package-only metadata/tarball/license/strict probes ниже выполнены до checkpoint в разрешённом research scope. Полный parser conformance/resource gate — после approval до runtime integration; при провале представить замену владельцу. |
 | Skulpt | Полный browser Python runtime и stdlib существенно шире нужного профиля; MIT с PSF/PyPy/Unicode notices для частей кода. Host integration и лишние capabilities требуют другого review; ограничение времени не доказывает fuel/memory. | Не выбирать: не нужен для typed AST/data модели. Не загружать CDN и не включать stdlib. |
 | Pyodide / отдельный native runner | Другая модель исполнения/изоляции и стоимость загрузки; не анализировалась как утверждённая архитектура этого спринта. | Не выбирать и не добавлять implicit fallback. Требует нового checkpoint. |
 
@@ -47,9 +47,20 @@ API, eval, exec, compile для исполнения, subprocess с learner sour
 [archived upstream](https://github.com/lezer-parser/python),
 [maintainer о strict/recovery](https://discuss.codemirror.net/t/nodes-in-tree/7839),
 [Skulpt license](https://github.com/skulpt/skulpt/blob/master/LICENSE).
-Это исследование источников, **не** проверка tarball, не обещание отсутствия CVE
-и не установка dependency. До integration сохранить все notices в licenses,
-exact lock/integrities, npm audit и production build с независимым corpus.
+Первичное исследование источников дополнено isolated package-only review:
+[tracked evidence](../final-sprint/evidence/final06-parser-research.json).
+Npm registry подтвердил Python1.1.19/MIT; isolated lock разрешил lr1.4.14,
+common1.5.7,highlight1.2.5. Для **всех4** tarballs SHA-512 сверены с lock,
+прочитаны MIT LICENSE/package exports/scripts, нет install hooks/symlinks.
+Npm audit isolated lock:0known advisories. LRParser config.strict по declarations
+и реализации выключает recovery; это не одноимённый ContextTracker.strict.
+В isolated ignored folder выполнен только parser-only probe:12starter/reference
+блоков приняты без error nodes,3малых malformed fixtures отвергнуты strict mode.
+Ни Python execution,ни AST adapter/evaluator/application integration не создавались;
+frontend package.json/package-lock.json и backend locks не изменены.
+Это **не** полный package security proof/grammar conformance/resource gate и не
+обещание отсутствия CVE. До integration сохранить notices в public/licenses,
+exact production lock/integrities,повторить audit/build и независимый corpus.
 
 ## Pre-parser gate
 
