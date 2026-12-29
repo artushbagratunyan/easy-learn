@@ -6,7 +6,7 @@ Django/DRF, SQLite. Полный набор находится в `feature/final
 [Draft PR48](https://github.com/artushbagratunyan/easy-learn/pull/48)
 с базой `feature/final-sprint-06`; main/dev ещё не содержат эту цепочку.
 
-Реализованы HTML7/7, CSS7/7, JavaScript7/7, Python7/7 и final-01/v1: **runtime29/29 после явной публикации в одноразовой БД**. Итоговые gates FINAL-07B выполняются; их результаты и exact final CI фиксируются в report35/PR48.
+Реализованы HTML7/7, CSS7/7, JavaScript7/7, Python7/7 и final-01/v1: **runtime29/29 после явной публикации в одноразовой БД**. Обязательная автоматизированная приёмка FINAL-07B завершена. Точный окончательный SHA, run и SUCCESS3/3 hosted CI закрепляются в report35/PR48; прежний зелёный SHA не подменяет финальный.
 
 Финал открывается после всех28миссий. Он объединяет четыре редактора и четыре
 независимых безопасных preview. Сервер проверяет все четыре исходника одним

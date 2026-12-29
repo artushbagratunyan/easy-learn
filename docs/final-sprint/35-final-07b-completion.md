@@ -1,7 +1,13 @@
 # FINAL-07B — «Единый путеводитель экспедиции»
 
 Реализация по явно утверждённому владельцем контракту33 на e4cc25c/PR48.
-**Текущий этап: итоговые regression/security/browser gates выполняются.**
+**Обязательные автоматизированные технические критерии — PASS.**
+HTML7/7 +CSS7/7 +JavaScript7/7 +Python7/7 +Final1/1 = **29/29**.
+Локальные gates завершены; implementation CI на `bc37485` — SUCCESS3/3.
+Техническое закрытие FINAL-07B на100% требует также SUCCESS3/3 окончательного
+документного HEAD; его точный SHA/run/jobs фиксируются в
+[PR48](https://github.com/artushbagratunyan/easy-learn/pull/48), не подменяются
+промежуточным зелёным SHA. Ниже окончательные результаты проверки runtime-кода.
 Нормальная явная атомарная публикация в одноразовых БД достигла29/29.
 Это не публикация в рабочую learner DB, не merge, не deployment и не Release.
 
@@ -27,23 +33,35 @@
 | --- | --- |
 | Django | PASS146/146, полный набор |
 | Frontend | PASS96/96 |
-| Production build | PASS; итоговый повтор после UI polish выполняется |
+| Production build | PASS, итоговый production build;198modules |
 | Новые тесты final | 10backend +3frontend; каждый из28 prerequisites,4независимых rubric failures, envelope/HTTP boundaries,500ms fail-closed, replay/progress/publisher |
 | Нормальная публикация29/29 | PASS в Django test DB и в owned browser lab; без подмены registry/validators |
-| Chrome159.0.8154.113 / Firefox159.0 / Edge159.0.4402.78 | Первичный final suite PASS; итоговый повтор после focus/navigation polish запланирован |
+| Chrome159.0.8154.113 / Firefox159.0 / Edge159.0.4402.78 | PASS итоговый final suite во всех3;10theme/viewport checks на каждый browser; completion focus/visibility, index navigation/shared progress, fresh-progress503 fail-closed |
 | Каждый browser final suite | 28реальных успешных Attempts, финальная UI/API проверка, uncertain retry/replay/reload, обе темы×5viewports, keyboard, CSP/parent/network/CSRF/Origin/ownership/version/rate |
-| Full existing security/browser regression | NOT RUN в итоговом07B прогоне на момент implementation commit |
-| Python parser/model/resource/native/allocation regression | NOT RUN в итоговом07B прогоне на момент implementation commit |
-| System/migration/production-settings/dependency audits/legacy upgrade | Итоговый прогон ожидается |
-| Hosted CI | Обязателен SUCCESS3/3 точного последнего HEAD PR48; итог публикуется в PR после завершения |
+| Full existing security/browser regression | PASS, локальный exit0; исходные security/HTTP/pilot/presentation/HTML/CSS/JS suites, все3браузера; CSS2568exact parity/768UI и JS1040exact parity/982UI на browser |
+| Python parser/model/resource/native/allocation regression | PASS hosted Backend:312parser,1200differential,79native fixtures/10trusted sources,40quota records/76source cases,577heap comparisons,allocation и исходный30-run8192fuel benchmark; численные caps не менялись |
+| Python Universe UI/API regression | PASS Chrome/Firefox/Edge; по43fixture и10theme/viewport checks;7реальных Python завершений, old progress/reload/retry/replay/isolation |
+| Cold client resource gate | PASS hosted33runs; p95=27ms/max27.6ms,heap1544408bytes против неизменных50ms/16MiB (измерение этого CI run, не гарантия на любой машине) |
+| System/migration/production-settings/dependency audits/legacy upgrade | PASS: check, no migration drift, pip check, disposable legacy upgrade, synthetic production settings; npm/PyPI/OSV0known advisories; прежние HSTS domain policies deferred |
+| Hosted CI | [run52585783518](https://github.com/artushbagratunyan/easy-learn/actions/runs/52585783518) SUCCESS3/3 на implementation/test SHA bc37485. Окончательный delivery SHA/run/3job conclusions закреплены в PR48 после нового полного CI; предыдущий SUCCESS не заменяет этот gate |
 | Manual/physical QA | NOT RUN, не подменяется headless evidence |
 
-Локальные logs/screenshots: `.wave30-qa/final07-*`. Новый browser lab использует
+Машинный снимок: [final07b-results.json](evidence/final07b-results.json):
+три свежих browser reports финала/Python/CSS/JS, counts, source SHA256 и
+список неизменённых protected runtime/limits/lock files. Локальные итоговые
+logs: `.wave30-qa/final07-full-security-final.log`,
+`final07-final-browsers-final.log`, `final07-python-browsers-final.log`,
+`final07-full-backend.log`, `final07-full-frontend-final.log`,
+`final07-build-final.log`, `final07-{npm,python}-audit.log`.
+Screenshots: `.wave30-qa/final07-browser/*-{dark,light}-{390,1366}.png`,
+`*-completed-{390,1366}.png`; реальные headless снимки, не макеты.
+Скриншоты desktop/mobile completion просмотрены после исправления focus/scroll. Новый browser lab использует
 существующий `run_python_browser_gate.py --final-mission`, marker/port ownership,
 случайные временные keys и одноразовую БД. БД и собственные процессы удаляются
 после проверки. Чтобы изолировать независимые batch suites, rates сбрасываются
 только в owned test DB; неизменный production лимит10/min отдельно проверяется.
-Рабочие learner DB не читались, не заменялись и не публиковались.
+Рабочие learner данные не читались и не изменялись; рабочие DB не заменялись,
+все публикации выполнялись только в одноразовых проверочных DB.
 
 Ранние проблемы проверки зафиксированы как failures, а не PASS: первая версия
 нового harness читала число редакторов до загрузки частей (исправлено ожиданием);
