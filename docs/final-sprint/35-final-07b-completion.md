@@ -58,6 +58,11 @@ presentation batch. Финальная карточка теперь испол�
 дублируется на главной. Точечный `--presentation-only` с прежними assertions
 PASS: все6viewport/обе темы, touch simulation/delayed catalog/reduced motion.
 Диагностика429 сохранена; assertions и rates не ослаблялись.
+Более быстрый hosted layout batch по-прежнему достигал read120/min; независимые
+viewport cases теперь получают отдельное read-window в строго проверенном
+owned disposable пути. Это расширяет прежнюю изоляцию между test phases,
+не меняет app limiter. Исходный backend test проверяет120разрешённых GET и
+121-й429; все прежние UI assertions и rate/concurrency gates сохранены.
 
 ## Сохранение прежнего состояния
 

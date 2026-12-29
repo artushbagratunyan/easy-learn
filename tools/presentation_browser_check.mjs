@@ -208,6 +208,16 @@ try {
   }
 
   for (const [width,height] of [[1920,1080],[1366,594],[1366,768],[768,1024],[390,844],[320,640]]) {
+    // These are independent layout cases, not a read-throttle load test. On
+    // fast CI their combined navigation exceeds the unchanged 120/min cap.
+    // Reset only this runner's owned disposable read window between cases;
+    // backend tests still prove the real 120th/121st boundary.
+    if (process.env.PRESENTATION_DISPOSABLE_GATE === '1') {
+      assert.match(process.env.DJANGO_DB_PATH || '', /[\\/]easy-learn-security-[^\\/]+[\\/]gate\.sqlite3$/);
+      assert.ok(process.env.PRESENTATION_GATE_PYTHON);
+      execFileSync(process.env.PRESENTATION_GATE_PYTHON, ['backend/manage.py', 'shell', '-c',
+        "from apps.learning.models import CheckRateWindow; CheckRateWindow.objects.filter(peer__startswith='read:').delete()"], { stdio: 'pipe' });
+    }
     await page.setViewportSize({width,height});
     for (const mode of ['dark','light']) {
       await home(); await readyHome(); await theme(mode);
