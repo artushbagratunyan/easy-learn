@@ -114,7 +114,11 @@ try {
   const before=await(await context.request.get(`${base}/api/progress/`)).json();
   let lost,body,key,uiCases=0,enumChecks=0;
   const adversarialNativeSetterCases=[];
-  async function theme(value) { if(await page.locator('.app-shell').getAttribute('data-theme')!==value)await page.locator('.theme-control').click(); }
+  async function theme(value) {
+    // Keyboard activation is independent of capture/scroll coordinates after resizing.
+    if(await page.locator('.app-shell').getAttribute('data-theme')!==value)await page.locator('.theme-control').press('Enter');
+    await page.waitForFunction(expected=>document.documentElement.dataset.theme===expected&&document.querySelector('.app-shell')?.dataset.theme===expected,value);
+  }
   for(const id of ['css-02','css-03','css-04','css-05','css-06','css-07']) {
     phase=`${id} learning/corpus`;
     await page.goto(`${base}/worlds/css`);await page.locator(`.mission-list a[href="/missions/${id}"]`).click();
