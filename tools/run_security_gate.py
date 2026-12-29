@@ -83,6 +83,7 @@ def main():
     modes.add_argument('--wave21', action='store_true')
     modes.add_argument('--http-only', action='store_true', help='Repeat only the live HTTP suites in a fresh disposable DB.')
     modes.add_argument('--javascript-only', action='store_true', help='Targeted JS phase in a fresh fully published disposable DB; does not replace the full gate.')
+    modes.add_argument('--presentation-only', action='store_true', help='Targeted presentation regression on the original six-mission disposable catalog.')
     modes.add_argument('--final-sprint', action='store_true', help='Include presentation, six-mission and available-browser checks.')
     parser.add_argument('--pilot', action='store_true', help='With --final-sprint, verify all six full learning cycles.')
     parser.add_argument('--html04', action='store_true', help='After baseline gates, publish/test HTML-04 in the disposable DB.')
@@ -126,6 +127,14 @@ def main():
                                                   stderr=subprocess.STDOUT, stdin=subprocess.DEVNULL))
             for port in (8000, 5174, 5175):
                 wait_for_health(port, children)
+            if args.presentation_only:
+                subprocess.run([python, 'manage.py', 'publish_intro_missions'], cwd=ROOT / 'backend', env=env, check=True)
+                env.update(PRESENTATION_BASE='http://127.0.0.1:5174', PRESENTATION_DISPOSABLE_GATE='1', PRESENTATION_GATE_PYTHON=python,
+                           PRESENTATION_SCREENSHOTS=str(ROOT / '.wave30-qa/final-sprint/presentation'))
+                restart_owned_backend(children, commands, handles, env)
+                subprocess.run(['node', 'tools/presentation_browser_check.mjs'], cwd=ROOT, env=env, check=True, timeout=240)
+                assert_source_private(temp)
+                return
             if args.javascript_only:
                 run_javascript_phase(python, children, commands, handles, env)
                 assert_source_private(temp)

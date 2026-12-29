@@ -28,7 +28,7 @@ function MissionIndex({ onClose }) {
           <Icon name="next" size={15}/>
         </Link>;
       })}
-    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState><FinalMissionCard onNavigate={onClose}/></>;
+    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState><FinalMissionCard onNavigate={onClose} progress={progress}/></>;
 }
 function JourneyDialog({ panel, onClose }) {
   const ref = useRef(null);

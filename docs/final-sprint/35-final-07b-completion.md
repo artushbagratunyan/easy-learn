@@ -13,7 +13,7 @@
   одной проверкой. Четыре исходника в одном bounded JSON code envelope.
 - Один Attempt и один Completion. Все28 предшествующих текущих версий
   обязательны по исходному рекурсивному графу. Старые зачёты лишь открывают вход.
-- Карточки на карте/главной и в «Все миссии», прямой маршрут final-01,
+- Карточки на карте и в «Все миссии», прямой маршрут final-01,
   возврат из уроков и финальный экран с серверным подтверждением29/29.
 - Независимые reset/preview, адресная обратная связь, последовательные hints,
   keyboard/focus/reduced motion, обе темы и responsive layout.
@@ -50,6 +50,14 @@
 Firefox внутри desktop sandbox не стартовал из-за Windows registry API
 (вне ограничения headless suite прошёл); первый общий Django вызов из корня
 нашёл0тестов и не считается gate — полный набор выполнен из backend.
+Два полных прогона остановились на обнаруженных навигационных регрессиях:
+дублирующий continue-lesson класс (исправлен отдельным final link только у07)
+и лишние progress reads, исчерпавшие неизменный120/min read budget в плотном
+presentation batch. Финальная карточка теперь использует progress вместо
+отдельного catalog fetch, разделяет готовый progress с MissionIndex и не
+дублируется на главной. Точечный `--presentation-only` с прежними assertions
+PASS: все6viewport/обе темы, touch simulation/delayed catalog/reduced motion.
+Диагностика429 сохранена; assertions и rates не ослаблялись.
 
 ## Сохранение прежнего состояния
 

@@ -3,7 +3,6 @@ import { ResourceState, EmptyState } from "../components/CatalogStates.jsx";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import WorldNetwork from "../components/WorldNetwork.jsx";
 import { Icon, Island } from "../components/Signs.jsx";
-import FinalMissionCard from '../components/FinalMissionCard.jsx';
 
 const loadWorlds = (catalog, signal) => catalog.getTracks({ signal });
 
@@ -38,6 +37,5 @@ export default function Home() {
       <ResourceState resource={resource}>{tracks => tracks.length
         ? <CourseRail tracks={tracks}/> : <EmptyState title="Миры ещё не опубликованы"/>}</ResourceState>
     </div>
-    <FinalMissionCard/>
   </div>;
 }

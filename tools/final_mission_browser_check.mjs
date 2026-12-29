@@ -36,8 +36,10 @@ try {
   const context = await browser.newContext({ viewport: { width: 1366, height: 900 }, reducedMotion: 'reduce' }), page = await context.newPage();
   page.setDefaultTimeout(15000);
   const errors = [], external = [], popups = [], downloads = [];
+  let progressReads = 0;
   page.on('pageerror', e => errors.push(e.message));
   context.on('request', r => { if (r.url().startsWith('http') && new URL(r.url()).origin !== base) external.push(r.url()); });
+  page.on('request', r => { if (new URL(r.url()).pathname === '/api/progress/') progressReads++; });
   page.on('popup', p => popups.push(p.url())); page.on('download', d => downloads.push(d.suggestedFilename()));
   await page.goto(`${base}/missions/final-01`);
   await page.getByRole('button', { name: 'Начать гостевую сессию' }).click();
@@ -114,6 +116,8 @@ try {
   await page.getByRole('heading', { name: 'Путешествие завершено' }).waitFor();
   await page.unroute('**/api/challenges/final-01/attempts/');
   assert.equal(await page.evaluate(() => document.activeElement.textContent), 'Путешествие завершено');
+  const headingBox = await page.getByRole('heading', { name: 'Путешествие завершено' }).boundingBox();
+  assert.ok(headingBox.y >= 0 && headingBox.y < 900, 'completion screen is brought into view');
   await page.screenshot({ path: `${out}/${name}-completed-1366.png`, fullPage: false });
   const after = await (await context.request.get(`${base}/api/progress/`)).json();
   assert.equal(after.missions.filter(m => m.state === 'completed').length, 29);
@@ -144,6 +148,17 @@ try {
   assert.equal((await post('final-01', '{}')).status(), 429); resetRates();
   phase = 'map/final summary'; await page.goto(`${base}/worlds`);
   await page.getByRole('link', { name: 'Открыть завершённый путеводитель', exact: false }).waitFor();
+  const readsBeforeIndex = progressReads;
+  await page.getByRole('button', { name: 'Миссии', exact: true }).click();
+  await page.getByRole('dialog').getByRole('link', { name: 'Открыть завершённый путеводитель', exact: false }).waitFor();
+  assert.ok(progressReads - readsBeforeIndex <= 2, 'final index card shares the existing progress request, including StrictMode mount');
+  await page.getByRole('dialog').getByRole('link', { name: 'Открыть завершённый путеводитель', exact: false }).click();
+  await page.getByRole('heading', { name: 'Путешествие завершено' }).waitFor();
+  assert.equal(await page.getByRole('dialog').count(), 0, 'mission index closes after final navigation');
+  await page.route('**/api/progress/', route => route.fulfill({ status: 503, contentType: 'application/json', body: '{"error":{"code":"unavailable","message":"Недоступно"}}' }));
+  await page.reload(); await page.getByText('Сервер не подтвердил сохранение.', { exact: false }).waitFor();
+  assert.equal(await page.getByRole('heading', { name: 'Путешествие завершено' }).count(), 0, 'failed fresh progress cannot authorize completion screen');
+  await page.unroute('**/api/progress/');
   assert.deepEqual(errors, []); assert.deepEqual(external, []); assert.deepEqual(popups, []); assert.deepEqual(downloads, []);
   await report({ browser: name, version: browser.version(), status: 'PASS', publication: '29/29 normal registry', oldAttempts,
     final: 'one Attempt/Completion, replay/reload/retry', layouts, themes: ['light', 'dark'], keyboard: 'PASS', security: 'PASS',
