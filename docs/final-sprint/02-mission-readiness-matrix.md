@@ -1,5 +1,10 @@
 # Матрица готовности 29 миссий
 
+**FINAL-05B — текущий срез:** approved J-A реализован. После atomic publication
+HTML7/CSS7/JS7/Python1, runtime **22/29 —75,9%**. [Report20](20-javascript-city-implementation.md)
+фиксирует фактические gates/CI/ограничения. Физическая приёмка NOT RUN.
+Следующие абзацы05-A/04 — история, а не текущие blockers начала реализации.
+
 **FINAL-05A:** runtime **16/29**, JS **1/7**. Для JS02–07 полный
 [proposal17](17-javascript-city-contract.md) и
 [threat model](../security/final-05-javascript-threat-model.md), ожидают
@@ -47,12 +52,12 @@ Runtime означает доступность в **одноразовой пр
 | css-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
 | css-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
 | javascript-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; DOM/events перенесены в будущие 06/07 |
-| javascript-02 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval языка/AST, нет runtime |
-| javascript-03 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval языка/AST, нет runtime |
-| javascript-04 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval языка/AST, нет runtime |
-| javascript-05 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval языка/AST, нет runtime |
-| javascript-06 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval virtual DOM/events вместо native origin |
-| javascript-07 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Spec | BLOCKED: approval virtual DOM/events, нет runtime |
+| javascript-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED J-A, implemented; physical QA NOT RUN |
+| javascript-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED J-A, implemented; physical QA NOT RUN |
+| javascript-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED J-A, implemented; physical QA NOT RUN |
+| javascript-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED J-A, implemented; physical QA NOT RUN |
+| javascript-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
+| javascript-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | python-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; вычисления перенесены в будущую 02 |
 | python-02 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
 | python-03 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |

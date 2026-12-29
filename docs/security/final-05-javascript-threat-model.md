@@ -1,6 +1,11 @@
 # FINAL-05A — JavaScript: проект границы доверия
 
-**PROPOSED / требуется утверждение владельца. Runtime не реализован.**
+**APPROVED COUnT на HEAD `30b96be39b93a042de932a120199dc346fdaca87`, 29.12.2026.**
+Checkpoint J-A закрыт прямым сообщением владельца, реализация05-B разрешена.
+Исторические формулировки предложения ниже сохраняют происхождение решения;
+J-B не выбран. [Implementation review](final-05-javascript-implementation-review.md)
+и [актуальный отчёт](../final-sprint/20-javascript-city-implementation.md) отделяют
+проектные требования от выполненных проверок.
 29.12.2026. Точный язык/миссии/рубрики — [контракт 17](../final-sprint/17-javascript-city-contract.md).
 Предложение J-A не ослабляет CSP/sandbox, но вводит новый доверенный parser/
 interpreter и виртуальную модель DOM/events. Именно это активирует контрольную

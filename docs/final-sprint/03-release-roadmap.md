@@ -1,5 +1,11 @@
 # Последовательность до полноценного релиза
 
+**FINAL-05B — текущий срез:** J-A APPROVED на30b96be, JS02–07 реализованы;
+после публикации22/29, JS7/7. [Report20](20-javascript-city-implementation.md)
+и security review содержат actual gates. Следующий FINAL-06 — только будущий
+план Python02–07 после отдельного задания; сейчас не начинается. Следующие
+снимки05-A/04 и старые оценки сохранены как история.
+
 **Текущий FINAL-05A:** runtime16/29 (HTML7/CSS7/JS1/Python1).
 [Контракты JS02–07](17-javascript-city-contract.md) и
 [threat model](../security/final-05-javascript-threat-model.md) готовы как

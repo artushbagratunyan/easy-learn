@@ -1,6 +1,14 @@
 # Easy Learn — последовательный план работ
 
-> **FINAL-05A — текущая контрольная точка:** по новому заданию владельца
+> **FINAL-05B — текущий этап:** COUnT явно утвердил J-A/пакет17/threat model
+> на HEAD30b96be и разрешил всю реализацию. JS02–07/v1 реализованы, js_bounded,
+> server AST/data evaluator, независимый preview/virtual DOM/events, atomic
+> publisher и C-02 JS dependencies. Feature runtime22/29, JS7/7 после публикации;
+> [точные результаты](docs/final-sprint/20-javascript-city-implementation.md).
+> Старый JS01/PK/Completion, HTML/CSS, CSP/sandbox/API сохраняются.
+> Физическая приёмка NOT RUN. FINAL-06/merge/deployment/Release не начинаются.
+
+> **FINAL-05A — историческая контрольная точка (теперь CLOSED/APPROVED):** по заданию владельца
 > выполнены независимое ревью PR44/45, локальные CSS/CI исправления и полный
 > [пакет JS02–07](docs/final-sprint/17-javascript-city-contract.md) с
 > [threat model](docs/security/final-05-javascript-threat-model.md).

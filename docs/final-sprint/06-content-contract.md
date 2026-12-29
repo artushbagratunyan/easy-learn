@@ -1,5 +1,10 @@
 # FINAL-02 — утверждённый учебный контракт 29 миссий
 
+FINAL-05B уточнение способа JS06 preview: COUnT утвердил [J-A на HEAD30b96be](17-javascript-city-contract.md)
+— виртуальные DOM/events вместо отдельного native preview origin. Цели, ID,
+prerequisites C-02 и JS01 сохраняются. Строка separate-origin в исторической
+таблице ниже — исходный проект способа, superseded утверждённым J-A.
+
 Статус: **УТВЕРЖДЕНО COUnT 28.12.2026** в Final Review & Acceptance.
 Владелец явно подтвердил C-01–C-04 в указанном объёме. Утверждение не меняет runtime, registry,
 prerequisites или версии. Источники: исторический реестр Hayk, Learning Reset,

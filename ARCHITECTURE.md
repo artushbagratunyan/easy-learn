@@ -1,9 +1,11 @@
 # Easy Learn — архитектура и логика проекта / Project Architecture
 
-> **FINAL-05A:** [bounded AST/virtual DOM proposal](docs/security/final-05-javascript-threat-model.md)
-> ожидает утверждения по контрольной точке владельца. JS02–07 не реализованы;
-> JS01 сохраняет literal-only validator, runtime16/29. Ни новый interpreter,
-> ни отдельный executable preview origin пока не добавлены. [Результаты](docs/final-sprint/18-final-05-delivery.md).
+> **FINAL-05B:** approved J-A: esprima2 server / Acorn client, bounded typed AST
+> interpretation, fixed React illustration/virtual DOM/events. Learner source
+> не становится host JavaScript/Python/DOM. Server-owned Attempt/progress API
+> прежний, новый check_type js_bounded только для JS02–07/v1. JS01 literal-only
+> неизменён. Atomic publisher даёт22/29. [Результаты](docs/final-sprint/20-javascript-city-implementation.md)
+> · [Review](docs/security/final-05-javascript-implementation-review.md).
 
 > **FINAL-04B:** CSS02–07/v1 используют tinycss2 server AST / CSS Tree client AST
 > и одинаковый finite IR. Только сервер присуждает Completion. Отдельный CSS

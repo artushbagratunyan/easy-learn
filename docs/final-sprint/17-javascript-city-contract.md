@@ -1,6 +1,14 @@
 # FINAL-05A — JavaScript City: полный пакет решения
 
-**PROPOSED, НЕ APPROVED, НЕ RUNTIME.** 29.12.2026.
+**APPROVED COUnT, 29.12.2026, на HEAD `30b96be39b93a042de932a120199dc346fdaca87`.**
+Владелец прямо закрыл checkpoint J-A и разрешил FINAL-05B, включая parser
+dependencies, js_bounded и virtual DOM/events. Дополнительные требования:
+стандартная семантика поддерживаемого JavaScript, различение unsupported/syntax,
+native oracle на доверенных fixtures, доказательство N/N+1, полный regression
+и hosted CI; без физической приёмки, Python, merge/deployment/Release.
+[Реализация и фактические результаты](20-javascript-city-implementation.md).
+Вводные формулировки «предлагается/до утверждения/не runtime» ниже описывают
+историческую поставку05-A; технические контракты JS02–07 остаются утверждёнными.
 JS01/v1, его grammar, check_type `js_greeting`, PK, Completion и зависимость
 html-01 сохраняются буквально. Runtime остаётся HTML7/CSS7/JS1/Python1 =16/29.
 Основа — [утверждённый контракт C-01/C-02](06-content-contract.md).
