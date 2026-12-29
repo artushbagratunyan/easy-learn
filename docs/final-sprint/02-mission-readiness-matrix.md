@@ -1,5 +1,19 @@
 # Матрица готовности 29 миссий
 
+**Текущий этап — FINAL-07A: контракт подготовлен, ожидает утверждения владельца.**
+База FINAL-06B `1f71d374165704b07d2e8ca457bfd1fe0fe21ba1`: hosted
+[CI52574360437](https://github.com/artushbagratunyan/easy-learn/actions/runs/52574360437)
+SUCCESS3/3. HTML/CSS/JavaScript/Python — по7/7; runtime **28/29**;
+final-01 — **0/1 runtime**, документный proposal готов.
+[Контракт FINAL-07A](33-final-07a-contract.md) ·
+[База, цепочка PR и проверки](34-final-07a-checkpoint.md).
+FINAL-07B не начат; новые validators/публикация/БД не менялись.
+Manual/physical QA07 NOT RUN. Merge/deployment/Release не выполняются.
+
+Все нижеследующие статусы прошлых этапов — исторические снимки;
+при расхождениях текущий статус выше и checkpoint34 имеют приоритет.
+
+
 **FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
 Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
 136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
@@ -80,7 +94,7 @@ Runtime означает доступность в **одноразовой пр
 | python-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
 | python-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
 | python-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| final-01 | П | — | — | — | — | — | — | — | — | BLOCKED: утверждённый контракт и четыре завершающих миссии |
+| final-01 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | FINAL-07A PROPOSED: контракт33 и документный bundle; четыре мира готовы, ожидается approval перед07B |
 
 ## Источники и различия версий
 

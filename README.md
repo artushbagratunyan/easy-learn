@@ -1,5 +1,19 @@
 # Easy Learn
 
+**Текущий этап — FINAL-07A: контракт подготовлен, ожидает утверждения владельца.**
+База FINAL-06B `1f71d374165704b07d2e8ca457bfd1fe0fe21ba1`: hosted
+[CI52574360437](https://github.com/artushbagratunyan/easy-learn/actions/runs/52574360437)
+SUCCESS3/3. HTML/CSS/JavaScript/Python — по7/7; runtime **28/29**;
+final-01 — **0/1 runtime**, документный proposal готов.
+[Контракт FINAL-07A](docs/final-sprint/33-final-07a-contract.md) ·
+[База, цепочка PR и проверки](docs/final-sprint/34-final-07a-checkpoint.md).
+FINAL-07B не начат; новые validators/публикация/БД не менялись.
+Manual/physical QA07 NOT RUN. Merge/deployment/Release не выполняются.
+
+Все нижеследующие статусы прошлых этапов — исторические снимки;
+при расхождениях текущий статус выше и checkpoint34 имеют приоритет.
+
+
 **FINAL-06B: реализация завершена; окончательная автоматизированная приёмка требует зелёного CI на последнем HEAD PR47.**
 Нормальная atomic publication в одноразовых БД подтверждает HTML7/CSS7/JavaScript7/Python7 и runtime28/29.
 136Django,93frontend,312parser,1200differential,79native fixtures; все40quota evidence включены в CI.
