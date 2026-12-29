@@ -183,7 +183,8 @@ try {
   const stale=await context.request.post(`${base}/api/challenges/css-07/attempts/`,{headers:{'X-CSRFToken':csrf,'Idempotency-Key':randomUUID()},data:{code:packets['css-07'].reference_solution,content_version:2}});
   assert.equal(stale.status(),409);
   phase='actual iframe parent/cookie/storage isolation and UI';
-  const input=page.getByRole('textbox');await input.fill(packets['css-07'].reference_solution);
+  const input=page.getByRole('textbox');lastCode=packets['css-07'].reference_solution;await input.fill(lastCode);
+  assert.equal(await input.inputValue(),lastCode);
   await page.frameLocator('.css-preview iframe').locator('.treasure-grid').waitFor();
   await context.addCookies([{name:'css_gate_canary',value:'synthetic',url:base}]);
   const isolation=await page.frameLocator('.css-preview iframe').locator('body').evaluate(()=>{
@@ -196,7 +197,11 @@ try {
   for(const [width,height] of [[1366,900],[390,844],[320,640],[390,460]]) {
     await page.setViewportSize({width,height});
     for(const t of ['light','dark']) {
+      phase=`UI ${width}x${height}/${t}`;
       await theme(t);await page.getByLabel('Ширина CSS-preview',{exact:true}).selectOption('auto');
+      // Off-screen opaque frames can defer navigation/paint on headless Chromium.
+      // Expose the frame before waiting for its newly themed document.
+      await page.locator('.css-preview iframe').scrollIntoViewIfNeeded();
       await page.frameLocator('.css-preview iframe').locator(rootSelector('css-07',referenceIR('css-07'),t)).waitFor();
       await input.focus();await page.keyboard.press('Tab');const check=page.getByRole('button',{name:'Проверить решение',exact:true});
       assert.ok(await check.evaluate(el=>el===document.activeElement));await check.scrollIntoViewIfNeeded();const rect=await check.boundingBox();assert.ok(rect.y>=0&&rect.y+rect.height<=height+1);
@@ -251,6 +256,8 @@ try {
     try {
       const actual=await observedPage.getByRole('textbox').inputValue();
       diagnostics={inputPreserved:actual===lastCode,actualLength:actual.length,expectedLength:lastCode?.length,
+        themes:await observedPage.evaluate(()=>({document:document.documentElement.dataset.theme,app:document.querySelector('.app-shell')?.dataset.theme,
+          fixedRoot:document.querySelector('.css-preview iframe')?.getAttribute('srcdoc')?.match(/<div class="css-preview-root"[^>]*>/)?.[0]})),
         previewText:await observedPage.locator('.css-preview').innerText()};
       await observedPage.screenshot({path:`${out}/${name}-failure.png`,fullPage:true});
     } catch {}
