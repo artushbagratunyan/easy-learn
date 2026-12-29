@@ -192,3 +192,26 @@ uses explicit allowlists; validation rules and hidden tests stay private.
 Health and the five read-only catalog endpoints are implemented in Wave 1.
 CSRF bootstrap and html-01 checking are implemented; Wave 3.0 adds versioned fragment checking. Team approval is recorded separately and must not
 be inferred from this document or from successful builds.
+
+
+## FINAL-07B — approved final-01/v1 extension
+
+Final mission is cross-track, lesson/track=null,order29,related_tracks=all four
+worlds, check_type=final_composite. Prerequisites are the four concluding07
+missions; the existing recursive graph requires all28current completions.
+POST /api/challenges/final-01/attempts/ keeps the exact existing fields
+{content_version:1,code:string} and Idempotency-Key. code is a JSON string with
+exactly four nonempty string properties html/css/javascript/python. Duplicate
+or additional keys and malformed/nonstring data fail validation. Client passed,
+preview state, rewards and actor IDs are never accepted. Aggregate code32KiB,
+body64KiB, JS/Python each8KiB; existing tighter guards plus overall500ms apply.
+
+One Attempt and one Completion, only when all four existing07rubrics pass.
+Feedback criteria are envelope/limit or a language prefix plus the original
+criterion (for example python.cases); at most one safe error per part.
+world_progress is explicitly {track:null,completed:0|1,published_total:1,
+next_mission_id:null} only for final-01. Old28response schemas remain unchanged.
+GET progress retains four worlds and adds final-01 in the missions array, not
+a fifth world. Fresh GET current completions authorize the29/29 screen; replay
+is an immutable historical response, not fresh unlock evidence. Final catalog
+publication is explicit/atomic and does not alter old PK/version/progress.

@@ -1,5 +1,15 @@
 # Безопасность Easy Learn
 
+**Текущий security snapshot — FINAL-07B.** Контракт33 утверждён владельцем на
+ e4cc25c/PR48. Реализована композиция четырёх существующих07validators и
+ независимых preview; численные caps/CSP/sandbox/CSRF/Origin/rates/ownership
+ не ослаблены. [Scoped self-review](docs/security/final-07-implementation-review.md)
+ и [фактический gate report35](docs/final-sprint/35-final-07b-completion.md)
+ имеют приоритет над историческими proposal/status ниже. Это не независимый
+ аудит или production acceptance. Хостинг/домен/PostgreSQL/production явно
+ отложены владельцем; работа над ними не начинается.
+
+
 **FINAL-06A — proposal, не разрешение нового runtime.**
 [P-A threat model](docs/security/final-06-python-threat-model.md) задаёт
 pre-parse/AST/type/loop/fuel/call/heap/output limits и parser supply-chain gate.

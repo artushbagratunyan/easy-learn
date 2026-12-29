@@ -1,0 +1,10 @@
+.final-mission-card{max-width:960px;margin:32px auto;padding:24px;position:relative;z-index:1}
+.final-mission-card h2{margin:12px 0}.final-workspace{display:grid;gap:24px;min-width:0}
+.final-workspace>.learning-panel{padding:24px;min-width:0}.final-part{scroll-margin-top:100px}
+.final-part-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px}
+.final-part-grid>div{min-width:0}.final-part-preview{overflow:hidden}
+.final-workspace .code-editor{max-width:100%}.final-workspace pre{overflow:auto;max-width:100%}
+.journey-complete{border:2px solid var(--accent,#758a83)}.journey-complete h2{scroll-margin-top:100px}.journey-complete h2:focus{outline:2px solid currentColor;outline-offset:5px}
+.final-part .continue-lesson{display:inline-block;margin:12px}
+.final-workspace .workspace-jump{flex-wrap:wrap}.final-check{scroll-margin-top:100px}
+@media(max-width:900px){.final-part-grid{grid-template-columns:minmax(0,1fr)}.final-workspace>.learning-panel{padding:16px}}

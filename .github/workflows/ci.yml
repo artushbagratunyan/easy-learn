@@ -2,7 +2,7 @@ name: Foundation CI
 
 on:
   pull_request:
-    branches: [dev, main, feature/final-sprint-04, feature/independent-remediation, feature/final-sprint-05]
+    branches: [dev, main, feature/final-sprint-04, feature/independent-remediation, feature/final-sprint-05, feature/final-sprint-06]
   push:
     branches: [dev, main]
 
@@ -86,5 +86,6 @@ jobs:
         working-directory: frontend
       - run: python tools/run_security_gate.py --final-sprint --pilot --html-island --css-kingdom --javascript-city
       - run: python tools/run_python_browser_gate.py --browser chromium
+      - run: python tools/run_python_browser_gate.py --browser chromium --final-mission
       - run: python tools/check_python_all_quotas.py
       - run: node tools/python_runtime_browser_resources.mjs

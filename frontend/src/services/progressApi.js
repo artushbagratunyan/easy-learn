@@ -88,7 +88,9 @@ export async function submitAttempt(submission, opts = {}) {
   });
   if (v.passed === (feedback.length > 0) || (v.passed ? !object(v.completion) || !uuid(v.completion.id) || typeof v.completion.created !== 'boolean' : v.completion !== null)) invalid();
   const w = v.world_progress;
-  if (!object(w) || !isTrackSlug(w.track) || !submission.missionId.startsWith(`${w.track}-`) || !count(w.completed) ||
+  const final = submission.missionId === 'final-01';
+  if (!object(w) || (final ? w.track !== null || w.published_total !== 1 || ![0, 1].includes(w.completed) || w.next_mission_id !== null :
+      !isTrackSlug(w.track) || !submission.missionId.startsWith(`${w.track}-`)) || !count(w.completed) ||
       !count(w.published_total) || w.completed > w.published_total ||
       !(w.next_mission_id === null || isMissionId(w.next_mission_id) && w.next_mission_id.startsWith(`${w.track}-`) && w.next_mission_id !== submission.missionId)) invalid();
   return { mission_id: v.mission_id, content_version: v.content_version, passed: v.passed, feedback,

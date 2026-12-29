@@ -18,6 +18,7 @@ import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
 import CssPreview from '../components/CssPreview.jsx';
+import FinalWorkspace from '../components/FinalWorkspace.jsx';
 const JsPreview = lazy(() => import('../components/JsPreview.jsx'));
 const PythonPreview = lazy(() => import('../components/PythonPreview.jsx'));
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
@@ -217,6 +218,7 @@ function MissionWorkspace({ mission, progress }) {
         </Link> : next && nextAvailable && <Link className="button button-primary" to={`/missions/${next}`}
           state={returnMission ? { returnMission } : null}>Следующая доступная миссия →</Link>}
         <Link className="continue-lesson" to={`/worlds/${mission.track}/lessons/${mission.lesson}`}>Продолжить обучение →</Link>
+        {mission.id.endsWith('-07') && <Link className="button button-quiet final-mission-link" to="/missions/final-01">К финальной миссии →</Link>}
       </div>}
       {mission.track === "html" ? <>
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
@@ -260,7 +262,7 @@ export function MissionContent({ mission }) {
     {!support && <p className="stage-note">Для этого типа задания редактор и проверка пока недоступны.</p>}
     {mission.related_tracks && <nav className="related-worlds" aria-label="Связанные миры">{mission.related_tracks.map((slug) =>
       <Link key={slug} to={`/worlds/${slug}`}>{worlds.find((w) => w.slug === slug).title}</Link>)}</nav>}
-    {support?.layout === "first_words" ? <div className="first-words-path">
+    {support?.layout === 'final_portfolio' && !blocked ? <FinalWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /> : support?.layout === "first_words" ? <div className="first-words-path">
       <FirstWordsTheory />
       <div className="mission-workspace starter-workspace"><MissionWorkspace key={`${mission.id}:${mission.content_version}`} mission={mission} progress={progress} /></div>
       <details className="learning-panel mission-notes"><summary>Подробнее о задании</summary>

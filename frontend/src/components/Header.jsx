@@ -7,6 +7,7 @@ import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import { useCatalog } from "../app/CatalogProvider.jsx";
 import { useProgress } from "../hooks/useProgress.js";
 import { ResourceState, EmptyState } from "./CatalogStates.jsx";
+import FinalMissionCard from './FinalMissionCard.jsx';
 
 async function loadIndex(catalog, signal) {
   const tracks = await catalog.getTracks({ signal });
@@ -16,7 +17,7 @@ function MissionIndex({ onClose }) {
   const resource = useCatalogResource("index", loadIndex);
   const { catalog } = useCatalog();
   const progress = useProgress(catalog.source !== "fixtures");
-  return <ResourceState resource={resource}>{tracks => tracks.some(t => t.missions.length)
+  return <><ResourceState resource={resource}>{tracks => tracks.some(t => t.missions.length)
     ? tracks.filter(track => track.missions.length).map(track => <section key={track.slug} className={'index-group theme-' + track.slug}>
       <h3><Island slug={track.slug}/>{track.name}</h3>
       {track.missions.map(m => {
@@ -27,7 +28,7 @@ function MissionIndex({ onClose }) {
           <Icon name="next" size={15}/>
         </Link>;
       })}
-    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState>;
+    </section>) : <EmptyState title="Миссии ещё не опубликованы"/>}</ResourceState><FinalMissionCard onNavigate={onClose} progress={progress}/></>;
 }
 function JourneyDialog({ panel, onClose }) {
   const ref = useRef(null);

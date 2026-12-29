@@ -8,7 +8,7 @@ function highlight(code) {
   });
 }
 
-export default function CodeEditor({ value, onChange, sizing, firstWords = false, language = "HTML", filename = "index.html", maxBytes = MAX_CODE_BYTES }) {
+export default function CodeEditor({ value, onChange, sizing, firstWords = false, language = "HTML", filename = "index.html", maxBytes = MAX_CODE_BYTES, helpId = 'editor-help' }) {
   const mirror = useRef(null);
   const lines = useRef(null);
   const bytes = byteLength(value);
@@ -39,11 +39,11 @@ export default function CodeEditor({ value, onChange, sizing, firstWords = false
       <pre className="editor-lines" aria-hidden="true" ref={lines}>{Array.from({ length: count }, (_, i) => `${i + 1}\n`)}</pre>
       <div className="editor-input-wrap" ref={inputWrap}>
         <pre className="editor-highlight" aria-hidden="true" ref={mirror}><code>{language === "HTML" ? highlight(value) : value}{"\n"}</code></pre>
-        <textarea aria-label={`${language}-код решения`} aria-describedby="editor-help" value={value} onChange={(event) => onChange(event.target.value)}
+        <textarea aria-label={`${language}-код решения`} aria-describedby={helpId} value={value} onChange={(event) => onChange(event.target.value)}
           onScroll={syncScroll} wrap={sizing ? "soft" : "off"} spellCheck="false" autoCapitalize="off" autoComplete="off" autoCorrect="off" />
       </div>
     </div>
-    <p id="editor-help" className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : `Пишите ${language} здесь. Tab переводит фокус к следующему элементу.`}</p>
+    <p id={helpId} className={`editor-help${sizing ? " editor-help-compact" : ""}`}>{firstWords ? "Меняй буквы внутри < >. Текст приветствия оставь. Tab переводит фокус к кнопке проверки." : `Пишите ${language} здесь. Tab переводит фокус к следующему элементу.`}</p>
     {bytes > maxBytes && <p className="editor-limit" role="alert">{maxBytes === MAX_CODE_BYTES ? 'Код превышает лимит 32 КБ. Сократите его перед проверкой.' : 'Код превышает лимит учебной среды 8192 байта. Сократите решение.'}</p>}
   </>;
 }

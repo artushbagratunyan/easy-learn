@@ -70,6 +70,12 @@ const INTRO_MISSIONS = {
 };
 
 export function missionCapability(mission) {
+  if (mission.id === 'final-01' && mission.track === null && mission.content_version === 1 && mission.check_type === 'final_composite') {
+    const criteria = ['envelope', 'limit', ...['html', 'css', 'javascript', 'python'].flatMap(track =>
+      missionCapability({ id: `${track}-07`, track, content_version: 1,
+        check_type: ({ html: 'html_structure', css: 'css_structure', javascript: 'js_bounded', python: 'python_bounded' })[track] }).criteria.map(c => `${track}.${c}`))];
+    return { version: 1, checkType: 'final_composite', criteria, layout: 'final_portfolio' };
+  }
   if(mission.track==='python'&&mission.content_version===1&&mission.check_type==='python_bounded'&&Object.hasOwn(pythonManifest,mission.id)){
     const p=pythonManifest[mission.id];return {version:1,checkType:'python_bounded',language:'Python',filename:'mission.py',previewProfile:'python_bounded_v1',
       criteria:p.criteria,introduction:p.title,codeTitle:p.title,previewTitle:'Твоя учебная модель Python',editor:{minRows:8,maxRows:24},

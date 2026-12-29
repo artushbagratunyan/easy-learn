@@ -10,6 +10,7 @@ from .html_completion_check import check_card, check_landmarks, check_document
 from .css_check import check_css_mission
 from .js_check import check_js_mission
 from .python_check import check_python_mission
+from .final_check import check_final
 
 
 @dataclass(frozen=True)
@@ -25,6 +26,7 @@ PYTHON_VALIDATORS = {
 }
 
 VALIDATORS = {
+    ('final-01', 1): MissionValidator('final_composite', check_final),
     **PYTHON_VALIDATORS,
     **{(f'javascript-0{n}', 1): MissionValidator('js_bounded', partial(check_js_mission, f'javascript-0{n}')) for n in range(2, 8)},
     **{(f'css-0{n}', 1): MissionValidator('css_structure', partial(check_css_mission, f'css-0{n}')) for n in range(2, 8)},
