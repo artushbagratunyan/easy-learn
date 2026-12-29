@@ -1,5 +1,23 @@
 # Easy Learn — последовательный план работ
 
+> **FINAL-04B (текущий этап):** весь пакет 04A на HEAD16aa445 APPROVED.
+> CSS-02–07 реализованы в feature/final-sprint-04 / PR #44; после
+> publish_css_kingdom runtime16/29, CSS7/7 и HTML7/7.
+> [Evidence/report13](docs/final-sprint/13-css-kingdom-implementation.md).
+> CSS01/v1 и старый прогресс сохранены. Ручная QA NOT RUN (owner-deferred);
+> повторно не запрашивается. Опубликованные rubric/reference не секретны.
+> Merge/release/deployment и FINAL-05 не начинаются. Ниже — история 04A.
+
+
+> **FINAL-04A (текущая документационная работа):** [CSS-02–07 contract и таблица
+> одного утверждения](docs/final-sprint/11-css-kingdom-contract.md),
+> [threat model](docs/security/final-04-css-threat-model.md),
+> [план FINAL-04B](docs/final-sprint/12-css-implementation-plan.md).
+> Точные рубрики/preview пока PROPOSED; runtime 10/29, CSS 1/7. CSS01/v1,
+> старые Completion и код приложения неизменны. Не реализовывать/не публиковать
+> 02–07 до утверждения COUnT. Ручные проверки текущей фазы NOT RUN
+> (owner-deferred); не запрашивать повторно. FINAL-05 не начинается.
+
 > **HTML ISLAND MILESTONE — 28.12.2026 (текущий внутренний срез):**
 > FINAL-01/02/03 интегрированы в `dev`; FINAL-03 — через merge-коммит
 > `ce4a19e1a1279dfd025a46b58947947ce48208ed` (PR #42).

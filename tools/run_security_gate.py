@@ -54,7 +54,9 @@ def main():
     parser.add_argument('--pilot', action='store_true', help='With --final-sprint, verify all six full learning cycles.')
     parser.add_argument('--html04', action='store_true', help='After baseline gates, publish/test HTML-04 in the disposable DB.')
     parser.add_argument('--html-island', action='store_true', help='Include HTML-04 and the full approved 7/7 HTML path, catalog 10/29.')
+    parser.add_argument('--css-kingdom', action='store_true', help='After full HTML gates, publish/test CSS7/7 and catalog16/29.')
     args = parser.parse_args()
+    args.html_island = args.html_island or args.css_kingdom
     args.html04 = args.html04 or args.html_island
     if args.pilot and not args.final_sprint:
         parser.error('--pilot requires --final-sprint')
@@ -160,10 +162,30 @@ def main():
                             completion_failures.append(browser_name)
                     if completion_failures:
                         raise RuntimeError('HTML completion browser checks failed: ' + ', '.join(completion_failures))
+                if args.css_kingdom:
+                    subprocess.run([python, 'tools/build_css_corpus.py', '--check'], cwd=ROOT, env=env, check=True)
+                    subprocess.run(['node', 'tools/sync_css_manifest.mjs', '--check'], cwd=ROOT, env=env, check=True)
+                    subprocess.run([python, 'tools/check_css_parity.py'], cwd=ROOT, env=env, check=True, timeout=120)
+                    subprocess.run([python, 'manage.py', 'publish_css_kingdom', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+                    subprocess.run([python, 'manage.py', 'publish_css_kingdom'], cwd=ROOT / 'backend', env=env, check=True)
+                    for command in ('seed_learning_catalog', 'publish_wave31', 'publish_html_island', 'publish_intro_missions', 'publish_css_kingdom'):
+                        subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+                    env['CSS_DISPOSABLE_GATE'] = '1'
+                    env['CSS_GATE_PYTHON'] = python
+                    failures = []
+                    for browser_name in ('chromium', 'firefox', 'edge'):
+                        subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                        restart_owned_backend(children, commands, handles, env)
+                        env['FINAL_SPRINT_BROWSER'] = browser_name
+                        result = subprocess.run(['node', 'tools/css_kingdom_browser_check.mjs'], cwd=ROOT, env=env, timeout=480)
+                        if result.returncode:
+                            failures.append(browser_name)
+                    if failures:
+                        raise RuntimeError('CSS Kingdom browser checks failed: ' + ', '.join(failures))
             for file in Path(temp).iterdir():
                 if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
                     if any(marker in file.read_bytes() for marker in
-                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel')):
+                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel', b'final04-css-source-sentinel')):
                         raise AssertionError('Learner source marker persisted in disposable database or server log.')
             print('PASS synthetic learner code absent from disposable SQLite and server logs')
         finally:

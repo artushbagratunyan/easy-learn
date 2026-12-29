@@ -1,5 +1,14 @@
 # Easy Learn — архитектура и логика проекта / Project Architecture
 
+> **FINAL-04B:** CSS02–07/v1 используют tinycss2 server AST / CSS Tree client AST
+> и одинаковый finite IR. Только сервер присуждает Completion. Отдельный CSS
+> preview выбирает enum attrs и fixed developer HTML/stylesheet; SHA-256/native
+> Web Crypto и hash-only CSP, empty sandbox, без raw CSS/URL в DOM/CSSOM.
+> HTML CSP/introCSS01 не изменены. publish_css_kingdom атомарен/dry-run,
+> повторные intro-команды сохраняют полный CSS lesson и старые PK/progress.
+> [Implementation report](docs/final-sprint/13-css-kingdom-implementation.md).
+
+
 > **FINAL-03 / HTML-05–07:** отдельные strict fragment validators для карточки
 > и landmarks; отдельный strict document validator для HTML-07. Typed tokenizer
 > на клиенте строит ограниченное дерево, затем синтезирует только attribute-free

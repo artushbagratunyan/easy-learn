@@ -1,5 +1,6 @@
 // Explicit client support, mirrored by trusted backend registrations. Future
 // missions need their own entry and a reviewed validator before publication.
+import { cssProfile } from './cssIR.js';
 const HTML_MISSIONS = {
   'html-05': {
     version: 1, checkType: 'html_structure', previewProfile: 'grouping', criteria: ['syntax', 'grouping', 'text'],
@@ -68,6 +69,13 @@ const INTRO_MISSIONS = {
 
 export function missionCapability(mission) {
   if (mission.track === "html") return htmlCapability(mission);
+  if (mission.track === 'css' && mission.check_type === 'css_structure') {
+    const p = cssProfile(mission.id, mission.content_version);
+    return p ? { version: 1, checkType: 'css_structure', language: 'CSS', filename: 'mission.css',
+      previewProfile: 'css_finite_v1', criteria: p.criteria, introduction: p.introduction,
+      codeTitle: p.title, previewTitle: 'Твоя схема CSS', editor: p.editor,
+      sceneInitial: p.scene.initial, sceneSuccess: p.scene.success, successText: p.scene.success } : null;
+  }
   const support = INTRO_MISSIONS[mission.id];
   return mission.id === `${mission.track}-01` && support?.version === mission.content_version && support.checkType === mission.check_type ? support : null;
 }

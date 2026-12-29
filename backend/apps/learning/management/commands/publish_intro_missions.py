@@ -39,8 +39,14 @@ class Command(BaseCommand):
         for payload in payloads:
             m = payload['mission']
             track = Track.objects.get(slug=m['track'], is_published=True)
+            content = payload['lessonContent']
+            if m['id'] == 'css-01':
+                from ...css_content import complete_css_lesson
+                existing = Lesson.objects.filter(slug=m['lesson']).first()
+                if existing and existing.content != content and existing.content == complete_css_lesson(content):
+                    content = existing.content
             lesson = seed_record(Lesson, 'slug', m['lesson'], dict(track=track, title=payload['lessonTitle'],
-                objective=m['objective'], content=payload['lessonContent'], order=1))
+                objective=m['objective'], content=content, order=1))
             challenge = seed_record(Challenge, 'mission_id', m['id'], dict(lesson=lesson, **{k: m[k] for k in PUBLIC_FIELDS}))
             actual = set(challenge.prerequisites.values_list('mission_id', flat=True))
             expected = set(m['prerequisites'])

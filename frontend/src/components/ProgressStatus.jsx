@@ -3,7 +3,7 @@ import { isMissionId } from "../services/catalogSchema.js";
 import { progressMessage } from "../services/progressApi.js";
 
 const titles = { "html-01": "Первые слова", "html-02": "Название острова", 'html-03': 'Снаряжение', 'html-04': 'Путеводитель',
-  'html-05': 'Карточка исследователя', 'html-06': 'Семантический маяк', 'html-07': 'База исследователя' };
+  'html-05': 'Карточка исследователя', 'html-06': 'Семантический маяк', 'html-07': 'База исследователя', 'css-01': 'Цвет портала', 'css-02': 'Контуры острова', 'css-03': 'Карточки команды', 'css-04': 'Типографика карты', 'css-05': 'Гибкая команда', 'css-06': 'Сетка сокровищ', 'css-07': 'Остров на телефоне' };
 
 function firstStep(mission, entry, progress) {
   const entries = progress.data?.missions || [];

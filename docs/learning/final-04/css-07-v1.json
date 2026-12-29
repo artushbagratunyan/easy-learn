@@ -1,0 +1,356 @@
+{
+  "schema_version": "easy-learn/css-content-security-contract/1",
+  "approval_status": "APPROVED_BY_OWNER_AT_16aa445",
+  "runtime_status": "IMPLEMENTED_REQUIRES_EXPLICIT_PUBLICATION",
+  "mission": {
+    "id": "css-07",
+    "track": "css",
+    "lesson": "css-foundations",
+    "title": "Остров на телефоне",
+    "objective": "Изменять знакомую сетку при узком viewport с одним media query.",
+    "description": "Одна задача CSS Kingdom на фиксированном игровом шаблоне.",
+    "instructions": "Сохрани базовую .treasure-grid: display grid, три колонки repeat(3, 1fr), gap 12px. В единственном @media (max-width: 600px) после базового правила поменяй только grid-template-columns на repeat(1, 1fr). При ширине 600px и меньше нужна одна колонка, при 601px и больше — три.",
+    "explanation": "Media query применяет правила только при подходящей ширине области просмотра. @media (max-width: 600px) действует при ширине не больше 600 CSS-пикселей, включая ровно 600. Внутри пишется обычное правило знакомого класса. Сначала задаётся широкая сетка, затем узкое исключение. Меняется viewport iframe, а не ширина физического экрана. Новая тема — только это условие; Grid, gap и текст уже знакомы.",
+    "starter_code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(2, 1fr); }\n}",
+    "hints": [
+      "Базовое правило остаётся широким вариантом; исключение пишется после него.",
+      "max-width включает указанную границу и все меньшие ширины.",
+      "Внутри @media выбирается тот же класс, но меняется только число колонок. Не копируй остальные свойства."
+    ],
+    "expected_behavior": "При viewport 320/390/600px — одна колонка и шесть рядов; при 601/768/1024px — три колонки и два ряда. Порядок 1–6 и gap 12px сохраняются.",
+    "check_type": "css_structure",
+    "public_criteria": [
+      "Одно базовое правило и одно следующее @media (max-width: 600px) с одним правилом того же класса; в media — только grid-template-columns.",
+      "Сохрани базовую .treasure-grid: display grid, три колонки repeat(3, 1fr), gap 12px. В единственном @media (max-width: 600px) после базового правила поменяй только grid-template-columns на repeat(1, 1fr). При ширине 600px и меньше нужна одна колонка, при 601px и больше — три.",
+      "Все свойства должны присутствовать ровно один раз; комментарии, порядок свойств и конечная точка с запятой не влияют на результат."
+    ],
+    "order": 7,
+    "difficulty": "advanced",
+    "content_version": 1,
+    "prerequisites": [
+      "css-04",
+      "css-05",
+      "css-06"
+    ]
+  },
+  "lessonTitle": "Первые стили",
+  "lessonContent": "Глава CSS-07. Остров на телефоне\n\nMedia query применяет правила только при подходящей ширине области просмотра. @media (max-width: 600px) действует при ширине не больше 600 CSS-пикселей, включая ровно 600. Внутри пишется обычное правило знакомого класса. Сначала задаётся широкая сетка, затем узкое исключение. Меняется viewport iframe, а не ширина физического экрана. Новая тема — только это условие; Grid, gap и текст уже знакомы.",
+  "fixed_html": {
+    "id": "css-07-fixture-v1",
+    "source": "<div class=\"treasure-grid\"><div class=\"treasure\">1</div><div class=\"treasure\">2</div><div class=\"treasure\">3</div><div class=\"treasure\">4</div><div class=\"treasure\">5</div><div class=\"treasure\">6</div></div>",
+    "editable": false,
+    "ownership": "Оригинальный учебный шаблон Easy Learn, подготовленный для этого контракта; без стороннего задания, текста или нового asset."
+  },
+  "reference_solution": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+  "private_criteria": {
+    "parser_profile": "css-07-v1",
+    "required_base_selector": ".treasure-grid",
+    "required_base_declarations": {
+      "display": "grid",
+      "grid-template-columns": "repeat(3,1fr)",
+      "gap": "12px"
+    },
+    "media": {
+      "condition": "max-width:600px",
+      "selector": ".treasure-grid",
+      "required_declarations": {
+        "grid-template-columns": "repeat(1,1fr)"
+      }
+    },
+    "complete_exact_ir": true,
+    "grading": "Server AST -> canonical finite IR -> exact target equality. Browser/computed-style data from client is never evidence.",
+    "feedback_criteria": [
+      "syntax",
+      "complexity",
+      "selector",
+      "properties",
+      "grid",
+      "gap",
+      "media"
+    ]
+  },
+  "grammar": {
+    "selectors": [
+      ".treasure-grid"
+    ],
+    "rule_count": 2,
+    "top_level_media_count": 1,
+    "base_properties": {
+      "display": {
+        "value_grammar": "keyword",
+        "canonical_values": [
+          "block",
+          "grid"
+        ]
+      },
+      "grid-template-columns": {
+        "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+        "canonical_values": [
+          "repeat(2,1fr)",
+          "repeat(3,1fr)"
+        ]
+      },
+      "gap": {
+        "value_grammar": "px_number_or_zero",
+        "canonical_values": [
+          "0",
+          "8px",
+          "12px"
+        ]
+      }
+    },
+    "aliases": {},
+    "media_properties": {
+      "grid-template-columns": {
+        "value_grammar": "repeat_equal_fr_or_explicit_equal_fr",
+        "canonical_values": [
+          "repeat(1,1fr)",
+          "repeat(2,1fr)"
+        ]
+      }
+    },
+    "common_policy": "../../final-sprint/11-css-kingdom-contract.md#общая-грамматика-v1"
+  },
+  "preview": {
+    "profile": "css-07-finite-preview-v1",
+    "kind": "fixed_html_plus_platform_enum_stylesheet",
+    "learner_css_in_dom": false,
+    "editable_html": false,
+    "stylesheet_css": "html{color-scheme:light}body{margin:0;background:#f4faf8;color:#183943;font-family:system-ui,sans-serif;font-size:14px;line-height:1.5}\n.css-preview-root{box-sizing:border-box;width:100%;min-height:160px;padding:8px;overflow-wrap:anywhere}\n.css-preview-root[data-theme=\"dark\"]{background:#132a35;color:#f5f3ff}\n.css-preview-root h2{font-size:18px;line-height:1.5;font-weight:600;margin:0 0 8px}\n.css-preview-root p{margin:0 0 8px}\n.css-preview-root .treasure-grid{width:100%;max-width:480px}.css-preview-root .treasure{box-sizing:border-box;min-width:0;min-height:56px;padding:8px;background:#ede9fe;color:#1f2937;text-align:center}\n.css-preview-root[data-v-display=\"0\"] .treasure-grid{display:block;}\n.css-preview-root[data-v-display=\"1\"] .treasure-grid{display:grid;}\n.css-preview-root[data-v-gap=\"0\"] .treasure-grid{gap:0;}\n.css-preview-root[data-v-gap=\"1\"] .treasure-grid{gap:8px;}\n.css-preview-root[data-v-gap=\"2\"] .treasure-grid{gap:12px;}\n.css-preview-root[data-v-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n.css-preview-root[data-v-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(3,1fr);}\n@media (max-width:600px){\n.css-preview-root[data-m-grid-template-columns=\"0\"] .treasure-grid{grid-template-columns:repeat(1,1fr);}\n.css-preview-root[data-m-grid-template-columns=\"1\"] .treasure-grid{grid-template-columns:repeat(2,1fr);}\n}\n",
+    "stylesheet_sha256_base64": "2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM=",
+    "wrapper_class": "css-preview-root",
+    "wrapper_theme_attribute": "data-theme: light|dark",
+    "state_attributes": {
+      "data-v-display": {
+        "0": "block",
+        "1": "grid"
+      },
+      "data-v-grid-template-columns": {
+        "0": "repeat(2,1fr)",
+        "1": "repeat(3,1fr)"
+      },
+      "data-v-gap": {
+        "0": "0",
+        "1": "8px",
+        "2": "12px"
+      }
+    },
+    "media_state_attributes": {
+      "data-m-grid-template-columns": {
+        "0": "repeat(1,1fr)",
+        "1": "repeat(2,1fr)"
+      }
+    },
+    "sandbox": "",
+    "referrer_policy": "no-referrer",
+    "csp": "default-src 'none'; script-src 'none'; style-src 'sha256-2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM='; style-src-elem 'sha256-2OGYhW2G4SQWXICaruiZOosNVaXZjaFTWFzm26os1aM='; style-src-attr 'none'; img-src 'none'; font-src 'none'; connect-src 'none'; media-src 'none'; object-src 'none'; frame-src 'none'; worker-src 'none'; manifest-src 'none'; form-action 'none'; base-uri 'none'",
+    "invalid_source": "Static placeholder; never render any unparsed source. Complete safe-but-wrong IR may render without success.",
+    "actual_width_label": true,
+    "confirms_completion": false,
+    "minimum_viewport_width_px": 240,
+    "viewport_height_px": 440,
+    "below_minimum_width": "Text description and actual-width label, no scaled fake live preview."
+  },
+  "visual_assertions": {
+    "viewports_px": [
+      320,
+      390,
+      600,
+      601,
+      768,
+      1024
+    ],
+    "columns": [
+      1,
+      1,
+      1,
+      3,
+      3,
+      3
+    ],
+    "rows": [
+      6,
+      6,
+      6,
+      2,
+      2,
+      2
+    ],
+    "gap_px": 12,
+    "no_horizontal_overflow": true,
+    "equal_width_tolerance_px": 1
+  },
+  "accessibility": {
+    "fixed_text_and_order": true,
+    "contrast": "Тёмный текст #1f2937 на фиксированных карточках #ffffff/#ede9fe; темы и контраст проверяются до runtime acceptance.",
+    "controls": "Редактор -> Tab -> Проверить; iframe не перехватывает Tab. Подпись ограниченного preview, ошибки текстом, progressive hints.",
+    "mobile": "320/390px; единая прокрутка страницы, отдельная прокрутка кода по необходимости, без внутренней прокрутки панели задания; кнопка достижима при уменьшении высоты viewport.",
+    "editor_rows": [
+      9,
+      20
+    ],
+    "dark_light": true,
+    "reduced_motion": "Никаких анимаций в fixture; платформа уважает prefers-reduced-motion.",
+    "human_status": "NOT RUN (owner-deferred); не запрашивать повторно в текущей фазе."
+  },
+  "test_cases": {
+    "status": "SPECIFIED_NOT_EXECUTED_AS_RUNTIME",
+    "positive": [
+      {
+        "id": "P01-reference",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P02-whitespace-comments",
+        "code": "/* учебный пример */\n.treasure-grid {\n  display :  grid; /* ok */\n  grid-template-columns :  repeat(3,1fr); /* ok */\n  gap :  12px; /* ok */\n}\n@media (max-width :  600px) {\n  .treasure-grid { grid-template-columns :  repeat(1, 1fr); /* ok */ }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P03-property-order",
+        "code": ".treasure-grid {\n  gap: 12px;\n  grid-template-columns: repeat(3,1fr);\n  display: grid;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P04-last-semicolon-optional",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P05-ascii-property-keyword-unit-case",
+        "code": ".treasure-grid {\n  DISPLAY: GRID;\n  GRID-TEMPLATE-COLUMNS: REPEAT(3,1FR);\n  GAP: 12PX;\n}\n@MEDIA (MAX-WIDTH: 600PX) {\n  .treasure-grid { GRID-TEMPLATE-COLUMNS: REPEAT(1, 1FR); }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      },
+      {
+        "id": "P06-explicit-tracks",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: 1fr 1fr 1fr;\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: 1fr; }\n}",
+        "expected_passed": true,
+        "expected_preview": "render"
+      }
+    ],
+    "negative": [
+      {
+        "id": "N01-starter",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(2, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "render",
+        "criterion": "media"
+      },
+      {
+        "id": "N02-selector",
+        "code": ".other {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N03-missing-property",
+        "code": ".treasure-grid {\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N04-duplicate-property",
+        "code": ".treasure-grid {\n  display: grid; display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N05-unknown-property",
+        "code": ".treasure-grid { position: fixed;\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "properties"
+      },
+      {
+        "id": "N06-important",
+        "code": ".treasure-grid {\n  display: grid !important;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N07-extra-rule",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}\n.other { display: block; }",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "complexity"
+      },
+      {
+        "id": "N08-unclosed-block",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "syntax"
+      },
+      {
+        "id": "N09-selector-list",
+        "code": ".treasure-grid, body {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "selector"
+      },
+      {
+        "id": "N10-media-boundary",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 599px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "media"
+      },
+      {
+        "id": "N11-media-absent",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "media"
+      },
+      {
+        "id": "N12-media-first",
+        "code": "@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}\n.treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "media"
+      },
+      {
+        "id": "N13-nested-media",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) { @media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); }\n}}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "media"
+      },
+      {
+        "id": "N14-media-extra-property",
+        "code": ".treasure-grid {\n  display: grid;\n  grid-template-columns: repeat(3,1fr);\n  gap: 12px;\n}\n@media (max-width: 600px) {\n  .treasure-grid { grid-template-columns: repeat(1, 1fr); gap: 12px; }\n}",
+        "expected_passed": false,
+        "expected_preview": "placeholder",
+        "criterion": "media"
+      }
+    ]
+  },
+  "feedback_messages": {
+    "syntax": "Проверь имя свойства, двоеточие, значение и парные фигурные скобки. Используй только конструкции этого задания.",
+    "complexity": "Сократи CSS до правил из задания. Здесь не нужны длинные выражения и дополнительные вложенные блоки.",
+    "selector": "Используй один выданный селектор .treasure-grid. HTML и классы уже подготовлены.",
+    "properties": "Запиши перечисленные свойства ровно по одному разу. Лишние свойства в этой миссии не нужны.",
+    "grid": "Проверь display и число равных колонок в grid-template-columns.",
+    "gap": "Одинаковое расстояние между соседями задаёт gap. Проверь значение.",
+    "media": "Сначала базовая сетка, затем одно @media (max-width: 600px) с узким исключением."
+  },
+  "game_scene": {
+    "illustration_key": "css",
+    "initial": "Остров ждёт узкую раскладку",
+    "success": "Остров готов к узкому экрану.",
+    "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
+    "new_artwork": false,
+    "xp_or_rewards": false
+  },
+  "approval_reference": "COUnT explicitly approved the complete FINAL-04A packet at HEAD 16aa445ab9a77ef45a5287547cbca6212875637d and authorized FINAL-04B in existing PR #44.",
+  "grading_material_visibility": "PUBLIC_REPOSITORY_NOT_SECRET: references and private_criteria are readable in this public repository. API/bundle exclusion is payload minimization, not confidentiality or anti-cheat."
+}

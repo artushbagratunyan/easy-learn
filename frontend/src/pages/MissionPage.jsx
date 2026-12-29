@@ -17,6 +17,7 @@ import ProgressStatus, { useReturnMission } from "../components/ProgressStatus.j
 import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
+import CssPreview from '../components/CssPreview.jsx';
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
@@ -214,7 +215,8 @@ function MissionWorkspace({ mission, progress }) {
       {mission.track === "html" ? <>
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
         <HtmlPreview code={code} mission={mission} />
-      </> : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
+      </> : support.previewProfile === 'css_finite_v1' ? <CssPreview mission={mission} code={code} />
+        : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
     </section>
   </>;
 }
