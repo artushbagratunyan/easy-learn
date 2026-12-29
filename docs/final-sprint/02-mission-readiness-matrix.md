@@ -5,7 +5,7 @@
 [Актуальный report/evidence](13-css-kingdom-implementation.md).
 Ручная QA NOT RUN (owner-deferred); следующие абзацы04A/03 — история.
 
-FINAL-04A: [полные проекты CSS-02–07 и одно утверждение](11-css-kingdom-contract.md)
+Исторический снимок FINAL-04A (заменён FINAL-04B выше): [полные проекты CSS-02–07 и одно утверждение](11-css-kingdom-contract.md)
 подготовлены, но **не утверждены и не реализованы**. **Дᴾ** — полный proposal
 в документах/JSON, **Ч(spec)** — есть test specifications, не выполненные новые
 validator tests. Эти отметки не добавляют runtime: по-прежнему **10/29**, CSS 1/7.
@@ -87,7 +87,7 @@ validator tests. [Контракт всех 29](06-content-contract.md) утве
   COUnT утвердил вводные цели и новую последовательность в C-01/C-02 28.12.2026.
   Это не реализация отсутствующих миссий и не автоматический перенос Completion.
 
-Итого: **29 ID, 6 runtime, 23 отсутствуют в runtime**. Из 23: четыре HTML имеют
+Исторический итог FINAL-02: **29 ID, 6 runtime, 23 отсутствуют в runtime**. Из 23: четыре HTML имеют
 расширенные спецификации, 18 CSS/JS/Python — только план, final-01 — концепция.
 PC (Windows 11 / Firefox) и физический Android (POCO X6 Pro / HyperOS 3 / Firefox)
 получили owner-reported PASS по шести миссиям. Точные версии браузеров/Android

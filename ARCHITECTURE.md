@@ -16,7 +16,7 @@
 > a превращается в текст, img опускается; карта и переход остаются фиксированной
 > схемой C-03. `publish_html_island --dry-run`/publication добавляет три главы
 > атомарно; прежние seed/publish сохраняют полный урок, PK/Completion не заменяются.
-> Итог — HTML 7/7, всего 10/29; ручная приёмка NOT RUN (owner-deferred).
+> Итог на FINAL-03 — HTML 7/7, всего 10/29; ручная приёмка NOT RUN (owner-deferred).
 
 > **FINAL-03 / HTML-04:** scoped HTML5 data validator (`html_island_check.py`),
 > version 1, prerequisite html-03. `publish_html04 --dry-run` проверяет весь
@@ -34,7 +34,7 @@
 
 ## 1. Идея проекта / Product idea
 
-### Текущая реализация — FINAL-01, 27.12.2026
+### Исторический снимок FINAL-01, 27.12.2026
 
 Реализованы гостевая DB session, Attempt/Completion/replay и server-authoritative
 versioned progress. Каталог после seed + publish_wave31 + publish_intro_missions

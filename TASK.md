@@ -9,7 +9,7 @@
 > Merge/release/deployment и FINAL-05 не начинаются. Ниже — история 04A.
 
 
-> **FINAL-04A (текущая документационная работа):** [CSS-02–07 contract и таблица
+> **Исторический снимок FINAL-04A (заменён FINAL-04B выше):** [CSS-02–07 contract и таблица
 > одного утверждения](docs/final-sprint/11-css-kingdom-contract.md),
 > [threat model](docs/security/final-04-css-threat-model.md),
 > [план FINAL-04B](docs/final-sprint/12-css-implementation-plan.md).
@@ -18,7 +18,7 @@
 > 02–07 до утверждения COUnT. Ручные проверки текущей фазы NOT RUN
 > (owner-deferred); не запрашивать повторно. FINAL-05 не начинается.
 
-> **HTML ISLAND MILESTONE — 28.12.2026 (текущий внутренний срез):**
+> **HTML ISLAND MILESTONE — 28.12.2026 (исторический внутренний срез):**
 > FINAL-01/02/03 интегрированы в `dev`; FINAL-03 — через merge-коммит
 > `ce4a19e1a1279dfd025a46b58947947ce48208ed` (PR #42).
 > **HTML Island 7/7**, всего **10/29** проверяемых runtime-миссий

@@ -26,7 +26,7 @@
 > CSRF/Origin, owner lock, version guard, replay/429/413 и лимиты исходника.
 > [Threat checks, evidence и manual gaps](docs/final-sprint/10-html-island-implementation.md).
 
-> **FINAL-01, 27.12.2026:** текущий каталог дополнен вводными CSS-01,
+> **Исторический снимок FINAL-01, 27.12.2026:** каталог был дополнен вводными CSS-01,
 > JavaScript-01 и Python-01. Их грамматики проверяются как данные, произвольный
 > код не исполняется: CSS ограничен двумя свойствами, JS — литеральным
 > console.log, Python — AST одной print-команды. Пустой HTML sandbox и CSP

@@ -39,7 +39,7 @@ export default function ProgressStatus({ progress, mission }) {
   const message = loading ? "Проверяем доступ…" : guest ? (
     progress.cookieMissing ? "Разреши этому сайту сохранять cookie и попробуй ещё раз." :
     required ? "Для этой миссии нужна предыдущая. Начни с неё и вернись сюда." :
-    "Гостевая сессия сохранит результат проверки в этом браузере."
+    "Гостевая сессия отсутствует или истекла. Начни новую, чтобы сохранять результаты."
   ) : progress.status === "error" ? progressMessage(progress.error) :
     complete ? "Эта версия миссии завершена. Прогресс восстановлен с сервера." :
     entry?.state === "available" ? "Миссия доступна." :
@@ -48,6 +48,7 @@ export default function ProgressStatus({ progress, mission }) {
   return <section className={`mission-progress${required ? " mission-prerequisite" : ""}`} aria-label="Прогресс" aria-busy={loading}>
     <div className="mission-progress-copy">
       <p role="status">{message}</p>
+      {guest && <p>Гостевой прогресс хранится на сервере, а этот браузер сохраняет cookie сессии для доступа к нему. Сессия действует до 30 дней без активности и не дольше 90 дней с её начала. При удалении cookie, смене устройства или истечении сессии доступ к прежнему прогрессу потеряется; автоматически перенести его нельзя.</p>}
       {!loading && complete && world && <p>Завершено {world.completed} из {world.published_total} опубликованных миссий.</p>}
     </div>
     {required && <Link className="button button-primary prerequisite-link" to={`/missions/${required}`}
