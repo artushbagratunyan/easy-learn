@@ -56,6 +56,7 @@ jobs:
       - run: python manage.py check
       - run: python manage.py makemigrations --check --dry-run
       - run: python manage.py test
+      - run: python ../tools/test_python_lab_ports.py
       - run: python ../tools/check_python_parser.py
       - run: python ../tools/check_python_parity.py
       - run: python ../tools/check_python_native_oracle.py

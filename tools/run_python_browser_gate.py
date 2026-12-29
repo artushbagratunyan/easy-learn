@@ -13,6 +13,16 @@ import urllib.request
 ROOT=Path(__file__).resolve().parents[1]
 
 
+def assert_ports_available(ports):
+    for port in ports:
+        with socket.socket() as probe:
+            # POSIX web servers may rebind after their own TIME_WAIT sockets.
+            # SO_REUSEADDR does not permit binding over an active listener there;
+            # never enable Windows' different, non-exclusive reuse behaviour.
+            if os.name=='posix':probe.setsockopt(socket.SOL_SOCKET,socket.SO_REUSEADDR,1)
+            probe.bind(('127.0.0.1',port))
+
+
 def child(mode):
     database=Path(os.environ['DJANGO_DB_PATH']).resolve()
     assert database.name=='gate.sqlite3'
@@ -42,8 +52,7 @@ def main():
     parser.add_argument('--browser',choices=('chromium','firefox','edge','all'),default='all')
     args=parser.parse_args()
     if args.child:return child(args.child)
-    for port in (8000,5174):
-        with socket.socket() as probe:probe.bind(('127.0.0.1',port))
+    assert_ports_available((8000,5174))
     python=sys.executable
     with tempfile.TemporaryDirectory(prefix='easy-learn-python-lab-') as temp:
         directory=Path(temp)

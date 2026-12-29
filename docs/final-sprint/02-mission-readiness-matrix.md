@@ -1,7 +1,7 @@
 # Матрица готовности 29 миссий
 
 **Текущий статус FINAL-06B: кандидат реализован, приёмка НЕ завершена.**
-Контракты/P-A утверждены владельцем. [Продолжение27](27-final-06b-timed-continuation.md). [Результаты и оставшиеся gates](26-final-06b-implementation.md).
+Контракты/P-A утверждены владельцем. [CI housekeeping28](28-final-06b-ci-housekeeping.md). [Продолжение27](27-final-06b-timed-continuation.md). [Результаты и оставшиеся gates](26-final-06b-implementation.md).
 Runtime по умолчанию **22/29**, Python **1/7**; новые02–07 закрыты до полной приёмки.
 PASS:129 Django,91 frontend,1200 differential,310 parser,79 trusted native fixtures; Chrome/Firefox/Edge candidate gates.
 Native oracle и headless Python UI/API в трёх браузерах PASS. Полные resource/security acceptance и все N/N+1 — INCOMPLETE; manual QA NOT RUN.
