@@ -1,5 +1,10 @@
 # Easy Learn — последовательный план работ
 
+**Текущий блокер приёмки:** [математически недостижимые независимые N+1](docs/final-sprint/30-final-06b-redundant-quota-blocker.md)
+для string_bytes512 при128scalars и attempt fuel131072 при16×8192.
+Требуется уточнение owner acceptance rule; лимиты/контракты не изменены.
+Публикация остаётся закрытой; FINAL-06B не завершён.
+
 **Текущий статус FINAL-06B: кандидат реализован, приёмка НЕ завершена.**
 Контракты/P-A утверждены владельцем. [CI housekeeping28](docs/final-sprint/28-final-06b-ci-housekeeping.md). [Продолжение27](docs/final-sprint/27-final-06b-timed-continuation.md). [Результаты и оставшиеся gates](docs/final-sprint/26-final-06b-implementation.md).
 Runtime по умолчанию **22/29**, Python **1/7**; новые02–07 закрыты до полной приёмки.
