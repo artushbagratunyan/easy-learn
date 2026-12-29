@@ -34,7 +34,8 @@ resource limit, wrong behavior. Не говорить, что запрещённ
 лимит32KiB сохраняется; 8193..32768 — фиксированный feedback limit, без interpreter),
 ≤1024 tokens, lexical nesting≤12, string≤128 Unicode scalar values,
 comments≤1024 bytes, numeric literal≤6 decimal digits. Разрешены ASCII имена,
-кавычки ' или ", пробелы/комментарии; string escapes только `\\"`, `\\'`, `\\\\`.
+кавычки ' или ", пробелы/комментарии. В строках разрешены только escapes
+кавычек обоих видов и обратной косой черты; Unicode/hex/control escapes запрещены.
 Semicolon обязателен после declaration/assignment/return/expression; не после
 function/if blocks. Braces обязательны для if/else/functions. Без ASI/recovery.
 Примеры ниже соблюдают этот профиль; альтернативы — только в его пределах.
@@ -58,7 +59,7 @@ Array index должен существовать; indexOf возвращает 
 filter сохраняет порядок, join separator только `", "`. Callback filter получает
 только строку и возвращает boolean. `const` запрещает переназначение binding,
 но разрешает предусмотренное изменение элемента массива. Все scalar outputs
-выводятся escaped text, boolean/number — канонической десятичной строкой.
+выводятся escaped text: boolean как true/false, number как десятичная строка.
 
 Семантика: lexical scopes, без hoisting переменных; function declarations
 в начале логически регистрируются, вызов до их позиции разрешён только из
