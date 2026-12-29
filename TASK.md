@@ -1,5 +1,13 @@
 # Easy Learn — последовательный план работ
 
+**Текущий статус FINAL-06B: кандидат реализован, приёмка НЕ завершена.**
+Контракты/P-A утверждены владельцем. [Результаты и оставшиеся gates](docs/final-sprint/26-final-06b-implementation.md).
+Runtime по умолчанию **22/29**, Python **1/7**; новые02–07 закрыты до полной приёмки.
+PASS:128 Django,90 frontend,1200 differential,310 parser, production build.
+Native oracle и полная Python browser/security QA — NOT RUN; все N/N+1 — INCOMPLETE.
+Следующие записи FINAL-06A/PRE — исторические и заменены этим статусом.
+
+
 > **FINAL-06-PRE/A — текущий этап по новому заданию владельца.**
 > Ветка feature/final-sprint-06 от проверенного HEAD PR46 `1f1236d`.
 > [Review21](docs/final-sprint/21-final-06-independent-review.md),

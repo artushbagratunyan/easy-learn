@@ -50,6 +50,11 @@ class Command(BaseCommand):
                 existing = Lesson.objects.filter(slug=m['lesson']).first()
                 if existing and existing.content != content and existing.content == complete_js_lesson(content):
                     content = existing.content
+            if m['id'] == 'python-01':
+                from ...python_content import complete_python_lesson
+                existing = Lesson.objects.filter(slug=m['lesson']).first()
+                if existing and existing.content != content and existing.content == complete_python_lesson(content):
+                    content = existing.content
             lesson = seed_record(Lesson, 'slug', m['lesson'], dict(track=track, title=payload['lessonTitle'],
                 objective=m['objective'], content=content, order=1))
             challenge = seed_record(Challenge, 'mission_id', m['id'], dict(lesson=lesson, **{k: m[k] for k in PUBLIC_FIELDS}))

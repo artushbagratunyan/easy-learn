@@ -1,0 +1,189 @@
+import ast
+from io import StringIO
+import json
+from pathlib import Path
+from unittest.mock import patch
+import uuid
+from django.conf import settings
+from django.core.management import call_command
+from django.core.management.base import CommandError
+from django.test import Client,SimpleTestCase,TestCase
+from .python_bounded import compile_program,run_model,Machine
+from .python_syntax import PythonRejected,preflight
+from .python_check import check_python_mission
+from .python_content import python_packets
+from .models import Challenge,Lesson,Attempt,AttemptReplay,MissionCompletion,CheckRateWindow
+from .publication import public_missions
+from .validators import VALIDATORS,PYTHON_CANDIDATE_VALIDATORS
+
+ROOT=Path(settings.BASE_DIR).parent
+
+
+def command(name,**kwargs):call_command(name,stdout=StringIO(),**kwargs)
+
+
+class PythonModelTests(SimpleTestCase):
+    def test_approved_references_alternatives_pass_and_every_starter_fails(self):
+        for p in python_packets():
+            mission=p['mission']['id']
+            for source in [p['reference_solution'],*p['alternative_sources']]:
+                self.assertEqual(check_python_mission(mission,source),[],mission)
+            self.assertTrue(check_python_mission(mission,p['mission']['starter_code']))
+
+    def test_floor_arithmetic_bool_int_unicode_and_dict_order(self):
+        result=run_model('python-07','print(-7 // 3)\nprint(-7 % 3)\nprint(7 % -3)\nprint("😀" > "\uffff")')
+        self.assertEqual(result['snapshot']['stdout'],[-3,2,-2,True])
+        for source in ('print(True + 1)','x=[1]\nprint(x[True])','print(True == 1)','print(True in [1])'):
+            with self.assertRaises(PythonRejected):run_model('python-07',source)
+        result=run_model('python-07','x={"2":2,"1":1}\nx["2"]=3')
+        self.assertEqual(result['snapshot']['values']['x'],{'dict':[['2',3],['1',1]]})
+
+    def test_alias_mutation_negative_index_and_input_alias_isolation(self):
+        result=run_model('python-04','pack=["a","b"]\nbag=pack\nbag[-1]="c"\nprint(pack[1])')
+        self.assertEqual(result['snapshot']['stdout'],['c'])
+        source='def f(a,b):\n    a[0]=2\n    return b[0]\n'
+        p=compile_program('python-07',source)
+        m=Machine(p).start()
+        raw=[1]
+        a,b=m.input(raw,'a'),m.input(raw,'b')
+        self.assertIs(a.data,b.data)
+        self.assertEqual(m.invoke('f',[a,b]).data,2)
+        self.assertEqual(raw,[1])
+        fresh=Machine(p).start()
+        self.assertEqual(fresh.input(raw,'a').data.items[0].data,1)
+
+    def test_scopes_def_order_uninitialized_local_and_dead_code_validation(self):
+        with self.assertRaises(PythonRejected):run_model('python-07','x=1\ndef f():\n    print(x)\n    x=2\nf()')
+        with self.assertRaises(PythonRejected):run_model('python-07','print(f())\ndef f():\n    return 1')
+        with self.assertRaises(PythonRejected):compile_program('python-07','if False:\n    print(unknown)')
+        with self.assertRaises(PythonRejected):compile_program('python-07','def f():\n    return f()')
+        result=run_model('python-07','def f():\n    if True:\n        total=2\n    for i in range(2):\n        total+=i\n    return total\nprint(f())')
+        self.assertEqual(result['snapshot']['stdout'],[3])
+
+    def test_malformed_unsupported_and_preflight_reject_never_call_parser(self):
+        for source,kind in [('x =','syntax'),('import os','unsupported'),('x="a" "b"','unsupported')]:
+            self.assertEqual(check_python_mission('python-02',source)[0]['criterion'],kind)
+        with patch('apps.learning.python_syntax.ast.parse',side_effect=AssertionError('must not parse')):
+            with self.assertRaises(PythonRejected):compile_program('python-07',' '*8193)
+
+    def test_range_iteration_return_and_no_counter_reset_in_helper(self):
+        result=run_model('python-07','total=0\nfor i in range(5,0,-2):\n    total+=i\nprint(total)')
+        self.assertEqual(result['snapshot']['stdout'],[9])
+        self.assertEqual(result['iterations'],3)
+        for source in ('for i in range(0,5,0):\n    print(i)','for i in range(33):\n    print(i)'):
+            with self.assertRaises(PythonRejected):run_model('python-07',source,trace=False)
+        result=run_model('python-07','def f():\n    for i in range(32):\n        return i\n    return -1\nprint(f())')
+        self.assertEqual(result['iterations'],1)
+        self.assertEqual(result['snapshot']['stdout'],[0])
+
+
+class PythonPublicationTests(TestCase):
+    def setUp(self):
+        # Test-only lab registration proves transaction/progress behavior;
+        # it is not evidence that resource/native/browser acceptance passed.
+        registration=patch.dict(VALIDATORS,PYTHON_CANDIDATE_VALIDATORS)
+        registration.start()
+        self.addCleanup(registration.stop)
+        for name in ('seed_learning_catalog','publish_wave31','publish_intro_missions','publish_html_island','publish_css_kingdom','publish_javascript_city'):command(name)
+
+    def snapshot(self):
+        return [list(m.objects.order_by('pk').values()) for m in (Challenge,Lesson,Challenge.prerequisites.through,Attempt,AttemptReplay,MissionCompletion)]
+
+    def test_atomic_dry_repeat_all_publishers_and_catalog28(self):
+        original=self.snapshot()
+        command('publish_python_universe',dry_run=True)
+        self.assertEqual(self.snapshot(),original)
+        command('publish_python_universe')
+        self.assertEqual(len(public_missions()),28)
+        old_ids=[r['id'] for r in original[0]]
+        self.assertEqual(list(Challenge.objects.filter(pk__in=old_ids).order_by('pk').values()),original[0])
+        full=self.snapshot()
+        for name in ('publish_python_universe','publish_intro_missions','seed_learning_catalog','publish_wave31','publish_html_island','publish_css_kingdom','publish_javascript_city'):
+            command(name)
+            self.assertEqual(self.snapshot(),full,name)
+        for p in python_packets():self.assertEqual(self.client.get('/api/challenges/'+p['mission']['id']+'/').json(),p['mission'])
+        self.assertEqual(Challenge.objects.get(mission_id='python-01').content_version,1)
+
+    def test_last_validator_failure_drift_and_dry_run_roll_back(self):
+        old=self.snapshot()
+        with patch.dict(VALIDATORS,{('python-07',1):None}):
+            with self.assertRaises(CommandError):command('publish_python_universe')
+        self.assertEqual(self.snapshot(),old)
+        command('publish_python_universe')
+        for mission,field,value in [('python-01','title','owner edit'),('python-05','validation_rules',{'x':True}),('python-07','content_version',2)]:
+            obj=Challenge.objects.get(mission_id=mission)
+            previous=getattr(obj,field)
+            Challenge.objects.filter(pk=obj.pk).update(**{field:value})
+            before=self.snapshot()
+            with self.assertRaises(CommandError):command('publish_python_universe')
+            self.assertEqual(self.snapshot(),before)
+            Challenge.objects.filter(pk=obj.pk).update(**{field:previous})
+
+
+class PythonProgressTests(TestCase):
+    def setUp(self):
+        PythonPublicationTests.setUp(self)
+        self.client=Client(enforce_csrf_checks=True)
+        self.token=self.client.get('/api/csrf/').json()['csrf_token']
+        self.client.post('/api/guest-session/','{}',content_type='application/json',HTTP_X_CSRFTOKEN=self.token)
+        self.sources={p['mission']['id']:p['reference_solution'] for p in python_packets()}
+        self.sources['python-01']='print("Привет, Python!")'
+        self.assertTrue(self.post('python-01').json()['passed'])
+        self.old=[list(m.objects.order_by('pk').values()) for m in (Attempt,AttemptReplay,MissionCompletion)]
+        command('publish_python_universe')
+
+    def post(self,mission,code=None,version=1,key=None,**extra):
+        return self.client.post(f'/api/challenges/{mission}/attempts/',json.dumps(dict(code=self.sources[mission] if code is None else code,content_version=version,**extra)),
+            content_type='application/json',HTTP_X_CSRFTOKEN=self.token,HTTP_ORIGIN='http://testserver',HTTP_IDEMPOTENCY_KEY=str(key or uuid.uuid4()))
+
+    def test_guest_unlock_independent_paths_progress_replay_and_ownership(self):
+        self.assertEqual([list(m.objects.order_by('pk').values()) for m in (Attempt,AttemptReplay,MissionCompletion)],self.old)
+        self.assertEqual(self.post('python-05').status_code,403)
+        for mission in ('python-04','python-06'):
+            self.assertTrue(self.post(mission).json()['passed'])
+        self.assertEqual(self.post('python-05').status_code,403)
+        for mission in ('python-02','python-05'):
+            self.assertTrue(self.post(mission).json()['passed'])
+        self.assertEqual(self.post('python-07').status_code,403)
+        for mission in ('python-03','python-07'):
+            self.assertTrue(self.post(mission).json()['passed'])
+        key=uuid.uuid4()
+        first,replay=self.post('python-07',key=key),self.post('python-07',key=key)
+        self.assertEqual((first.status_code,replay.status_code),(201,200))
+        self.assertEqual(first.json(),replay.json())
+        self.assertEqual(self.post('python-07',code=self.sources['python-07']+' ',key=key).status_code,409)
+        progress=self.client.get('/api/progress/').json()
+        self.assertEqual(len(progress['missions']),28)
+        self.assertEqual(sum(m['state']=='completed' for m in progress['missions'] if m['mission_id'].startswith('python-')),7)
+        self.assertEqual(list(MissionCompletion.objects.filter(mission_id='python-01').values()),self.old[2])
+        other=Client(enforce_csrf_checks=True)
+        token=other.get('/api/csrf/').json()['csrf_token']
+        other.post('/api/guest-session/','{}',content_type='application/json',HTTP_X_CSRFTOKEN=token)
+        response=other.post('/api/challenges/python-07/attempts/',json.dumps({'code':self.sources['python-07'],'content_version':1}),content_type='application/json',HTTP_X_CSRFTOKEN=token,HTTP_IDEMPOTENCY_KEY=str(key))
+        self.assertEqual(response.status_code,403)
+
+    def test_limits_forgery_csrf_origin_do_not_create_completion_or_trace_records(self):
+        before=MissionCompletion.objects.count()
+        self.assertEqual(self.post('python-02',version=2).status_code,409)
+        for key in ('owner','passed','trace','snapshot','arguments'):
+            self.assertEqual(self.post('python-02',**{key:True}).status_code,400)
+        self.assertEqual(self.post('python-02',code='x'*32769).status_code,413)
+        result=self.post('python-02',code='x'*8193)
+        self.assertFalse(result.json()['passed'])
+        self.assertEqual(result.json()['feedback'][0]['criterion'],'complexity')
+        self.assertEqual(MissionCompletion.objects.count(),before)
+        for n in range(2,8):
+            path=f'/api/challenges/python-0{n}/attempts/'
+            self.assertEqual(self.client.post(path,'{}',content_type='application/json').status_code,403)
+            self.assertEqual(self.client.post(path,'{}',content_type='application/json',HTTP_X_CSRFTOKEN=self.token,HTTP_ORIGIN='https://evil.invalid').status_code,403)
+        self.assertTrue(all('trace' not in row for row in AttemptReplay.objects.values_list('response',flat=True)))
+
+
+class PythonAcceptanceGateTests(TestCase):
+    def test_unaccepted_candidates_cannot_be_published_or_exposed(self):
+        for name in ('seed_learning_catalog','publish_wave31','publish_intro_missions','publish_html_island','publish_css_kingdom','publish_javascript_city'):command(name)
+        before=list(Challenge.objects.order_by('pk').values())
+        with self.assertRaisesMessage(CommandError,'acceptance incomplete'):command('publish_python_universe')
+        self.assertEqual(list(Challenge.objects.order_by('pk').values()),before)
+        self.assertEqual(len(public_missions()),22)
+        self.assertEqual(self.client.get('/api/challenges/python-02/').status_code,404)
