@@ -182,6 +182,27 @@ Range создаёт bounded range record, не host range object для learner
 одноразовый iterator model повторяет stop-exclusive positive/negative step.
 Нельзя добавлять поведение собственного языка для облегчения реализации.
 
+## Почему Python-05 завершается за ограниченное число шагов
+
+Это обязательное доказательство дизайна, которое реализация должна подтвердить
+guards/tests. В allowlist нет while, generators, comprehensions, recursion или
+динамического вызова. У каждого for до входа проверяется iterable cardinality≤32;
+range length вычисляется по start/stop/step без материализации. Размер списка
+не меняется: методов роста/удаления нет. Максимальная loop nesting2 сама по себе
+даёт≤32×32 внутренних итераций на один вложенный участок; последовательных
+участков может быть несколько, поэтому **дополнительно** общий счётчик body
+entries на fixture отказывается перед входом1025. Этот счётчик принадлежит
+fixture и передаётся во все helper calls, не создаётся заново на function/loop.
+
+Каждое исполнение node/primitive/итерации уменьшает общий finite fuel8192;
+дорогие встроенные операции проверяют размеры до allocation и тарифицируют
+элементы/символы. Ацикличность call graph и depth4 исключают unbounded call
+paths; source/AST finite. Следовательно, ни один путь поддерживаемого evaluator
+не может продолжать работу после исчерпания конечного бюджета. Wall-clock
+guard лишь дополнительная защита, не основание этого вывода. Для parser это
+доказательство не применяется: его bounded-input/shape/conformance/allocation
+и performance gate независимы, host OS preemption не заявляется.
+
 Call graph включает все прямые calls, в том числе мёртвые ветви; function
 values, closures/recursion не поддерживаются. Loop guard суммируется в calls.
 Функции объявляются/доступны с обычным порядком выполнения module def;
