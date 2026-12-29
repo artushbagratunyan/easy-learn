@@ -36,6 +36,7 @@ PREREQUISITES = {
 }
 
 APPROVED_CHECK_TYPES = {
+    **{f'css-0{number}': 'css_structure' for number in range(2, 8)},
     **{f"html-0{number}": "html_structure" for number in range(1, 8)},
     "css-01": "css_portal", "javascript-01": "js_greeting", "python-01": "python_greeting",
 }

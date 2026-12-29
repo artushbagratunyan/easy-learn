@@ -1,7 +1,7 @@
 {
   "schema_version": "easy-learn/css-content-security-contract/1",
-  "approval_status": "PROPOSED_AWAITING_OWNER_APPROVAL",
-  "runtime_status": "NOT_IMPLEMENTED_NOT_PUBLISHED",
+  "approval_status": "APPROVED_BY_OWNER_AT_16aa445",
+  "runtime_status": "IMPLEMENTED_REQUIRES_EXPLICIT_PUBLICATION",
   "mission": {
     "id": "css-06",
     "track": "css",
@@ -279,5 +279,7 @@
     "success_trigger": "Only accepted server Attempt or restored server Completion; preview never awards success.",
     "new_artwork": false,
     "xp_or_rewards": false
-  }
+  },
+  "approval_reference": "COUnT explicitly approved the complete FINAL-04A packet at HEAD 16aa445ab9a77ef45a5287547cbca6212875637d and authorized FINAL-04B in existing PR #44.",
+  "grading_material_visibility": "PUBLIC_REPOSITORY_NOT_SECRET: references and private_criteria are readable in this public repository. API/bundle exclusion is payload minimization, not confidentiality or anti-cheat."
 }

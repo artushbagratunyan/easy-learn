@@ -1,11 +1,13 @@
 """Explicit trusted registrations; DB check_type never imports or executes code."""
 from dataclasses import dataclass
 from typing import Callable
+from functools import partial
 
 from .intro_checks import check_css_portal, check_js_greeting, check_python_greeting
 from .html_check import check_first_words, check_headings, check_lists
 from .html_island_check import check_media_links
 from .html_completion_check import check_card, check_landmarks, check_document
+from .css_check import check_css_mission
 
 
 @dataclass(frozen=True)
@@ -15,6 +17,7 @@ class MissionValidator:
 
 
 VALIDATORS = {
+    **{(f'css-0{n}', 1): MissionValidator('css_structure', partial(check_css_mission, f'css-0{n}')) for n in range(2, 8)},
     ("css-01", 1): MissionValidator("css_portal", check_css_portal),
     ("javascript-01", 1): MissionValidator("js_greeting", check_js_greeting),
     ("python-01", 1): MissionValidator("python_greeting", check_python_greeting),
