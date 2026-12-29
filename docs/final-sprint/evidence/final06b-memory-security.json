@@ -1,0 +1,15 @@
+{
+  "status": "PASS_PARTIAL_MEMORY_SECURITY_GATE",
+  "checks": [
+    "combined heap/source/AST/audit/trace memory N/N+1 via accounting harness",
+    "private trace aggregate exact N and next snapshot rejected",
+    "returned collection remains a heap root after function frame pop",
+    "fixture alias graph preserved within run, cloned across runs and from host",
+    "raw oversized/forbidden/surrogate source rejected before general parser",
+    "host capability/recursion/unbounded syntax corpus fail closed",
+    "six reference parse+fixture allocation peaks <=8MiB with real guard"
+  ],
+  "python_allocation_max_bytes": 43556,
+  "limits_changed": false,
+  "remaining": "All-cap independent source reachability and worst-case allocation/host concurrency proof remain incomplete. Synthetic accounting tests do not replace source N/N+1. Publication remains blocked."
+}

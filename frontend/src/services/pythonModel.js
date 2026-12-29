@@ -106,13 +106,13 @@ export class PythonMachine{
   const globalsSize=mapping([...this.globals].filter(([,v])=>v)),localValues=[...(this.frames.at(-1)||[])].filter(([,v])=>v&&['int','str','bool'].includes(v.tag)),localsSize=mapping(localValues),stdoutSize=2+this.outputs.reduce((n,v)=>n+sized(v),0)+Math.max(0,this.outputs.length-1),returnSize=returned?sized(returned):4;
   const projected=wire({stdout:[],values:{},locals:{},returned:null})-10+globalsSize+localsSize+stdoutSize+returnSize;
   const visible=this.stdout.reduce((n,v)=>n+pyBytes(v===true?'True':v===false?'False':String(v))+1,0)+globalsSize+localsSize+(returned?returnSize:0);
-  pyBound('output',visible);pyBound('wire',projected);pyBound('memory',this.program.memory+this.heap()+projected+this.traceBytes+this.auditBytes);
+  pyBound('output',visible);pyBound('wire',projected);pyBound('memory',this.program.memory+this.heap(returned?[returned]:[])+projected+this.traceBytes+this.auditBytes);
   const values=Object.fromEntries([...this.globals].filter(([,v])=>v).map(([k,v])=>{this.fuel(pyChars(k));return [k,this.plain(v)];})),stdout=this.outputs.map(v=>this.plain(v));
   const locals=Object.fromEntries([...(this.frames.at(-1)||[])].filter(([,v])=>v&&['int','str','bool'].includes(v.tag)).map(([k,v])=>{this.fuel(pyChars(k));return [k,this.plain(v)];}));
   const result={stdout,values,locals,returned:returned?this.plain(returned):null};
   if(wire(result)!==projected)throw Error('Public Python wire accounting mismatch');return result;
  }
- capture(returned=null){const result=this.snapshot(returned);if(this.traceEnabled){pyBound('snapshots',this.trace.length+1);const size=wire(result);pyBound('trace',this.traceBytes+size);pyBound('memory',this.program.memory+this.heap()+this.traceBytes+size*2+this.auditBytes);this.trace.push(result);this.traceBytes+=size;}return result;}
+ capture(returned=null){const result=this.snapshot(returned);if(this.traceEnabled){pyBound('snapshots',this.trace.length+1);const size=wire(result);pyBound('trace',this.traceBytes+size);pyBound('memory',this.program.memory+this.heap(returned?[returned]:[])+this.traceBytes+size*2+this.auditBytes);this.trace.push(result);this.traceBytes+=size;}return result;}
  evaluate(n){
   this.fuel();switch(n.type){
    case 'Constant':return this.scalar(n.value);

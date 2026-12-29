@@ -156,7 +156,7 @@ def compile_program(mission, source, *, general=False):
     return dict(tree=tree,metrics=metrics,functions=functions,scopes=scopes,memory=memory)
 
 
-@dataclass
+@dataclass(slots=True)
 class Value:
     tag: str
     data: object
@@ -170,10 +170,12 @@ class Value:
         if not self.encoded_size and self.tag in ('str','int','bool','none'):
             self.encoded_size=(2 if self.data=='' else len(wire(self.data))) if self.tag=='str' else 4 if self.data is True or self.data is None else 5 if self.data is False else len(str(self.data))
         if self.tag=='str':self.string_bytes=len(self.data.encode('utf-8'))
-        self.logical_size=16+self.encoded_size+sum(1+len(s) for s in (*self.deps,*self.operations))
+        self.logical_size=16+self.encoded_size
+        for s in self.deps:self.logical_size+=1+len(s)
+        for s in self.operations:self.logical_size+=1+len(s)
 
 
-@dataclass
+@dataclass(slots=True)
 class Collection:
     identifier: int
     tag: str
@@ -267,7 +269,7 @@ class Machine:
         memory=self.scope_memory
         memory+=4*(len(self.temporaries)+len(self.iterables)+len(self.input_cache)+len(self.outputs))
         memory+=self.executed_size+self.conditions_size
-        pending=roots[:]
+        pending=roots
         while pending:
             value=pending.pop()
             if id(value) in seen_values:continue
@@ -296,9 +298,9 @@ class Machine:
                 else:
                     slots+=3
                 memory+=base_size
-            bound('slots',slots)
-            bound('live_bytes',strings)
-            bound('memory',self.program['memory']+memory+self.trace_bytes+self.audit_bytes)
+        # The walk only measures already-bounded records; no model mutation or
+        # output allocation occurs until all aggregate quotas have been checked.
+        bound('slots',slots)
         bound('live_bytes',strings)
         bound('memory',self.program['memory']+memory+self.trace_bytes+self.audit_bytes)
         return memory
@@ -374,7 +376,7 @@ class Machine:
         visible=sum(len(('True' if x is True else 'False' if x is False else str(x)).encode('utf-8'))+1 for x in self.stdout)+globals_size+locals_size+(return_size if returned else 0)
         bound('output',visible)
         bound('wire',projected)
-        bound('memory',self.program['memory']+self.heap()+projected+self.trace_bytes+self.audit_bytes)
+        bound('memory',self.program['memory']+self.heap([returned] if returned is not None else ())+projected+self.trace_bytes+self.audit_bytes)
         values={}
         for name,v in self.globals.items():
             if v is None:continue
@@ -397,7 +399,7 @@ class Machine:
             bound('snapshots',len(self.trace)+1)
             size=len(wire(result))
             bound('trace',self.trace_bytes+size)
-            bound('memory',self.program['memory']+self.heap()+self.trace_bytes+size+size+self.audit_bytes)
+            bound('memory',self.program['memory']+self.heap([returned] if returned is not None else ())+self.trace_bytes+size+size+self.audit_bytes)
             self.trace.append(result)
             self.trace_bytes+=size
         return result
@@ -537,8 +539,19 @@ class Machine:
         return Value(v.tag,v.data,v.deps|obj.deps|key.deps,v.operations|obj.operations|key.operations|{'Subscript'},v.encoded_size)
 
     def call(self,node):
-        with self.hold(node.args) as args:
+        # Same explicit temporary roots/checks as hold, without a generator-based
+        # context manager on every primitive call. No fuel or quota is skipped.
+        base=len(self.temporaries)
+        args=[]
+        try:
+            for argument in node.args:
+                value=self.value(argument)
+                self.temporaries.append(value)
+                args.append(value)
+                self.heap()
             return self.call_values(node,args)
+        finally:
+            del self.temporaries[base:]
 
     def call_values(self,node,args):
         if isinstance(node.func,ast.Attribute):

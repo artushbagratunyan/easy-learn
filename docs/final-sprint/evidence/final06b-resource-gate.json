@@ -6,7 +6,7 @@
   "exact_client_server_parity": true,
   "limits_modified": false,
   "production_clock_enabled": true,
-  "max_parse_fixture_ms": 39.703,
+  "max_parse_fixture_ms": 29.706,
   "covered_cases": [
     "nodes-N",
     "nodes-N+1",
