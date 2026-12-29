@@ -9,5 +9,5 @@ export default function CheckResult({ result, stale, error, pending, successText
     <span><strong>Миссия пройдена!</strong> {successText || "Твоё приветствие оживило остров."}</span>
   </p>;
   return <div role="status" className="check-feedback"><p>Пока есть что исправить:</p><ul>{result.feedback.map((item, index) =>
-    <li key={`${item.criterion}-${index}`}><strong>{LABELS[item.criterion]}:</strong> {item.message}</li>)}</ul></div>;
+    <li key={`${item.criterion}-${index}`}><strong>{LABELS[item.criterion] || ({unsupported:'Учебная среда',initial:'Начальное значение',update:'Обновление',output:'Вывод',input:'Вход',branches:'Ветви',boundary:'Граница',array:'Массив',replace:'Замена',preserve:'Сохранение',function:'Функция',search:'Поиск',cases:'Примеры',fixture:'Заготовка',event:'Событие',filter:'Фильтрация',render:'Текст',sequence:'Последовательность',state:'Состояние',functions:'Функции',count:'Количество'})[item.criterion] || 'Проверка'}:</strong> {item.message}</li>)}</ul></div>;
 }

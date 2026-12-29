@@ -1,6 +1,7 @@
 // Explicit client support, mirrored by trusted backend registrations. Future
 // missions need their own entry and a reviewed validator before publication.
 import { cssProfile } from './cssIR.js';
+import jsManifest from './jsManifest.json' with { type: 'json' };
 const HTML_MISSIONS = {
   'html-05': {
     version: 1, checkType: 'html_structure', previewProfile: 'grouping', criteria: ['syntax', 'grouping', 'text'],
@@ -69,6 +70,13 @@ const INTRO_MISSIONS = {
 
 export function missionCapability(mission) {
   if (mission.track === "html") return htmlCapability(mission);
+  if(mission.track==='javascript'&&mission.content_version===1&&mission.check_type==='js_bounded'&&Object.hasOwn(jsManifest,mission.id)) {
+    const p=jsManifest[mission.id];
+    return {version:1,checkType:'js_bounded',language:'JavaScript',filename:'mission.js',previewProfile:'js_bounded_v1',
+      criteria:p.criteria,introduction:p.title,codeTitle:p.title,previewTitle:'Твоя учебная модель',editor:{minRows:8,maxRows:24},
+      sceneInitial:'Город ждёт твоё решение',sceneSuccess:mission.id==='javascript-07'?'JavaScript City завершён!':'Решение принято!',
+      successText:'Сервер проверил поведение программы на наборах входных данных.'};
+  }
   if (mission.track === 'css' && mission.check_type === 'css_structure') {
     const p = cssProfile(mission.id, mission.content_version);
     return p ? { version: 1, checkType: 'css_structure', language: 'CSS', filename: 'mission.css',

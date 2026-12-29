@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState } from "react";
+import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Link, useParams } from "react-router-dom";
 import { useCatalogResource } from "../hooks/useCatalogResource.js";
 import { isMissionId } from "../services/catalogSchema.js";
@@ -18,6 +18,7 @@ import { useProgress } from "../hooks/useProgress.js";
 import { prepareAttempt, submitAttempt, progressMessage } from "../services/progressApi.js";
 import IntroPreview from "../components/IntroPreview.jsx";
 import CssPreview from '../components/CssPreview.jsx';
+const JsPreview = lazy(() => import('../components/JsPreview.jsx'));
 import FirstWordsTheory from "../components/FirstWordsTheory.jsx";
 import WorldModel from "../components/WorldModel.jsx";
 import { byteLength, checkHtmlMission, MAX_CODE_BYTES } from "../services/checkApi.js";
@@ -216,6 +217,7 @@ function MissionWorkspace({ mission, progress }) {
         <h3>{support.previewTitle || "Твоё приветствие на странице"}</h3>
         <HtmlPreview code={code} mission={mission} />
       </> : support.previewProfile === 'css_finite_v1' ? <CssPreview mission={mission} code={code} />
+        : support.previewProfile === 'js_bounded_v1' ? <Suspense fallback={<p role="status">Загружаем учебную модель…</p>}><JsPreview mission={mission} code={code} /></Suspense>
         : <IntroPreview mission={mission} code={code} passed={passed} support={support} />}
     </section>
   </>;

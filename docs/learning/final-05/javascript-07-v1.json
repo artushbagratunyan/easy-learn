@@ -1,0 +1,66 @@
+{
+  "mission": {
+    "id": "javascript-07",
+    "track": "javascript",
+    "lesson": "javascript-foundations",
+    "title": "Интерактивный путеводитель",
+    "objective": "соединить массив, состояние, функции, условие и события в мини-проект.",
+    "description": "Практика JavaScript City: Интерактивный путеводитель.",
+    "instructions": "на фиксированном template JS06 добавлен output#count с label\n«Найдено». Самостоятельно допиши matchesQuery/update, подпишись на input и\nвызови update при старте. Нет совпадений — «Ничего не найдено» и0. HTML/CSS,\nдоступные имена, label/live-region и элементы предоставляет платформа.",
+    "explanation": "переменная visible хранит текущий список, функция update заново\nвычисляет его из исходных данных и запроса. Один handler обновляет текст и\nчисло результатов вместе. Условие с length===0 позволяет показать понятное\nпустое состояние. Повторный одинаковый ввод должен давать одинаковый результат;\nочистка возвращает все элементы. Счётчик — число результатов, не число нажатий.\n\nУчебная среда поддерживает ограниченный JavaScript: let/const, целые числа, строки, массивы строк и перечисленные в задании операции. Это стандартные конструкции JavaScript, но не все возможности языка доступны. Циклы, стрелочные функции, объекты, async, сеть, cookie/storage и произвольный DOM не поддерживаются. Исходник до 8192 UTF-8 байт, строка до 128 символов, массив до 32 элементов. Ставь точки с запятой и фигурные скобки. Валидный JS за пределами этого профиля не считается синтаксической ошибкой. Preview — модель данных, а не запуск программы в браузере; зачёт подтверждает сервер.",
+    "starter_code": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return false;\n}\nfunction update() {\n  count.textContent = 0;\n}",
+    "hints": [
+      "Обнови visible через filter и predicate includes.",
+      "При length===0 покажи пустое состояние, иначе join; count равен length.",
+      "Свяжи query/input с update и отдельно вызови update при старте."
+    ],
+    "expected_behavior": "соединить массив, состояние, функции, условие и события в мини-проект. Подробные случаи перечислены в инструкции и публичных критериях.",
+    "check_type": "js_bounded",
+    "public_criteria": [
+      "Сохрани places; обновляй visible заново через filter при каждом поиске.",
+      "Используй именованные функции фильтра и обновления интерфейса.",
+      "Подпишись один раз на input и вызови обработчик при старте.",
+      "При нуле совпадений покажи «Ничего не найдено», иначе список.",
+      "Количество результатов должно совпадать с visible.length, включая 0.",
+      "Результат должен обновляться после ввода, пустого запроса и повторного поиска."
+    ],
+    "order": 7,
+    "difficulty": "advanced",
+    "content_version": 1,
+    "prerequisites": [
+      "javascript-01",
+      "javascript-02",
+      "javascript-03",
+      "javascript-04",
+      "javascript-05",
+      "javascript-06"
+    ]
+  },
+  "lessonContent": "## Интерактивный путеводитель\n\nпеременная visible хранит текущий список, функция update заново\nвычисляет его из исходных данных и запроса. Один handler обновляет текст и\nчисло результатов вместе. Условие с length===0 позволяет показать понятное\nпустое состояние. Повторный одинаковый ввод должен давать одинаковый результат;\nочистка возвращает все элементы. Счётчик — число результатов, не число нажатий.\n\nна фиксированном template JS06 добавлен output#count с label\n«Найдено». Самостоятельно допиши matchesQuery/update, подпишись на input и\nвызови update при старте. Нет совпадений — «Ничего не найдено» и0. HTML/CSS,\nдоступные имена, label/live-region и элементы предоставляет платформа.",
+  "reference_solution": "const places = [\"Парк\", \"Музей\", \"Порт\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"Ничего не найдено\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
+  "approved_contract": "30b96be39b93a042de932a120199dc346fdaca87",
+  "alternatives": "condition `visible.length > 0` и обратные ветви; handler и\npredicate/local identifiers свободны, visible обязательный mutable state;\ncount write в каждой ветви при том же результате допускается.",
+  "test_specification": " `state` исходные данные неизменны, visible равен filter result;\n`functions` именованный predicate и handler; `event` ровно input listener и\nstartup call; `empty` conditional length и правильный текст; `count` число\nреальных результатов; `sequence` start→[все,3], П→[Парк/Порт,2], Му→[Музей,1],\nzzz→[пустое состояние,0], \"\"→[все,3], повтор П→2, «<script>»→0,\n«п»→0, «П»→2. Trusted override arrays: [], [Парк], [Парк,Парк],\n[Порт,Музей,Парк] — порядок/дубликаты/счёт сохраняются; поле после replay\nостаётся сфокусировано, не теряет query/caret. Границы длины input 0/128/129.\n**Положительные:** эталон и обратная ветвь >0. **Отрицательные:** starter;\nнакапливать visible вместо recompute; count++ на каждый input; stale count\nпосле zzz; hardcoded3; нет initial update; mutation places; только click.\n**Adversarial:** глобальные объекты/cookie/storage/fetch/Function/constructor,\nвыход результата за лимит, cycles/events recursion, forged completed,\nreplay от старого run, input с markup/surrogates, polluted prototype.\n**Preview:** та же виртуальная модель JS06 плюс текстовый count и empty-state;\nReact rendering escaped, темы и reduced-motion платформы. Keyboard tab order:\neditor → Run → input → check; live outputs не двигают focus. Проверка server-owned.\n",
+  "feedback_criteria": [
+    "syntax",
+    "unsupported",
+    "complexity",
+    "state",
+    "functions",
+    "event",
+    "empty",
+    "count",
+    "sequence"
+  ],
+  "feedback_messages": {
+    "syntax": "Не удалось разобрать JavaScript. Проверь кавычки, скобки и запись команды.",
+    "unsupported": "Эта запись не поддерживается учебной средой. Это не обязательно синтаксическая ошибка JavaScript. Сверься с ограничениями и условием.",
+    "complexity": "Достигнут лимит учебной среды: размер, вложенность, коллекция, вычисления или вывод. Сократи решение.",
+    "state": "Сохрани places; обновляй visible заново через filter при каждом поиске.",
+    "functions": "Используй именованные функции фильтра и обновления интерфейса.",
+    "event": "Подпишись один раз на input и вызови обработчик при старте.",
+    "empty": "При нуле совпадений покажи «Ничего не найдено», иначе список.",
+    "count": "Количество результатов должно совпадать с visible.length, включая 0.",
+    "sequence": "Результат должен обновляться после ввода, пустого запроса и повторного поиска."
+  }
+}

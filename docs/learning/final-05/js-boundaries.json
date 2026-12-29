@@ -1,0 +1,305 @@
+[
+  {
+    "id": "source8192/N",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                ",
+    "accepted": true
+  },
+  {
+    "id": "source8192/N+1",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                 ",
+    "accepted": false
+  },
+  {
+    "id": "tokens1024/N",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+    "accepted": true
+  },
+  {
+    "id": "tokens1024/N+1",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": ";;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;;",
+    "accepted": false
+  },
+  {
+    "id": "nesting12/N",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "((((((((((((0))))))))))));",
+    "accepted": true
+  },
+  {
+    "id": "nesting12/N+1",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "(((((((((((((0)))))))))))));",
+    "accepted": false
+  },
+  {
+    "id": "comments1024/N",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "/*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/",
+    "accepted": true
+  },
+  {
+    "id": "comments1024/N+1",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "/*xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx*/",
+    "accepted": false
+  },
+  {
+    "id": "digits6/N",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "999999;",
+    "accepted": true
+  },
+  {
+    "id": "digits6/N+1",
+    "stage": "preflight",
+    "mission": "javascript-07",
+    "code": "9999999;",
+    "accepted": false
+  },
+  {
+    "id": "string128/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "console.log(\"\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\");",
+    "accepted": true
+  },
+  {
+    "id": "string128/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "console.log(\"\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\ud83d\ude00\");",
+    "accepted": false
+  },
+  {
+    "id": "bindings16/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const v0=0;const v1=0;const v2=0;const v3=0;const v4=0;const v5=0;const v6=0;const v7=0;const v8=0;const v9=0;const v10=0;const v11=0;const v12=0;const v13=0;const v14=0;const v15=0;",
+    "accepted": true
+  },
+  {
+    "id": "bindings16/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const v0=0;const v1=0;const v2=0;const v3=0;const v4=0;const v5=0;const v6=0;const v7=0;const v8=0;const v9=0;const v10=0;const v11=0;const v12=0;const v13=0;const v14=0;const v15=0;const v16=0;",
+    "accepted": false
+  },
+  {
+    "id": "functions4/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "function f0() { return 0; }function f1() { return 0; }function f2() { return 0; }function f3() { return 0; }",
+    "accepted": true
+  },
+  {
+    "id": "functions4/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "function f0() { return 0; }function f1() { return 0; }function f2() { return 0; }function f3() { return 0; }function f4() { return 0; }",
+    "accepted": false
+  },
+  {
+    "id": "parameters2/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "function f(a,b) { return 0; }",
+    "accepted": true
+  },
+  {
+    "id": "parameters2/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "function f(a,b,c) { return 0; }",
+    "accepted": false
+  },
+  {
+    "id": "statements32/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);",
+    "accepted": true
+  },
+  {
+    "id": "statements32/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);",
+    "accepted": false
+  },
+  {
+    "id": "array32/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=[\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\"];",
+    "accepted": true
+  },
+  {
+    "id": "array32/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=[\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\",\"x\"];",
+    "accepted": false
+  },
+  {
+    "id": "integer1000000/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const a=999999+1;console.log(a);",
+    "accepted": true
+  },
+  {
+    "id": "integer1000000/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const a=999999+2;console.log(a);",
+    "accepted": false
+  },
+  {
+    "id": "depth12/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=0+(0+(0+(0+(0+(0+(0+(0+(0))))))));",
+    "accepted": true
+  },
+  {
+    "id": "depth12/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=0+(0+(0+(0+(0+(0+(0+(0+(0+(0)))))))));",
+    "accepted": false
+  },
+  {
+    "id": "nodes512/N",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=(((((((-0+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))+((((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))))+((((((0+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))+((((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))));",
+    "accepted": true
+  },
+  {
+    "id": "nodes512/N+1",
+    "stage": "compile",
+    "mission": "javascript-07",
+    "code": "const a=(((((((0+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))+((((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))))+(((((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))+((((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0)))))+(((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))+((((0+0)+(0+0))+((0+0)+(0+0)))+(((0+0)+(0+0))+((0+0)+(0+0))))))));",
+    "accepted": false
+  },
+  {
+    "id": "stdout16/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);",
+    "accepted": true
+  },
+  {
+    "id": "stdout16/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);console.log(0);",
+    "accepted": false
+  },
+  {
+    "id": "output2048/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const list=document.querySelector(\"#list\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");list.textContent=\"xxxxxxxxxxxxxxxx\";",
+    "accepted": true
+  },
+  {
+    "id": "output2048/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const list=document.querySelector(\"#list\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");console.log(\"xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx\");list.textContent=\"xxxxxxxxxxxxxxxxx\";",
+    "accepted": false
+  },
+  {
+    "id": "listeners1/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const query=document.querySelector(\"#query\");function f() {}query.addEventListener(\"input\",f);",
+    "accepted": true
+  },
+  {
+    "id": "listeners1/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "const query=document.querySelector(\"#query\");function f() {}query.addEventListener(\"input\",f);query.addEventListener(\"input\",f);",
+    "accepted": false
+  },
+  {
+    "id": "events16/N",
+    "stage": "run",
+    "mission": "javascript-06",
+    "code": "const query=document.querySelector(\"#query\");function f() {}query.addEventListener(\"input\",f);",
+    "events": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "accepted": true
+  },
+  {
+    "id": "events16/N+1",
+    "stage": "run",
+    "mission": "javascript-06",
+    "code": "const query=document.querySelector(\"#query\");function f() {}query.addEventListener(\"input\",f);",
+    "events": [
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      "",
+      ""
+    ],
+    "accepted": false
+  },
+  {
+    "id": "calls4/N",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "function f0() { return f1();}function f1() { return f2();}function f2() { return f3();}function f3() { return 0;}console.log(f0());",
+    "accepted": true
+  },
+  {
+    "id": "calls4/N+1",
+    "stage": "run",
+    "mission": "javascript-07",
+    "code": "function f0() { return f1();}function f1() { return f2();}function f2() { return f3();}function f3() { return f4();}function f4() { return 0;}console.log(f0());",
+    "accepted": false
+  }
+]

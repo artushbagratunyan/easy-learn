@@ -55,7 +55,9 @@ def main():
     parser.add_argument('--html04', action='store_true', help='After baseline gates, publish/test HTML-04 in the disposable DB.')
     parser.add_argument('--html-island', action='store_true', help='Include HTML-04 and the full approved 7/7 HTML path, catalog 10/29.')
     parser.add_argument('--css-kingdom', action='store_true', help='After full HTML gates, publish/test CSS7/7 and catalog16/29.')
+    parser.add_argument('--javascript-city', action='store_true', help='After CSS, publish/test J-A JS7/7 and catalog22/29.')
     args = parser.parse_args()
+    args.css_kingdom = args.css_kingdom or args.javascript_city
     args.html_island = args.html_island or args.css_kingdom
     args.html04 = args.html04 or args.html_island
     if args.pilot and not args.final_sprint:
@@ -182,10 +184,31 @@ def main():
                             failures.append(browser_name)
                     if failures:
                         raise RuntimeError('CSS Kingdom browser checks failed: ' + ', '.join(failures))
+                if args.javascript_city:
+                    subprocess.run([python, 'tools/build_js_content.py', '--check'], cwd=ROOT, env=env, check=True)
+                    subprocess.run(['node', 'tools/sync_js_manifest.mjs', '--check'], cwd=ROOT, env=env, check=True)
+                    subprocess.run([python, 'tools/check_js_parity.py'], cwd=ROOT, env=env, check=True, timeout=120)
+                    subprocess.run(['node', 'tools/check_js_native.mjs'], cwd=ROOT, env=env, check=True, timeout=120)
+                    subprocess.run([python, 'manage.py', 'publish_javascript_city', '--dry-run'], cwd=ROOT / 'backend', env=env, check=True)
+                    subprocess.run([python, 'manage.py', 'publish_javascript_city'], cwd=ROOT / 'backend', env=env, check=True)
+                    for command in ('seed_learning_catalog', 'publish_wave31', 'publish_html_island', 'publish_intro_missions', 'publish_css_kingdom', 'publish_javascript_city'):
+                        subprocess.run([python, 'manage.py', command], cwd=ROOT / 'backend', env=env, check=True)
+                    env['JS_DISPOSABLE_GATE'] = '1'
+                    env['JS_GATE_PYTHON'] = python
+                    failures = []
+                    for browser_name in ('chromium', 'firefox', 'edge'):
+                        subprocess.run(reset_rates, cwd=ROOT / 'backend', env=env, check=True)
+                        restart_owned_backend(children, commands, handles, env)
+                        env['FINAL_SPRINT_BROWSER'] = browser_name
+                        result = subprocess.run(['node', 'tools/js_city_browser_check.mjs'], cwd=ROOT, env=env, timeout=480)
+                        if result.returncode:
+                            failures.append(browser_name)
+                    if failures:
+                        raise RuntimeError('JavaScript City browser checks failed: ' + ', '.join(failures))
             for file in Path(temp).iterdir():
                 if file.name.startswith(('server-', 'gate.sqlite3')) and file.is_file():
                     if any(marker in file.read_bytes() for marker in
-                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel', b'final04-css-source-sentinel')):
+                           (b'wave31-learner-code-sentinel', b'final03-document-source-sentinel', b'final04-css-source-sentinel', b'final05-js-source-sentinel')):
                         raise AssertionError('Learner source marker persisted in disposable database or server log.')
             print('PASS synthetic learner code absent from disposable SQLite and server logs')
         finally:

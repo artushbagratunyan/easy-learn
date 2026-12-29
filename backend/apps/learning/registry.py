@@ -22,8 +22,8 @@ PREREQUISITES = {
     "javascript-02": ("javascript-01",),
     "javascript-03": ("javascript-02",),
     "javascript-04": ("javascript-02",),
-    "javascript-05": ("javascript-04",),
-    "javascript-06": ("javascript-04", "javascript-05"),
+    "javascript-05": ("javascript-03", "javascript-04"),
+    "javascript-06": ("html-05", "javascript-04", "javascript-05"),
     "javascript-07": tuple(f"javascript-0{number}" for number in range(1, 7)),
     "python-01": (),
     "python-02": ("python-01",),
@@ -36,6 +36,7 @@ PREREQUISITES = {
 }
 
 APPROVED_CHECK_TYPES = {
+    **{f'javascript-0{number}': 'js_bounded' for number in range(2, 8)},
     **{f'css-0{number}': 'css_structure' for number in range(2, 8)},
     **{f"html-0{number}": "html_structure" for number in range(1, 8)},
     "css-01": "css_portal", "javascript-01": "js_greeting", "python-01": "python_greeting",
