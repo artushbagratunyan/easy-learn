@@ -11,7 +11,7 @@ export default function JsPreview({mission,code}) {
   const [snapshot,setSnapshot]=useState(null),[query,setQuery]=useState(''),[error,setError]=useState('');
   const [water,setWater]=useState('5'),[search,setSearch]=useState('0'),[returned,setReturned]=useState(null);
   const profile=manifest[mission.id],interactive=['javascript-06','javascript-07'].includes(mission.id);
-  useEffect(()=>{active.current=null;events.current=0;setSnapshot(null);setError('');setQuery('');setReturned(null);},[code,mission.id,mission.content_version]);
+  useEffect(()=>{if(active.current?.source===code)return;active.current=null;events.current=0;setSnapshot(null);setError('');setQuery('');setReturned(null);},[code,mission.id,mission.content_version]);
   const report=err=>{active.current=null;setSnapshot(null);setReturned(null);setError(profile.messages[err instanceof ModelError?err.kind:'unsupported']||profile.messages.unsupported);};
   const start=(nextWater=water,nextSearch=search)=>{
     try {
@@ -19,7 +19,7 @@ export default function JsPreview({mission,code}) {
       const machine=new JsMachine(program,{overrides:mission.id==='javascript-03'?{water:Number(nextWater)}:{}}).start();
       let value=null;
       if(mission.id==='javascript-05') { const fixture=searchCases[Number(nextSearch)];value=machine.invoke('findPlace',[[...fixture.items],fixture.query]); }
-      active.current={source:code,machine};events.current=0;setQuery('');setError('');setReturned(value);setSnapshot(machine.snapshot());
+      active.current={source:code,machine};events.current=0;setQuery('');setError('');setReturned(value);setSnapshot({source:code,data:machine.snapshot()});
     } catch(err) { report(err); }
   };
   const input=text=>{
@@ -27,10 +27,10 @@ export default function JsPreview({mission,code}) {
     if(!active.current||active.current.source!==code)return;
     try {
       if(++events.current>16)throw new ModelError('complexity');
-      active.current.machine.event(text);setSnapshot(active.current.machine.snapshot());
+      active.current.machine.event(text);setSnapshot({source:code,data:active.current.machine.snapshot()});
     } catch(err) { report(err); }
   };
-  const current=active.current?.source===code&&snapshot;
+  const current=active.current?.source===code&&snapshot?.source===code&&snapshot.data;
   return <div className="js-model" role="region" aria-label="Учебная модель JavaScript">
     <p>Ограниченная учебная модель JavaScript. Она поддерживает только конструкции задания.
       Валидный JavaScript за пределами профиля здесь не поддерживается. Завершение подтверждает сервер.</p>

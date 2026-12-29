@@ -62,6 +62,11 @@ def cases():
             add(n, f'A-{i:02}', refs[n] + '\n' + attack, False)
         for i, bad in enumerate((refs[n] + ')', refs[n] + '/*', 'x' * 8193, '\ud800', refs[n] + '\0')):
             add(n, f'A-malformed-{i}', bad, False)
+        for i, stress in enumerate(('console.log(' + '- ' * 510 + '1);',
+                'let x=0;x=' + 'x=' * 400 + '0;',
+                'let x=0;console.log(x' + '.length' * 400 + ');',
+                'console.log(' + '0+' * 400 + '0);')):
+            add(n, f'A-parser-stress-{i}', stress, False)
     for n in (6, 7):
         for query in ('', 'П', 'Му', 'zzz', 'п', '<img>', '😀', 'x' * 128, 'x' * 129):
             add(n, f'M-query-{len(result)}', refs[n], None, query=query, events=['П', '', 'zzz', 'Му'])

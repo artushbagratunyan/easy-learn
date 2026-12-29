@@ -63,7 +63,7 @@ def preflight(source):
         bound('source', len(source.encode('utf-8')))
     except UnicodeError:
         reject()
-    i, tokens, comments, stack = 0, 0, 0, []
+    i, tokens, comments, stack, stream = 0, 0, 0, [], []
     while i < len(source):
         c = source[i]
         if c in ' \t\r\n':
@@ -102,6 +102,7 @@ def preflight(source):
             if i == len(source):
                 reject('syntax')
             i += 1
+            stream.append('@string')
             continue
         if c.isascii() and (c.isalpha() or c in '_$'):
             start = i
@@ -110,6 +111,7 @@ def preflight(source):
                 i += 1
             if source[start:i] in OUTSIDE_KEYWORDS:
                 reject()
+            stream.append(source[start:i])
             continue
         if c.isascii() and c.isdigit():
             start = i
@@ -119,9 +121,11 @@ def preflight(source):
             if not raw.isdecimal() or len(raw) > 1 and raw[0] == '0':
                 reject()
             bound('digits', len(raw))
+            stream.append('@number')
             continue
         operator = next((op for op in ('===', '!==', '>=', '<=', '+=') if source.startswith(op, i)), None)
         if operator:
+            stream.append(operator)
             i += len(operator)
             continue
         if c not in '{}[]();,.=+-<>':
@@ -135,9 +139,22 @@ def preflight(source):
         elif c in '}])':
             if not stack or stack.pop() != {'}': '{', ']': '[', ')': '('}[c]:
                 reject('syntax')
+        stream.append(c)
         i += 1
     if stack:
         reject('syntax')
+    assignments = 0
+    for index, token in enumerate(stream):
+        if token == ';':
+            assignments = 0
+        elif token in ('=', '+='):
+            assignments += 1
+            if assignments > 1:
+                reject()  # Nested assignment expressions are outside this profile.
+        if token == '-' and stream[max(0, index - 2):index + 1] == ['-', '-', '-']:
+            reject()  # Unary '-' only takes a literal; no unbounded unary chain.
+        if token == '.' and (index >= 2 and stream[index - 2] == '.' or index and stream[index - 1] in (')', ']')):
+            reject()  # Host/member/call-result chains are never supported.
     return dict(tokens=tokens, comments=comments)
 
 

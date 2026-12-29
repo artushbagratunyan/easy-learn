@@ -468,6 +468,30 @@
     "passed": false
   },
   {
+    "mission": "javascript-02",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-02",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-02",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-02",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
+    "passed": false
+  },
+  {
     "mission": "javascript-03",
     "id": "A-00",
     "code": "const water = 5;\nif (water >= 3) {\n  console.log(\"\u041c\u043e\u0436\u043d\u043e \u0438\u0434\u0442\u0438\");\n} else {\n  console.log(\"\u041d\u0443\u0436\u043d\u0430 \u0432\u043e\u0434\u0430\");\n}\nwhile (true) {}",
@@ -657,6 +681,30 @@
     "mission": "javascript-03",
     "id": "A-malformed-4",
     "code": "const water = 5;\nif (water >= 3) {\n  console.log(\"\u041c\u043e\u0436\u043d\u043e \u0438\u0434\u0442\u0438\");\n} else {\n  console.log(\"\u041d\u0443\u0436\u043d\u0430 \u0432\u043e\u0434\u0430\");\n}\u0000",
+    "passed": false
+  },
+  {
+    "mission": "javascript-03",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-03",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-03",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-03",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
     "passed": false
   },
   {
@@ -852,6 +900,30 @@
     "passed": false
   },
   {
+    "mission": "javascript-04",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-04",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-04",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-04",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
+    "passed": false
+  },
+  {
     "mission": "javascript-05",
     "id": "A-00",
     "code": "function findPlace(items, query) {\n  return items.indexOf(query);\n}\nconsole.log(findPlace([\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\"], \"\u041c\u0443\u0437\u0435\u0439\"));\nwhile (true) {}",
@@ -1041,6 +1113,30 @@
     "mission": "javascript-05",
     "id": "A-malformed-4",
     "code": "function findPlace(items, query) {\n  return items.indexOf(query);\n}\nconsole.log(findPlace([\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\"], \"\u041c\u0443\u0437\u0435\u0439\"));\u0000",
+    "passed": false
+  },
+  {
+    "mission": "javascript-05",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-05",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-05",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-05",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
     "passed": false
   },
   {
@@ -1236,6 +1332,30 @@
     "passed": false
   },
   {
+    "mission": "javascript-06",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-06",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-06",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-06",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
+    "passed": false
+  },
+  {
     "mission": "javascript-07",
     "id": "A-00",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();\nwhile (true) {}",
@@ -1428,8 +1548,32 @@
     "passed": false
   },
   {
+    "mission": "javascript-07",
+    "id": "A-parser-stress-0",
+    "code": "console.log(- - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - - 1);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-07",
+    "id": "A-parser-stress-1",
+    "code": "let x=0;x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=x=0;",
+    "passed": false
+  },
+  {
+    "mission": "javascript-07",
+    "id": "A-parser-stress-2",
+    "code": "let x=0;console.log(x.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length.length);",
+    "passed": false
+  },
+  {
+    "mission": "javascript-07",
+    "id": "A-parser-stress-3",
+    "code": "console.log(0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0+0);",
+    "passed": false
+  },
+  {
     "mission": "javascript-06",
-    "id": "M-query-238",
+    "id": "M-query-262",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "",
     "events": [
@@ -1441,7 +1585,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-239",
+    "id": "M-query-263",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "\u041f",
     "events": [
@@ -1453,7 +1597,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-240",
+    "id": "M-query-264",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "\u041c\u0443",
     "events": [
@@ -1465,7 +1609,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-241",
+    "id": "M-query-265",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "zzz",
     "events": [
@@ -1477,7 +1621,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-242",
+    "id": "M-query-266",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "\u043f",
     "events": [
@@ -1489,7 +1633,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-243",
+    "id": "M-query-267",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "<img>",
     "events": [
@@ -1501,7 +1645,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-244",
+    "id": "M-query-268",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "\ud83d\ude00",
     "events": [
@@ -1513,7 +1657,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-245",
+    "id": "M-query-269",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     "events": [
@@ -1525,7 +1669,7 @@
   },
   {
     "mission": "javascript-06",
-    "id": "M-query-246",
+    "id": "M-query-270",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction applyFilter() {\n  const matches = places.filter(matchesQuery);\n  list.textContent = matches.join(\", \");\n}\nquery.addEventListener(\"input\", applyFilter);\napplyFilter();",
     "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     "events": [
@@ -1537,7 +1681,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-247",
+    "id": "M-query-271",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "",
     "events": [
@@ -1549,7 +1693,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-248",
+    "id": "M-query-272",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "\u041f",
     "events": [
@@ -1561,7 +1705,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-249",
+    "id": "M-query-273",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "\u041c\u0443",
     "events": [
@@ -1573,7 +1717,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-250",
+    "id": "M-query-274",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "zzz",
     "events": [
@@ -1585,7 +1729,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-251",
+    "id": "M-query-275",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "\u043f",
     "events": [
@@ -1597,7 +1741,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-252",
+    "id": "M-query-276",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "<img>",
     "events": [
@@ -1609,7 +1753,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-253",
+    "id": "M-query-277",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "\ud83d\ude00",
     "events": [
@@ -1621,7 +1765,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-254",
+    "id": "M-query-278",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     "events": [
@@ -1633,7 +1777,7 @@
   },
   {
     "mission": "javascript-07",
-    "id": "M-query-255",
+    "id": "M-query-279",
     "code": "const places = [\"\u041f\u0430\u0440\u043a\", \"\u041c\u0443\u0437\u0435\u0439\", \"\u041f\u043e\u0440\u0442\"];\nconst query = document.querySelector(\"#query\");\nconst list = document.querySelector(\"#list\");\nconst count = document.querySelector(\"#count\");\nlet visible = [];\nfunction matchesQuery(place) {\n  return place.includes(query.value);\n}\nfunction update() {\n  visible = places.filter(matchesQuery);\n  if (visible.length === 0) {\n    list.textContent = \"\u041d\u0438\u0447\u0435\u0433\u043e \u043d\u0435 \u043d\u0430\u0439\u0434\u0435\u043d\u043e\";\n  } else {\n    list.textContent = visible.join(\", \");\n  }\n  count.textContent = visible.length;\n}\nquery.addEventListener(\"input\", update);\nupdate();",
     "query": "xxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxxx",
     "events": [

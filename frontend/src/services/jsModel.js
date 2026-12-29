@@ -27,7 +27,7 @@ export function jsPreflight(source) {
   jsBound('source',bytes(source));
   // TextEncoder replaces lone surrogates; do not let that hide invalid input.
   for(const c of source) { const n=c.codePointAt(0); if(n>=0xd800&&n<=0xdfff)reject(); }
-  let i=0,tokens=0,comments=0;const stack=[];
+  let i=0,tokens=0,comments=0;const stack=[],stream=[];
   while(i<source.length) {
     const c=source[i];
     if(' \t\r\n'.includes(c)) { i++;continue; }
@@ -47,22 +47,28 @@ export function jsPreflight(source) {
         else if(source.codePointAt(i)>0xffff)i++;
         jsBound('string',++length);i++;
       }
-      if(i===source.length)reject('syntax');i++;continue;
+      if(i===source.length)reject('syntax');i++;stream.push('@string');continue;
     }
-    if(/[A-Za-z_$]/.test(c)) { const start=i;i++;while(i<source.length&&/[A-Za-z0-9_$]/.test(source[i]))i++;if(outsideKeywords.has(source.slice(start,i)))reject();continue; }
+    if(/[A-Za-z_$]/.test(c)) { const start=i;i++;while(i<source.length&&/[A-Za-z0-9_$]/.test(source[i]))i++;const word=source.slice(start,i);if(outsideKeywords.has(word))reject();stream.push(word);continue; }
     if(/[0-9]/.test(c)) {
       const start=i;while(i<source.length&&/[A-Za-z0-9._]/.test(source[i]))i++;
       const raw=source.slice(start,i);if(!/^[0-9]+$/.test(raw)||(raw.length>1&&raw[0]==='0'))reject();
-      jsBound('digits',raw.length);continue;
+      jsBound('digits',raw.length);stream.push('@number');continue;
     }
     const operator=['===','!==','>=','<=','+='].find(op=>source.startsWith(op,i));
-    if(operator) { i+=operator.length;continue; }
+    if(operator) { stream.push(operator);i+=operator.length;continue; }
     if(!'{}[]();,.=+-<>'.includes(c)||['++','--','=>','==','-=','<<','>>'].includes(source.slice(i,i+2)))reject();
     if('{[('.includes(c)) { stack.push(c);jsBound('nesting',stack.length); }
     else if('}])'.includes(c)&&(!stack.length||stack.pop()!==({'}':'{',']':'[',')':'('})[c]))reject('syntax');
-    i++;
+    stream.push(c);i++;
   }
   if(stack.length)reject('syntax');
+  let assignments=0;
+  for(let j=0;j<stream.length;j++) {
+    const token=stream[j];if(token===';')assignments=0;else if(['=','+='].includes(token)&&++assignments>1)reject();
+    if(token==='-'&&stream.slice(Math.max(0,j-2),j+1).join(',')==='-,-,-')reject();
+    if(token==='.'&&(j>=2&&stream[j-2]==='.'||j>0&&[')',']'].includes(stream[j-1])))reject();
+  }
   return {tokens,comments};
 }
 

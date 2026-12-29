@@ -74,6 +74,7 @@ try {
        expected=m.snapshot();
      } catch(e) { kind=e.kind||'unsupported'; }
      await page.getByRole('button',{name:'Запустить модель',exact:true}).click();
+     assert.equal(await input.inputValue(),c.code,'preview never resets the edited source');
      if(kind) {
        await page.locator('.js-model-status').filter({hasText:packets[id].feedback_messages[kind]}).waitFor();
        assert.equal(await page.locator('.js-model-stdout').count(),0);
@@ -88,8 +89,8 @@ try {
    await input.fill(reference);await page.getByRole('button',{name:'Запустить модель',exact:true}).click();
    await page.locator('.js-model-status').filter({hasText:'Модель обновлена.'}).waitFor();
    if(id==='javascript-03') {
-     await page.getByLabel('Запас воды',{exact:true}).selectOption('2');await page.getByText('Нужна вода',{exact:true}).waitFor();
-     await page.getByLabel('Запас воды',{exact:true}).selectOption('3');await page.getByText('Можно идти',{exact:true}).waitFor();
+     await page.getByRole('combobox',{name:'Запас воды',exact:true}).selectOption('2');await page.getByText('Нужна вода',{exact:true}).waitFor();
+     await page.getByRole('combobox',{name:'Запас воды',exact:true}).selectOption('3');await page.getByText('Можно идти',{exact:true}).waitFor();
    }
    if(id==='javascript-05') {
      await page.getByLabel('Пример поиска',{exact:true}).selectOption('3');assert.equal(await page.getByLabel('Результат поиска').textContent(),'-1');
