@@ -1,5 +1,11 @@
 # Безопасность Easy Learn
 
+> **FINAL-05A:** [модель угроз JavaScript](docs/security/final-05-javascript-threat-model.md)
+> и [точный язык/миссии](docs/final-sprint/17-javascript-city-contract.md) —
+> PROPOSED. Новый AST evaluator/virtual DOM требует утверждения владельца;
+> реализация остановлена на checkpoint. Существующие JS01/CSP/sandbox/progress
+> сохранены. [Независимое ревью CSS/Terra](docs/final-sprint/16-final-05-cross-review.md).
+
 > **FINAL-04B:** новые CSS AST/finite IR и fixed-template/hash-only preview
 > проверяются отдельно от прежнего HTML/introCSS01. CSP/sandbox/CSRF/Origin/rates
 > и server-owned progress не ослаблены. [Review](docs/security/final-04-css-implementation-review.md).

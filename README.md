@@ -2,7 +2,18 @@
 
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
-## Состояние проекта — FINAL-04B
+## Состояние проекта — FINAL-05A, архитектурная контрольная точка
+
+Независимое [ревью PR44/45](docs/final-sprint/16-final-05-cross-review.md)
+и локальные исправления подготовлены в `feature/final-sprint-05` от HEAD PR45.
+Полные [JS02–07 контракты](docs/final-sprint/17-javascript-city-contract.md) и
+[threat model](docs/security/final-05-javascript-threat-model.md) **PROPOSED**:
+новый bounded evaluator/virtual DOM требует решения владельца. Реализация новых
+JS-миссий не начата, JS01/v1 сохранён. Runtime **16/29**, JS **1/7**;
+22/29 — будущая цель. [Проверки и риски](docs/final-sprint/18-final-05-delivery.md)
+· [план продолжения](docs/final-sprint/19-final-05-continuation.md).
+
+## Реализованная база — FINAL-04B
 
 Это прототип, а не публичный production-релиз. [План подготовки инфраструктуры](docs/final-sprint/14-production-readiness-plan.md) перечисляет необходимые проверки без утверждения, что они проведены.
 

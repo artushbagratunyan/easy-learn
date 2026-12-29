@@ -1,6 +1,16 @@
 # Easy Learn — последовательный план работ
 
-> **FINAL-04B (текущий этап):** весь пакет 04A на HEAD16aa445 APPROVED.
+> **FINAL-05A — текущая контрольная точка:** по новому заданию владельца
+> выполнены независимое ревью PR44/45, локальные CSS/CI исправления и полный
+> [пакет JS02–07](docs/final-sprint/17-javascript-city-contract.md) с
+> [threat model](docs/security/final-05-javascript-threat-model.md).
+> **PROPOSED, ожидает архитектурного approval; 05-B не начат.** Runtime16/29,
+> JS1/7; 22/29 не заявляется. [Результаты](docs/final-sprint/18-final-05-delivery.md).
+> Новая feature/final-sprint-05 от проверенного HEAD45, исходные ветки44/45
+> не меняются. Запреты начала FINAL-05 ниже относятся к прежним заданиям.
+> Merge/deployment/release/Python/accounts/gamification остаются запрещены.
+
+> **FINAL-04B (исторический этап):** весь пакет 04A на HEAD16aa445 APPROVED.
 > CSS-02–07 реализованы в feature/final-sprint-04 / PR #44; после
 > publish_css_kingdom runtime16/29, CSS7/7 и HTML7/7.
 > [Evidence/report13](docs/final-sprint/13-css-kingdom-implementation.md).
