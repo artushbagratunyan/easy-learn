@@ -1,0 +1,12 @@
+{
+  "status": "RESOLVED_OWNER_APPROVED_VARIANT_1",
+  "trace_snapshots": 64,
+  "each_snapshot_bytes": 1024,
+  "trace_payload_bytes": 65536,
+  "full_fixture_including_trace_bytes": 66647,
+  "approved_full_fixture_limit": 8192,
+  "proof": "A complete wire representation containing a 65536-byte trace cannot be <=8192 bytes. Keeping both caps makes the positive trace N unreachable in this interpretation.",
+  "resolution": "Owner approved variant1: public snapshot/return8192, private trace65536, combined memory262144; independent N/N+1 and fail closed. Trace never crosses Attempt API/persistence. See25-final-06b-approval.md.",
+  "limits_changed": false,
+  "source_execution": false
+}
