@@ -1,5 +1,10 @@
 # Матрица готовности 29 миссий
 
+**FINAL-04B:** CSS7/7, HTML7/7, runtime16/29 после явной публикации.
+Шесть новых CSS v1 реализованы по APPROVED пакету HEAD16aa445.
+[Актуальный report/evidence](13-css-kingdom-implementation.md).
+Ручная QA NOT RUN (owner-deferred); следующие абзацы04A/03 — история.
+
 FINAL-04A: [полные проекты CSS-02–07 и одно утверждение](11-css-kingdom-contract.md)
 подготовлены, но **не утверждены и не реализованы**. **Дᴾ** — полный proposal
 в документах/JSON, **Ч(spec)** — есть test specifications, не выполненные новые
@@ -28,12 +33,12 @@ Runtime означает доступность в **одноразовой пр
 | html-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Явно утверждена, реализована; ручная приёмка NOT RUN (owner-deferred) |
 | html-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Явно утверждена, реализована; document profile; ручная приёмка NOT RUN (owner-deferred) |
 | css-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; PC/Android owner PASS, полный трек не реализован |
-| css-02 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
-| css-03 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
-| css-04 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
-| css-05 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
-| css-06 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
-| css-07 | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | Дᴾ | — | — | Ч(spec) | PENDING: точное owner approval FINAL-04A; затем FINAL-04B |
+| css-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
+| css-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
+| css-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
+| css-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
+| css-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
+| css-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | Реализована по APPROVED контракту; manual NOT RUN (owner-deferred), см. report13 |
 | javascript-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; DOM/events перенесены в будущие 06/07 |
 | javascript-02 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |
 | javascript-03 | П | — | — | — | — | — | — | — | — | BLOCKED: контент и стратегия безопасной проверки |

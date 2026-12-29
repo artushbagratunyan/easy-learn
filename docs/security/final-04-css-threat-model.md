@@ -1,6 +1,9 @@
 # FINAL-04A — CSS threat model и обязательный preview gate
 
-**PROPOSED, требуется утверждение COUnT вместе со всеми шестью рубриками.**
+**APPROVED COUnT на HEAD16aa445 вместе со всеми шестью рубриками.**
+Реализация и покрытие проверками: [FINAL-04B review](final-04-css-implementation-review.md)
+и [report13](../final-sprint/13-css-kingdom-implementation.md). Тестовые требования
+ниже сохранены; исторический research04A не подменяет актуальный runtime gate.
 Это проект новой границы доверия, не объявление безопасного runtime.
 Исходный dev `746c18e5c44f2e9c4b538829d09cda8033c6c0bb`; реальный каталог 10/29.
 [Общий контракт](../final-sprint/11-css-kingdom-contract.md) задаёт точный язык,
@@ -198,3 +201,10 @@ style. Прямой page.setContent был нестабилен (context closed)
 как evidence завершённого probe. Репродукция/helper и future gate — в плане.
 Новый общий adversarial parser corpus, Firefox/Chrome для нового профиля и physical
 QA — **NOT RUN**; их нельзя объявить PASS по research одному браузеру.
+
+## Ограничение публичных рубрик
+
+`private_criteria`, reference и все тестовые спецификации публичного репозитория
+не секретны. API/bundle их не отправляет как лишние поля; это minimization,
+не контроль доступа и не anti-cheat. Security properties не должны зависеть
+от незнания правильного CSS или содержимого этих документов.

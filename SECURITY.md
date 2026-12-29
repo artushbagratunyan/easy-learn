@@ -1,5 +1,14 @@
 # Безопасность Easy Learn
 
+> **FINAL-04B:** новые CSS AST/finite IR и fixed-template/hash-only preview
+> проверяются отдельно от прежнего HTML/introCSS01. CSP/sandbox/CSRF/Origin/rates
+> и server-owned progress не ослаблены. [Review](docs/security/final-04-css-implementation-review.md).
+> `private_criteria` и reference публичного repo не секретны; исключение из API
+> является payload minimization, не anti-cheat или доказательством самостоятельности.
+> Native style integrity fail-closed: без Web Crypto (HTTPS/localhost) preview
+> недоступен; raw CSS/unsafe-inline fallback отсутствует.
+
+
 > **FINAL-03 / HTML-05–07:** точные рубрики и bounded HTML5 fragment/document
 > parsing; явные закрытия, namespace/unknown attrs/duplicate attrs/repair reject.
 > Для HTML-07 новый scoped typed document preview без DOMParser/innerHTML.

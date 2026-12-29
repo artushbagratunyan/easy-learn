@@ -1,4 +1,10 @@
-# FINAL-04 — план реализации после контракта и журнал FINAL-04A
+# FINAL-04 — утверждённый план и исторический журнал FINAL-04A
+
+**FINAL-04B:** весь пакет на HEAD16aa445 явно утверждён COUnT. Повторные
+согласования не требуются в пределах этих рубрик/границ. Текущая реализация
+CSS7/7, публикация16/29 и evidence описаны в [report13](13-css-kingdom-implementation.md).
+Разделы ниже сохраняют исходный план и историю 04A; отметки NOT IMPLEMENTED /
+10/29 относятся к тому документационному этапу, не к текущему runtime.
 
 **FINAL-04A — только контент/security design.** Точные JSON/rubrics и threat model
 ещё ожидают одного решения COUnT. Runtime сохраняет HTML7/7 и 10/29. Этот PR
@@ -21,8 +27,8 @@ PR42/43 merged; main `65cd96b32114ce9ecb8004b58514990512bccf1e`. Расхожд�
   [06](../learning/final-04/css-06-v1.json), [07](../learning/final-04/css-07-v1.json).
 - [Threat model, static hash profile и 30 adversarial cases](../security/final-04-css-threat-model.md).
 
-**Decision: PENDING.** Нужна одна явная фраза утверждения всего пакета, не шесть
-поэтапных вопросов. Одобрение общих целей из FINAL-02 не заменяет это решение.
+**Decision: APPROVED на HEAD16aa445.** Получено одно явное утверждение всего
+пакета и разрешение полной реализации в существующих ветке/PR #44.
 Внутри одобренной реализации routine dependency pinning/edits не требуют повторного
 архитектурного проектирования, если язык/допуски/границы неизменны. Изменение рубрик,
 доменов, sandbox/CSP или переход на другой preview origin требует отдельного review.
@@ -77,7 +83,7 @@ seed/update неизвестной пользовательской базы. Ge
   должны одинаково работать на server/client.
 - Before/after старые HTML/css01/JS01/Python01 data/Attempt/Completion/replay;
   publication repeat/dry-run/drift/rollback/missing validator; guest unlock граф,
-  private rule nonleakage, stable public API schema.
+  developer-field API minimization (not secrecy), stable public API schema.
 - HTTP: owner/CSRF/Origin/version409/body/source413/rate429, exact retry body/key,
   replay/conflict, expired guest/idempotency TTL, concurrency/disk fail-closed,
   retention cleanup, synthetic backup restore и planned native key rotation.

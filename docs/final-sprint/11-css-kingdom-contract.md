@@ -1,8 +1,10 @@
 # FINAL-04A — CSS Kingdom: единый контентный и security-контракт
 
-**Статус: PROPOSED / ожидает одного явного утверждения COUnT.** Цели из FINAL-02
-уже приняты; точные рубрики, конечные домены значений и preview ниже предлагаются
-на утверждение сейчас. Этот PR не реализует и не публикует CSS-02–07.
+**Статус: APPROVED.** COUnT явно утвердил весь пакет на HEAD
+`16aa445ab9a77ef45a5287547cbca6212875637d` и разрешил FINAL-04B в той же ветке/PR #44.
+Рубрики, конечные домены и security-границы ниже не изменены. Реализация и
+доказательства: [FINAL-04B report](13-css-kingdom-implementation.md). Повторного
+согласования отдельных миссий не требуется.
 Ручные PC/physical Android проверки текущей фазы — **NOT RUN (owner-deferred)**,
 не PASS; повторно не запрашиваются. Автоматический regression не заменяет их.
 
@@ -55,9 +57,9 @@ reference, тестовые строки, визуальные и mobile тре�
 | [CSS-06 Сетка сокровищ](../learning/final-04/css-06-v1.json) — Шесть ячеек: 3 колонки × 2 ряда. | `.treasure-grid { display: grid; grid-template-columns: repeat(2,1fr); gap: 0; }` | `.treasure-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; }` | AST Grid IR + fixture oracle; v1; prereq css-05 | Fixed HTML, finite enum stylesheet/hash, empty sandbox; no URLs/escapes/important; одно правило, без at-rules. |
 | [CSS-07 Остров на телефоне](../learning/final-04/css-07-v1.json) — ≤600px одна колонка; ≥601px три. | `.treasure-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; } @media (max-width: 600px) { .treasure-grid { grid-template-columns: repeat(2, 1fr); } }` | `.treasure-grid { display: grid; grid-template-columns: repeat(3,1fr); gap: 12px; } @media (max-width: 600px) { .treasure-grid { grid-template-columns: repeat(1, 1fr); } }` | AST base/media IR + 600/601 oracle; v1; prereq css-04, css-05, css-06 | Fixed HTML, finite enum stylesheet/hash, empty sandbox; no URLs/escapes/important; ровно один media600. |
 
-**Одно решение:** «Утверждаю весь FINAL-04A: CSS-02–07/v1 из шести JSON,
+**Полученное решение COUnT:** единым пакетом утверждены CSS-02–07/v1 из шести JSON,
 точные рубрики/допуски, конечный IR, fixed-template/hash-only CSS preview,
-threat model и план FINAL-04B». До такого ответа статус всего пакета PENDING.
+threat model и план FINAL-04B. Ответ получен на HEAD16aa445; пакет APPROVED.
 Утверждение не означает автоматического merge, публикации или release.
 
 ## 3. Педагогический порядок и зависимости
@@ -273,7 +275,9 @@ a11y/physical ergonomics review остаётся отдельным gate; owner-
 
 Шесть JSON содержат **36 positive / 60 negative** точных примеров плюс общий
 security corpus threat model. Это **спецификации, не выполненные runtime tests**.
-Новые parser/capability/publication отсутствуют. Не считать docs «6 готовыми миссиями».
+В FINAL-04A новые parser/capability/publication отсутствовали. В FINAL-04B
+они реализованы и проверяются отдельно; актуальные результаты в report13.
+Документационные примеры сами по себе не являются runtime evidence.
 
 Отдельно выполнен изолированный research probe на статических кандидатных fixtures
 в Edge/Chromium engine 159.0.4402.78: **25 checks PASS** (21 fixture/viewport config
@@ -287,5 +291,13 @@ document, без API/DB/публикации. Источник и воспрои
 [research helper](../learning/final-04/research/preview-architecture-probe.mjs).
 
 Применимые repository checks и точный HEAD/CI: [план и журнал](12-css-implementation-plan.md).
-После одного утверждения — **FINAL-04B**, реализация по готовым exact data и
-gate. Этот PR не начинает FINAL-05 и не разрешает merge/tag/release.
+Утверждение получено; **FINAL-04B** реализуется по этим exact data и gate.
+PR не начинает FINAL-05 и не разрешает merge/tag/release.
+
+## Публичность grading material
+
+Имена `private_criteria` и `reference_solution` не означают секретность: эти
+материалы доступны в публичном репозитории. Их исключение из API и app bundle
+уменьшает payload и сохраняет контракт ответа, но не обеспечивает confidentiality
+или anti-cheat. Сервер защищает принадлежность/version/Completion, а не доказывает
+самостоятельность изучения; копирование опубликованного корректного решения возможно.

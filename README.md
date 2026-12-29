@@ -2,7 +2,25 @@
 
 Образовательное приключение по HTML, CSS, JavaScript и Python. Внешний вид опирается на Figma Make **Build Coding Adventure**; исходники макета не задают архитектуру приложения.
 
-## Состояние проекта — HTML Island milestone (28 декабря 2026)
+## Состояние проекта — FINAL-04B
+
+Утверждённый CSS Kingdom реализован: **CSS 7/7**, HTML 7/7; после явной
+публикации общий каталог — **16/29**. Остальные 13 миссий ещё не реализованы.
+[Итоговый отчёт и evidence](docs/final-sprint/13-css-kingdom-implementation.md) ·
+[Security review](docs/security/final-04-css-implementation-review.md).
+CSS-01/v1 и старые Completion сохраняются. Новые миссии проверяются сервером;
+preview — фиксированный шаблон/stylesheet, ограниченный AST/IR, пустой sandbox.
+
+После предыдущих seed/Wave31/intro/HTML команд: `manage.py publish_css_kingdom --dry-run`,
+затем `manage.py publish_css_kingdom`. Dry-run и ошибки откатывают все изменения.
+Отдельный будущий пилот: `.\.venv\Scripts\python.exe tools/run_pilot.py --css-kingdom`;
+он выбирает новую базу FINAL-04B, не заменяя прежние. Preview проверяет SHA через
+Web Crypto: нужен HTTPS или localhost; на plain LAN HTTP без Web Crypto —
+безопасный placeholder, не ослабление CSP. Физические/ручные проверки —
+**NOT RUN (owner-deferred)**, не PASS. Merge/release/deployment не выполняются.
+Публичные reference/private_criteria не секретны и не являются anti-cheat.
+
+## История — HTML Island milestone (28 декабря 2026)
 
 **Внутренний стабильный milestone, НЕ публичный релиз.** Полностью реализован
 первый учебный мир **HTML Island: 7/7**, с настоящей серверной проверкой
@@ -12,12 +30,12 @@
 всё ещё предстоит реализовать; аккаунтов, рейтинга и наград нет.
 Основная цель — 29/29 — не изменена.
 
-**FINAL-04A — CSS Kingdom contract (PROPOSED).** Подготовлен
+**FINAL-04A — CSS Kingdom contract (впоследствии APPROVED на HEAD16aa445).** Подготовлен
 [один пакет утверждения CSS-02–07](docs/final-sprint/11-css-kingdom-contract.md),
 [threat model](docs/security/final-04-css-threat-model.md) и
 [план реализации](docs/final-sprint/12-css-implementation-plan.md).
-Новые CSS-миссии не реализованы/не опубликованы; runtime остаётся 10/29.
-CSS-01/v1 не меняется. Реализация FINAL-04B — после явного утверждения пакета.
+На этапе 04A runtime оставался10/29; реализация FINAL-04B описана выше.
+CSS-01/v1 не меняется.
 
 Проверки на финальном коде FINAL-03: **99 Django**, **69 frontend**,
 production build, dependency/security checks; Chromium, Firefox и Edge
