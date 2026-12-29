@@ -2,11 +2,18 @@ import assert from 'node:assert/strict';
 import { test } from 'node:test';
 import { readFile } from 'node:fs/promises';
 import { createHash } from 'node:crypto';
-import { cssProfiles, cssProfile, parseCssIR } from '../src/services/cssIR.js';
+import { cssProfiles, cssProfile, parseCssIR, cssSyntaxStatus } from '../src/services/cssIR.js';
 import { cssPreviewDocument, verifyCssProfile } from '../src/services/cssPreview.js';
 import { missionCapability } from '../src/services/missionCapabilities.js';
 import { prepareAttempt } from '../src/services/progressApi.js';
 const cases = JSON.parse(await readFile(new URL('../../docs/learning/final-04/css-parity-corpus.json', import.meta.url), 'utf8'));
+
+test('preview distinguishes parser errors from unsupported valid CSS without changing grading', () => {
+  assert.equal(cssSyntaxStatus('.island-card { width: 200px; }'), 'parsed');
+  assert.equal(parseCssIR('css-02', 1, '.island-card { width: 200px; }'), null);
+  assert.equal(cssSyntaxStatus('.island-card { width: ; broken }'), 'invalid');
+  assert.equal(cssSyntaxStatus('x'.repeat(32769)), 'unknown');
+});
 
 test('all 768 golden, enum and adversarial inputs have exact approved client IR', () => {
   for (const item of cases) assert.deepEqual(parseCssIR(item.mission,1,item.code),item.ir,`${item.mission}/${item.id}`);

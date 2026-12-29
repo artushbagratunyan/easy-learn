@@ -48,7 +48,7 @@ export default function ProgressStatus({ progress, mission }) {
   return <section className={`mission-progress${required ? " mission-prerequisite" : ""}`} aria-label="Прогресс" aria-busy={loading}>
     <div className="mission-progress-copy">
       <p role="status">{message}</p>
-      {guest && <p>Гостевой прогресс хранится в этом браузере до 30 дней без активности и не дольше 90 дней с начала сессии. При удалении cookie, смене устройства или истечении сессии доступ к прежнему прогрессу потеряется; автоматически перенести его нельзя.</p>}
+      {guest && <p>Гостевой прогресс хранится на сервере, а этот браузер сохраняет cookie сессии для доступа к нему. Сессия действует до 30 дней без активности и не дольше 90 дней с её начала. При удалении cookie, смене устройства или истечении сессии доступ к прежнему прогрессу потеряется; автоматически перенести его нельзя.</p>}
       {!loading && complete && world && <p>Завершено {world.completed} из {world.published_total} опубликованных миссий.</p>}
     </div>
     {required && <Link className="button button-primary prerequisite-link" to={`/missions/${required}`}

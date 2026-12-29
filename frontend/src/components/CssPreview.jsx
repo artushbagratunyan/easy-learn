@@ -1,5 +1,5 @@
 import { useEffect, useMemo, useRef, useState } from 'react';
-import { cssProfile, parseCssIR } from '../services/cssIR.js';
+import { cssProfile, parseCssIR, cssSyntaxStatus } from '../services/cssIR.js';
 import { cssPreviewDocument, verifyCssProfile } from '../services/cssPreview.js';
 
 export default function CssPreview({ mission, code }) {
@@ -28,11 +28,12 @@ export default function CssPreview({ mission, code }) {
     return () => observer.disconnect();
   }, []);
   const ir = useMemo(() => parseCssIR(mission.id, mission.content_version, code), [mission.id, mission.content_version, code]);
+  const syntax = useMemo(() => ir ? 'parsed' : cssSyntaxStatus(code), [ir, code]);
   const html = integrity === 'verified' && mission.check_type === 'css_structure'
     ? cssPreviewDocument(mission.id, mission.content_version, ir, theme) : null;
   if (!profile) return <p>Этот профиль CSS недоступен.</p>;
   return <div className="css-preview">
-    <p>Ограниченная схема CSS. Завершение подтверждает только сервер.</p>
+    <p>Это ограниченная схема: она показывает только перечисленные значения упражнения, а не все возможности CSS. Завершение подтверждает только сервер.</p>
     <label>Ширина схемы <select aria-label="Ширина CSS-preview" value={preset} onChange={e => setPreset(e.target.value)}>
       <option value="auto">По доступному месту</option><option value="240">До 240px</option><option value="320">До 320px</option><option value="768">До 768px</option>
     </select></label>
@@ -42,10 +43,12 @@ export default function CssPreview({ mission, code }) {
       {html && width >= profile.preview.minimum_viewport_width_px
         ? <iframe title={`CSS: ${profile.title} — ограниченная схема`} sandbox="" referrerPolicy="no-referrer" tabIndex={-1}
           height={profile.preview.viewport_height_px} srcDoc={html} />
-        : <p className="css-preview-placeholder">{integrity === 'blocked'
+        : <p className="css-preview-placeholder" role="status">{integrity === 'blocked'
           ? 'Не удалось проверить фиксированные стили. Нужны Web Crypto и HTTPS или localhost; небезопасный fallback отключён.'
           : width > 0 && width < profile.preview.minimum_viewport_width_px ? 'Для наглядной схемы нужно 240 CSS px. Ожидаемый результат описан в задании.'
-          : integrity === 'checking' ? 'Проверяем фиксированные стили…' : 'Проверь правило, свойства и допустимые значения: небезопасный или неполный CSS не отображается.'}</p>}
+          : integrity === 'checking' ? 'Проверяем фиксированные стили…' : syntax === 'invalid'
+            ? 'Не удалось разобрать запись CSS. Проверь скобки, двоеточия и завершение правила.'
+            : 'Схема не поддерживает это правило или значение, либо решение ещё не закончено. Это не обязательно ошибка CSS: сверься с условиями упражнения и допустимыми значениями ниже.'}</p>}
     </div>
     <details className="css-fixture"><summary>Готовый HTML (только чтение)</summary><pre><code>{profile.html}</code></pre></details>
     <details className="css-domain"><summary>Допустимые значения этого упражнения</summary><ul>

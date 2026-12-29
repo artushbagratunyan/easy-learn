@@ -9,6 +9,20 @@ export const cssProfile = (id, version) => version === 1 && Object.hasOwn(manife
 export const cssProfiles = Object.freeze(Object.values(manifest));
 const list = value => value?.children ? value.children.toArray() : [];
 
+// Presentation-only diagnostic. Never used for grading or deciding what can be rendered.
+export function cssSyntaxStatus(code) {
+  if (typeof code !== 'string' || new TextEncoder().encode(code).length > 32768) return 'unknown';
+  // Apply the same complexity bounds before invoking the parser; rejected input
+  // may still be valid CSS outside this exercise, so do not call it invalid.
+  try { preflight(code); } catch { return 'unknown'; }
+  try {
+    const ast = parse(code, { onParseError: () => { throw new Error('syntax'); } });
+    let raw = false;
+    walk(ast, node => { if (node.type === 'Raw') raw = true; });
+    return raw ? 'invalid' : 'parsed';
+  } catch { return 'invalid'; }
+}
+
 function preflight(code) {
   if (typeof code !== 'string') reject();
   for (const c of code) {
