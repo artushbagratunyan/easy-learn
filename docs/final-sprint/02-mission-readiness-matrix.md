@@ -74,12 +74,12 @@ Runtime означает доступность в **одноразовой пр
 | javascript-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | javascript-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED virtual DOM/events, implemented; physical QA NOT RUN |
 | python-01 | Д* | Д | Д | Д | Д | Д | Д | Д v1 | Д | Вводная цель утверждена C-01; вычисления перенесены в будущую 02 |
-| python-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| python-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| python-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| python-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| python-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
-| python-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Ч(CI) | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-02 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-03 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-04 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-05 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-06 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
+| python-07 | Д | Д | Д | Д | Д | Д | Д | Д v1 | Д | APPROVED P-A; report32; manual NOT RUN; exact-HEAD CI mandatory |
 | final-01 | П | — | — | — | — | — | — | — | — | BLOCKED: утверждённый контракт и четыре завершающих миссии |
 
 ## Источники и различия версий
